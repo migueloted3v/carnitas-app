@@ -36,6 +36,16 @@
     </g>
   </symbol>
 
+  <!-- Pedidos · bolsa para llevar con reloj -->
+  <symbol id="icon-pedidos" viewBox="0 0 48 48">
+    <g style="stroke:var(--icon-stroke,#FFF1E2);stroke-width:var(--icon-sw,3);stroke-linecap:round;stroke-linejoin:round">
+      <path style="fill:var(--icon-fill,#F26A1B)" d="M8 15 h26 l2 26 a2 2 0 0 1 -2 2 h-26 a2 2 0 0 1 -2 -2 Z"/>
+      <path style="fill:none" d="M15 15 v-4 a6 6 0 0 1 12 0 v4"/>
+      <circle style="fill:var(--icon-stroke,#FFF1E2)" cx="34" cy="34" r="9"/>
+      <path style="fill:none;stroke:var(--icon-fill,#F26A1B)" d="M34 29.5 v4.5 l3 2"/>
+    </g>
+  </symbol>
+
   <!-- Insumos · carrito de supermercado -->
   <symbol id="icon-insumos" viewBox="0 0 48 48">
     <g style="stroke:var(--icon-stroke,#FFF1E2);stroke-width:var(--icon-sw,3);stroke-linecap:round;stroke-linejoin:round">

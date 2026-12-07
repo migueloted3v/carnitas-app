@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.7.0
+ * Versión: 2.8.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.7.0';
+const SCRIPT_VERSION = '2.8.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -52,7 +52,12 @@ const HOJAS = {
   Asuetos:        ['Fecha inicio','Fecha fin','Nombre','Tipo','Impacto estimado (%)','Considerar','Notas','ID','Actualizado',
                    'Efecto','Repetir','Fuente','Real (%)','Revisado'],
   // Cierre del fin de semana: carne cocida que sobró (para afinar el siguiente pedido)
-  Cierres:        ['Fecha','Carne sobrante (kg)','Notas']
+  Cierres:        ['Fecha','Carne sobrante (kg)','Notas'],
+  // Pedidos para recoger: un renglón por pedido. Al entregarlo se vuelve venta normal
+  // (renglones en Ventas con el folio como ticket). Detalle = renglones de la venta en JSON.
+  Pedidos:        ['Folio','ID','Creado','Actualizado','Estado','Cliente','Teléfono','Fecha recoger','Hora','Tomó',
+                   'Productos','Detalle','Kg carne','Total','Forma de pago','Abono','Método abono','Fecha abono',
+                   'Saldo','Método saldo','Fecha entrega','Ticket venta','Notas','Motivo']
 };
 
 // Cortes que se cocinan: los que cuentan para el pedido de carne (sin manteca, pellet ni cuero)
@@ -93,6 +98,7 @@ function doGet(e) {
       case 'insumos':  return responder({ ok: true, filas: leer('Insumos') });
       case 'cuenta':   return responder({ ok: true, filas: leer('Cuenta') });
       case 'cotizaciones': return responder({ ok: true, columnas: HOJAS.Cotizaciones, filas: leer('Cotizaciones') });
+      case 'pedidos':  return responder({ ok: true, columnas: HOJAS.Pedidos, filas: leer('Pedidos'), tomadores: nombresSueldos_() });
       case 'asuetos':  return responder({ ok: true, columnas: HOJAS.Asuetos, filas: leerAsuetos_() });
       case 'semanal':  return responder({ ok: true, semanas: ventasSemanales(p.desde) });
       case 'rango':    return responder({ ok: true, datos: porRango(p.desde, p.hasta) });
@@ -115,6 +121,7 @@ function doPost(e) {
     if (body.action === 'initPrecios')  return responder(inicializarPrecios(body.precios));
     if (body.action === 'initCuenta')   return responder(inicializarCuenta());
     if (body.action === 'guardarCotizacion') return responder(guardarCotizacion(body.cot));
+    if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
     if (body.action === 'guardarAsuetos')    return responder(guardarAsuetos(body.asuetos, body.borrar));
     return responder({ ok: false, error: 'Acción no reconocida' });
   } catch (err) {
@@ -304,6 +311,84 @@ function guardarCotizacion(cot) {
 }
 
 function ahoraTexto_() { return Utilities.formatDate(new Date(), tzHoja(), 'yyyy-MM-dd HH:mm:ss'); }
+
+/* ---------- Pedidos ---------- */
+
+// Columnas de Pedidos que son fecha (se guardan como fecha real en la hoja)
+const PED_FECHAS = ['Creado','Actualizado','Fecha recoger','Fecha abono','Fecha entrega'];
+// Columnas que se guardan como texto tal cual (Sheets convertiría 10:00 en hora y quitaría ceros)
+const PED_TEXTO = ['Hora','Teléfono','Detalle'];
+
+/**
+ * Crea o actualiza un pedido (un renglón por pedido, se busca por ID).
+ * - La primera vez se le asigna el folio PED-#### (consecutivo).
+ * - Reenviar el mismo pedido no lo duplica: se sobreescribe su renglón.
+ * - Si trae ventas (renglones con la forma de Ventas) y aún no tiene venta, se agregan
+ *   a Ventas con el folio como ticket y el pedido queda Entregado. Solo una vez por pedido.
+ * ped = { 'ID': ..., 'Cliente': ..., ..., ventas: [[fecha, '', cat, prod, modo, cant, precio, total, método], ...] }
+ */
+function guardarPedido(ped) {
+  if (!ped || !ped['ID']) throw new Error('Pedido sin ID');
+  const enc = HOJAS.Pedidos;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja('Pedidos');
+    const col = nombre => enc.indexOf(nombre);
+    const n = Math.max(sh.getLastRow() - 1, 0);
+    const actuales = n ? sh.getRange(2, 1, n, enc.length).getValues() : [];
+    const fila = actuales.findIndex(r => String(r[col('ID')]) === String(ped['ID']));
+    const previa = fila >= 0 ? actuales[fila] : null;
+
+    let folio = previa ? String(previa[col('Folio')]) : '';
+    if (!folio) {
+      const max = actuales.reduce((m, r) => {
+        const f = String(r[col('Folio')]);
+        return f.indexOf('PED-') === 0 ? Math.max(m, Number(f.slice(4)) || 0) : m;
+      }, 0);
+      folio = 'PED-' + String(max + 1).padStart(4, '0');
+    }
+
+    const datos = Object.assign({}, ped, { 'Folio': folio, 'Actualizado': ahoraTexto_() });
+    delete datos.ventas;
+    if (previa && previa[col('Ticket venta')]) {
+      // Ya se entregó: una sola venta por pedido
+      datos['Ticket venta'] = previa[col('Ticket venta')];
+      datos['Estado'] = 'Entregado';
+    }
+
+    let venta = false;
+    if (Array.isArray(ped.ventas) && ped.ventas.length && !datos['Ticket venta']) {
+      const filas = ped.ventas.map(r => { const x = r.slice(); x[1] = folio; return x; });
+      escribirFilas_('Ventas', filas, 'env_ped_' + ped['ID']);
+      datos['Ticket venta'] = folio;
+      datos['Estado'] = 'Entregado';
+      venta = true;
+    }
+
+    const renglon = enc.map(h => {
+      const v = datos[h] == null ? '' : datos[h];
+      return PED_FECHAS.indexOf(h) >= 0 ? aFecha(String(v)) : v;
+    });
+    const destino = fila >= 0 ? fila + 2 : sh.getLastRow() + 1;
+    PED_TEXTO.forEach(h => sh.getRange(destino, col(h) + 1).setNumberFormat('@'));
+    sh.getRange(destino, 1, 1, enc.length).setValues([renglon]);
+    return { ok: true, folio: folio, estado: datos['Estado'], ticket: datos['Ticket venta'] || '', venta: venta };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Nombres de quien ha cobrado sueldo en los últimos 120 días (para "Lo tomó"). */
+function nombresSueldos_() {
+  const desde = Utilities.formatDate(new Date(Date.now() - 120 * 86400000), tzHoja(), 'yyyy-MM-dd');
+  const vistos = {};
+  leer('Sueldos').forEach(r => {
+    const nombre = String(r[1] || '').trim();
+    if (nombre && String(r[0]).slice(0, 10) >= desde) vistos[nombre] = (vistos[nombre] || 0) + 1;
+  });
+  return Object.keys(vistos).sort((a, b) => vistos[b] - vistos[a]);
+}
 
 /* ---------- Días de asueto ---------- */
 
