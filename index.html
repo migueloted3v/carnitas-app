@@ -60,7 +60,7 @@
   .qtybtns button small{display:block;color:var(--accent-light);font-size:12px;font-weight:500;margin-top:3px}
   .qtybtns button.sel small{color:#fff}
   .qtybtns button.sel{background:var(--accent);color:#FFFFFF;border-color:var(--accent);font-weight:500}
-  input[type=number],input[type=date],input[type=text],input[type=url],input[type=password],select{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
+  input[type=number],input[type=date],input[type=time],input[type=text],input[type=url],input[type=password],select{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
   input:focus,select:focus{outline:none;border-color:var(--accent)}
   input::placeholder{color:#7D8AA3}
   .addbtn{width:100%;padding:clamp(11px,1.4vw,15px);background:var(--accent);color:#FFFFFF;border:none;border-radius:8px;font-size:clamp(14px,1.3vw,16px);font-weight:500;margin-top:10px}
@@ -405,6 +405,69 @@
     .ptabla .cv,.ptabla .yy{display:none}
     .kpis .kpi.buy{grid-column:auto}
   }
+  /* Pedidos (v2.8) */
+  .cottabs .pdtab{white-space:nowrap}
+  #pd_tabs{flex-wrap:wrap}
+  .pdwrap{display:flex;gap:clamp(10px,1.4vw,16px);align-items:flex-start}
+  .pdlist{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .pdside{flex:0 0 clamp(220px,24vw,300px);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;position:sticky;top:calc(76px + var(--st))}
+  .pdside h4{margin:0 0 2px;font-family:"Kanit",sans-serif;font-weight:600;font-size:15px}
+  .pdside .crl{padding:6px 0;border-bottom:1px solid var(--border)}
+  .pdside .crl:last-of-type{border-bottom:0}
+  .pdcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;gap:14px;align-items:center}
+  .pdcard.fin{opacity:.6}
+  .pdcard.pronto{border-color:var(--accent-light);box-shadow:inset 0 0 0 1px var(--accent-light)}
+  .pdcard.tarde{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+  .pdcard .hr{width:64px;text-align:center;flex:none}
+  .pdcard .hr b{display:block;font-family:"Kanit",sans-serif;font-weight:600;font-size:clamp(18px,2vw,22px)}
+  .pdcard .hr small{font-size:11px;color:var(--muted)}
+  .pdcard .tx{flex:1;min-width:0;cursor:pointer}
+  .pdcard .tx b{font-size:16px}
+  .pdcard .tx p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+  .pdcard .tx .cuando{color:var(--accent-light);font-weight:700}
+  .pdcard .tx .cuando.tarde{color:var(--bad)}
+  .pdcard .mt{text-align:right;flex:none}
+  .pdcard .mt b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+  .pdchip{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;color:var(--on-accent)}
+  .pdchip.p-Pagado{background:var(--good)} .pdchip.p-Abono{background:var(--accent-light)} .pdchip.p-recoger{background:#FF9F6B}
+  .pdcard .ac{flex:none;min-width:96px;text-align:center}
+  .pdcard .ac button{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;width:100%}
+  .cest.e-Pendiente{background:var(--accent-light);color:var(--on-accent)}
+  .cest.e-Entregado{background:var(--good);color:#12351F}
+  .cest.e-Cancelado,.cest.e-No-pasó{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+  .pdform{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,16px)}
+  .pdform .formcard{max-width:none;margin:0}
+  .pdform h3{font-family:"Kanit",sans-serif;font-weight:600;font-size:clamp(14px,1.4vw,17px);margin:0 0 8px}
+  .pdform .grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));margin-bottom:8px}
+  .pdform .prod{padding:12px 4px;font-size:14px;color:var(--text);font-family:inherit}
+  .pdform .prod.selected{border-color:var(--accent)}
+  .pdhoras{margin-top:6px}
+  .pdlineas .tkline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+  .pdlineas .tkline .lbl{flex:1}
+  .pdlineas .x{background:none;border:0;color:var(--muted);font-size:16px;padding:4px 8px}
+  .pdpago{display:flex;flex-direction:column;gap:6px}
+  .pdpago button{text-align:left;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700}
+  .pdpago button small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+  .pdpago button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .pdpago button.on small{color:var(--on-accent)}
+  #pd_abonobox label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+  .pdent .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+  .pdent .ln input{width:96px;margin:0;text-align:right}
+  .pdent .ln small{color:var(--muted);font-size:12px}
+  .pdaviso{position:sticky;top:calc(64px + var(--st));z-index:4;margin:0 0 10px;background:var(--accent-light);color:var(--on-accent);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+  .pdaviso .r{display:flex;align-items:center;gap:10px;font-size:14px}
+  .pdaviso .r span{flex:1;min-width:0}
+  .pdaviso .r.tarde{color:#3B0D0A}
+  .pdaviso button{border:0;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;background:var(--on-accent);color:var(--text)}
+  .pdaviso button.alt{background:transparent;border:1px solid var(--on-accent);color:var(--on-accent)}
+  @media (max-width:760px), (orientation:portrait){
+    .pdwrap{flex-direction:column}
+    .pdside{position:static;flex:none;width:100%;box-sizing:border-box}
+    .pdcard{flex-wrap:wrap}
+    .pdcard .ac{width:100%}
+    .cotside.abierto>.pdpago,.cotside.abierto>#pd_abonobox{display:flex;flex-direction:column}
+    .cotside.abierto>h3{display:block}
+  }
 </style>
 </head>
 <body>
@@ -425,6 +488,7 @@
 <div id="toast"></div>
 
 <div id="app">
+  <div id="pdAviso" class="pdaviso hidden" role="alert"></div>
 
   <div id="view-inicio">
     <div class="brandhero"><svg viewBox="50 10 615 668" role="img" aria-label="Carnitas Estilo Clay"><use href="#crest-g"/></svg></div>
@@ -435,6 +499,7 @@
       <button type="button" class="navcard" onclick="irVista('gastos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-gastos" x="16" y="18" width="48" height="48"/></svg>Gastos</button>
       <button type="button" class="navcard" onclick="irVista('sueldos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-sueldos" x="16" y="18" width="48" height="48"/></svg>Sueldos</button>
       <button type="button" class="navcard" onclick="irVista('dia')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas-semana" x="16" y="18" width="48" height="48"/></svg>Ventas · día y semana</button>
+      <button type="button" class="navcard wide" onclick="irVista('pedidos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-pedidos" x="16" y="18" width="48" height="48"/></svg>Pedidos</button>
       <button type="button" class="navcard wide" onclick="irVista('asuetos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-asuetos" x="16" y="18" width="48" height="48"/></svg>Planear compra · fechas</button>
     </div>
     <p class="ver" id="verInicio"></p>
@@ -519,6 +584,67 @@
           <p class="cotinfo" id="cq_info"></p>
           <div class="cotbtns" id="cq_btns"></div>
           <div class="cotbar"><button class="sum" onclick="document.getElementById('cq_side').classList.toggle('abierto')"><small id="cq_barsub">Toca para ver el resumen</small><b id="cq_bartot">$0</b></button><button class="pri" id="cq_barbtn" onclick="accionPrincipalCot()">Guardar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-pedidos" class="hidden">
+    <div id="ped-lista">
+      <div class="cottabs" id="pd_tabs"></div>
+      <div class="ckpis" id="pd_kpis"></div>
+      <div class="pdwrap">
+        <div class="pdlist" id="pd_lista"></div>
+        <div class="pdside" id="pd_prep"></div>
+      </div>
+      <p class="ver" id="pd_sync"></p>
+    </div>
+
+    <div id="ped-nuevo" class="hidden">
+      <div class="cotwrap">
+        <div class="pdform">
+          <div class="formcard">
+            <h3>Cliente</h3>
+            <div class="ctwo">
+              <div><label for="pd_cliente">Nombre *</label><input type="text" id="pd_cliente" placeholder="Ej. Rosa Martínez"></div>
+              <div><label for="pd_tel">Teléfono (opcional)</label><input type="text" id="pd_tel" inputmode="tel" placeholder="Para avisarle o si no pasa"></div>
+            </div>
+          </div>
+          <div class="formcard">
+            <h3>Pasa por él *</h3>
+            <div class="seg" id="pd_dia"></div>
+            <input type="date" id="pd_fecha" class="hidden" onchange="pdFechaCambio()">
+            <div class="ocas pdhoras" id="pd_horas"></div>
+            <label for="pd_hora">O escribe la hora exacta</label><input type="time" id="pd_hora" oninput="pdMarcarHora()">
+          </div>
+          <div class="formcard">
+            <h3>Lo tomó *</h3>
+            <div class="ocas" id="pd_tomo"></div>
+            <input type="text" id="pd_tomo_otro" class="hidden" placeholder="Nombre" style="margin-top:8px">
+          </div>
+          <div class="formcard">
+            <h3>Qué pide *</h3>
+            <div class="chips" id="pd_chips"></div>
+            <div class="grid" id="pd_grid"></div>
+            <div id="pd_qty"></div>
+            <div class="pdlineas" id="pd_lineas"></div>
+            <label for="pd_notas">Notas</label><input type="text" id="pd_notas" placeholder="Ej. bien dorada, sin pellejo">
+          </div>
+        </div>
+        <div class="cotside" id="pd_side">
+          <div class="cfolio"><span id="pd_folio">Nuevo pedido</span><span class="cest e-Pendiente">Pendiente</span></div>
+          <h3>¿Cómo paga?</h3>
+          <div class="pdpago" id="pd_pago"></div>
+          <div id="pd_abonobox">
+            <div id="pd_montobox"><label for="pd_abono">Monto del abono</label><input type="number" id="pd_abono" inputmode="decimal" placeholder="Ej. 200" oninput="calcPed()"></div>
+            <label>Método</label>
+            <div class="paysel" id="pd_metodo"></div>
+          </div>
+          <div class="crl big"><span>Total</span><b id="pd_total">$0</b></div>
+          <div class="crl"><span>Ya pagó</span><b id="pd_pagado" style="color:var(--good)">$0</b></div>
+          <div class="crl"><span>Saldo al recoger</span><b id="pd_saldo" style="color:var(--accent-light)">$0</b></div>
+          <div class="cotbtns" id="pd_btns"></div>
+          <div class="cotbar"><button class="sum" onclick="document.getElementById('pd_side').classList.toggle('abierto')"><small>Toca para ver el pago</small><b id="pd_bartot">$0</b></button><button class="pri" onclick="guardarPed()">Guardar</button></div>
         </div>
       </div>
     </div>
@@ -634,7 +760,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.8.0';
 
 /* =========================================================
    Catálogo
@@ -691,12 +817,13 @@ const TITULOS = {
   sueldos:['Sueldos','Pagos a ayudantes'],
   dia:['Ventas','Por día o por semana (viernes a jueves)'],
   cotizaciones:['Cotizaciones','Eventos · precio por persona'],
-  asuetos:['Planear la semana','Cuánto vas a vender y cuánta carne pedir']
+  asuetos:['Planear la semana','Cuánto vas a vender y cuánta carne pedir'],
+  pedidos:['Pedidos','Apartados para recoger · se cobran al entregar']
 };
 
 /* Ícono de cada módulo (símbolos de icons/icons.svg) */
 const SPRITE = 'icons/icons.svg';
-const ICONOS = {ventas:'icon-ventas', cotizaciones:'icon-cotizaciones', insumos:'icon-insumos', gastos:'icon-gastos', sueldos:'icon-sueldos', dia:'icon-ventas-semana', asuetos:'icon-asuetos'};
+const ICONOS = {ventas:'icon-ventas', cotizaciones:'icon-cotizaciones', insumos:'icon-insumos', gastos:'icon-gastos', sueldos:'icon-sueldos', dia:'icon-ventas-semana', asuetos:'icon-asuetos', pedidos:'icon-pedidos'};
 
 const TIMEOUT_MS = 15000;
 
@@ -828,6 +955,7 @@ async function enviarPendientes(){
       const item = outbox[0];
       try{
         if(item.action==='cotizacion') cotEnviada(item, await apiPost({action:'guardarCotizacion', cot: item.cot}));
+        else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
         outbox.shift();
         guardarJSON('carnitas_outbox', outbox);
@@ -837,7 +965,11 @@ async function enviarPendientes(){
           toast('Actualiza el servicio de Apps Script a la versión 2.4 para guardar cotizaciones', true);
           break;
         }
-        if(/Pestaña no permitida|Cotización sin ID/.test(msg)){
+        if(item.action==='pedido' && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.8 para guardar pedidos en la hoja', true);
+          break;
+        }
+        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID/.test(msg)){
           // Error permanente: se aparta para no bloquear lo demás
           const fallidos = leerJSON('carnitas_fallidos', []);
           fallidos.push(Object.assign({error: msg}, item));
@@ -877,7 +1009,8 @@ async function enviarAhora(){
    ========================================================= */
 function irVista(v){
   vistaActual = v;
-  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos'].forEach(id=>{
+  capturaPedido = false;
+  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos'].forEach(id=>{
     document.getElementById('view-'+id).classList.toggle('hidden', id!==v);
   });
   document.getElementById('backbtn').classList.toggle('hidden', v==='inicio');
@@ -891,6 +1024,7 @@ function irVista(v){
   if(v==='sueldos'){ document.getElementById('su_fecha').value = hoy(); renderLista('sueldos'); }
   if(v==='cotizaciones'){ irCot('lista'); }
   if(v==='asuetos'){ irAsuetos(); }
+  if(v==='pedidos'){ irPed('lista'); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
   window.scrollTo(0,0);
 }
@@ -1535,8 +1669,8 @@ function precioFraccion(p, q){
 }
 
 function abrirCantidad(producto){
-  const tipo = CATS[catActiva].tipo;
-  const panel = document.getElementById('qtypanel');
+  const tipo = CATS[catCaptura()].tipo;
+  const panel = panelCaptura();
   const p = jsq(producto);
 
   if(tipo==='pollo'){
@@ -1591,12 +1725,12 @@ function abrirCantidad(producto){
 
 // Asegura que el panel de cantidad quede a la vista (sobre todo en horizontal)
 function mostrarPanel(){
-  const el = document.querySelector('#qtypanel .panel');
+  const el = panelCaptura().querySelector('.panel');
   if(el && el.scrollIntoView) setTimeout(()=>el.scrollIntoView({block:'nearest', behavior:'smooth'}), 30);
 }
 
 function cerrarPanel(){
-  document.getElementById('qtypanel').innerHTML='';
+  panelCaptura().innerHTML='';
   document.querySelectorAll('.prod').forEach(el=>el.classList.remove('selected'));
 }
 
@@ -1608,23 +1742,23 @@ function validarPrecio(producto){
 
 function agregarKilo(producto, frac){
   const precio = validarPrecio(producto); if(!precio) return;
-  ticket.push({categoria:catActiva, producto, modo:'Fracción', cantidad:frac, precioUnit:precio, total:precioFraccion(producto, frac)});
-  cerrarPanel(); renderTicket();
+  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Fracción', cantidad:frac, precioUnit:precio, total:precioFraccion(producto, frac)});
+  cerrarPanel(); renderCaptura();
 }
 function agregarGramos(producto){
   const g = num(val('gInput'));
   if(g<=0){ toast('Captura los gramos', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
-  ticket.push({categoria:catActiva, producto, modo:'Gramos', cantidad:Math.round(g), precioUnit:precio, total:precio*g/1000});
-  cerrarPanel(); renderTicket();
+  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Gramos', cantidad:Math.round(g), precioUnit:precio, total:precio*g/1000});
+  cerrarPanel(); renderCaptura();
 }
 function agregarMonto(producto){
   const m = num(val('mInput'));
   if(m<=0){ toast('Captura el monto', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
   const kg = m/precio;
-  ticket.push({categoria:catActiva, producto, modo:'Monto', cantidad:m, kgEquivalente: Math.round(kg*1000)/1000, precioUnit:precio, total:m});
-  cerrarPanel(); renderTicket();
+  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Monto', cantidad:m, kgEquivalente: Math.round(kg*1000)/1000, precioUnit:precio, total:m});
+  cerrarPanel(); renderCaptura();
 }
 function agregarPollo(producto, q){
   if(q === undefined){
@@ -1634,16 +1768,16 @@ function agregarPollo(producto, q){
     if(!(q>0)){ toast('La cantidad mínima es medio pollo', true); return; }
   }
   const precio = validarPrecio(producto); if(!precio) return;
-  ticket.push({categoria:catActiva, producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precioFraccion(producto, q)});
-  cerrarPanel(); renderTicket();
+  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precioFraccion(producto, q)});
+  cerrarPanel(); renderCaptura();
 }
 
 function agregarPieza(producto){
   const q = parseInt(val('qInput'),10);
   if(!(q>0)){ toast('Captura la cantidad', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
-  ticket.push({categoria:catActiva, producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precio*q});
-  cerrarPanel(); renderTicket();
+  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precio*q});
+  cerrarPanel(); renderCaptura();
 }
 
 function textoMedios(q){ const e = Math.floor(q), m = q - e > 0.01; return e===0 ? '½' : `${e}${m?'½':''}`; }
@@ -1938,7 +2072,7 @@ async function irDia(fecha){
   document.getElementById('diaPicker').value = fecha;
   const body = document.getElementById('diaBody');
   const anterior = sumarDias(fecha, -7);
-  const locales = outbox.filter(i=>i.sheet==='Ventas').flatMap(i=>i.rows);
+  const locales = outbox.filter(i=>i.sheet==='Ventas').flatMap(i=>i.rows).concat(ventasPedPendientes());
   const perdLoc = outbox.filter(i=>i.sheet==='VentasPerdidas').flatMap(i=>i.rows);
   const delDia = (L, f) => L.filter(r=>String(r[0]).slice(0,10)===f);
 
@@ -2177,6 +2311,7 @@ function renderDia(filasDia, filasAnt, nPend, perd){
   const catsHtml = top.map(([c,v])=>`<div class="brow"><span class="n">${esc(c)}</span><span class="b"><i style="width:${(v/r.total*100).toFixed(1)}%"></i></span><span class="val">${fmt(v)}</span></div>`).join('');
 
   const colores = {Efectivo:'#E36414', Tarjeta:'#F2A541', Transferencia:'#AEB8C9'};
+  const cajaPed = ajusteCajaPed(diaActual);
   const pagos = Object.entries(r.porPago).sort((x,y)=>y[1]-x[1]);
   const payBar = pagos.map(([p,v])=>`<span style="width:${(v/r.total*100).toFixed(1)}%;background:${colores[p]||'#AEB8C9'}" title="${esc(p)}"></span>`).join('');
   const payList = pagos.map(([p,v])=>`<div class="brow"><span style="width:10px;height:10px;border-radius:3px;background:${colores[p]||'#AEB8C9'}"></span><span style="flex:1">${esc(p)}</span><span>${fmt(v)} · ${Math.round(v/r.total*100)}%</span></div>`).join('');
@@ -2193,7 +2328,9 @@ function renderDia(filasDia, filasAnt, nPend, perd){
       <div class="dcard"><h4>Venta por hora</h4>${svg}</div>
       <div class="dcard"><h4>Por categoría</h4>${catsHtml}</div>
       <div class="dcard"><h4>Cobro</h4><div class="paybar">${payBar}</div>${payList}
-        <p class="hint" style="margin-top:8px">Efectivo esperado en caja: <b style="color:var(--text)">${fmt(r.porPago['Efectivo']||0)}</b></p>
+        <p class="hint" style="margin-top:8px">Efectivo esperado en caja: <b style="color:var(--text)">${fmt((r.porPago['Efectivo']||0) + cajaPed.aj.Efectivo)}</b></p>
+        ${cajaPed.info.entregados ? `<p class="hint">Pedidos entregados: ${cajaPed.info.entregados} · ${fmt(cajaPed.info.montoEnt)}${cajaPed.info.previos ? ` · ${fmt(cajaPed.info.previos)} se cobraron antes (no entran hoy a caja)` : ''}</p>` : ''}
+        ${cajaPed.info.hoyRec ? `<p class="hint">Abonos recibidos hoy de pedidos de otro día: ${fmt(cajaPed.info.hoyRec)} (ya sumados a la caja)</p>` : ''}
         ${r.tacosRegalo>0?`<p class="hint">Tacos regalados: ${r.tacosRegalo}</p>`:''}
       </div>
     </div>
@@ -2530,6 +2667,7 @@ function htmlPlan(M){
   const yoy = S.yoy;
   const pend = outbox.filter(i=>i.sheet==='Cierres').flatMap(i=>i.rows).filter(r=>semanaDe(String(r[0]).slice(0,10))===vie).reduce((t,r)=>t+num(r[1]),0);
   const sobr = (S.real && S.real.sobranteKg || 0) + pend;
+  const pedSem = kgPedidosSemana(vie);
   const proximas = M.futuras.map(f=>`<tr class="${f.asuetos.length?'asu':''} ${f.semana===vie?'sel':''}" onclick="planSem='${f.semana}';renderPlan()">
       <td>vie ${fechaCorta(f.semana)}${f.semana===semanaDe(h)?'<small>esta</small>':''}</td>
       <td>${f.asuetos.length ? f.asuetos.map(a=>chipEfecto(a, a.nombre)).join(' ') : '<span class="mut">Normal</span>'}</td>
@@ -2544,6 +2682,7 @@ function htmlPlan(M){
       <div class="r"><span>${M.conPerd ? 'Demanda de un fin de semana normal' : 'Fin de semana normal'} <small>mediana de ${M.nBase} semanas</small></span><b>${fmt(M.base)} · ${kgTxt(M.baseKg)}</b></div>
       ${S.principal ? `<div class="r"><span>Ajuste por ${esc(S.principal.nombre)} <small>${esc(S.fuente)}</small></span><b>${pctTxt(S.factor)}</b></div>` : ''}
       <div class="r"><span>Carne a vender</span><b>${kgTxt(S.kg)}</b></div>
+      ${pedSem.kg>0 ? `<div class="r"><span>Ya apartado en pedidos <small>${pedSem.n} pendiente${pedSem.n===1?'':'s'} · ya va dentro de la carne a vender, no se suma</small></span><b${S.kg!=null && pedSem.kg>S.kg ? ' style="color:var(--bad)"' : ''}>${+pedSem.kg.toFixed(1)} kg</b></div>` : ''}
       <div class="r"><span>Kilos crudos por kilo vendido <small>${M.factorCompra ? `mediana de ${M.nCompra} semanas` : 'faltan insumos de carne'}</small></span><b>${M.factorCompra ? '× '+M.factorCompra.toFixed(2) : '—'}</b></div>
       <div class="r tot"><span>Pedido sugerido</span><span>${S.pedido!=null ? `≈ ${kgTxt(S.pedido)} crudos` : '—'}</span></div>
     </div>
@@ -2560,7 +2699,7 @@ function htmlPlan(M){
     <div class="kpis">
       <div class="kpi main"><p class="l">${pasada && S.real ? 'Venta real (sáb + dom)' : M.conPerd ? 'Demanda esperada (sáb + dom)' : 'Venta esperada (sáb + dom)'}</p><p class="v">${pasada && S.real ? fmt(S.real.ventaCap) : S.venta!=null ? fmt(S.venta) : '—'}</p>
         <p class="d">${pasada && S.real && S.venta!=null ? `Se esperaban ${fmt(S.venta)}${S.real.perdidas ? ` · se fueron ${S.real.perdidas} clientes (${fmt(S.real.perdidaMonto)})` : ''}` : S.banda ? `Rango ${fmt(S.venta-S.banda)} – ${fmt(S.venta+S.banda)}` : 'Sin datos suficientes'}</p></div>
-      <div class="kpi"><p class="l">Carne a vender</p><p class="v">${kgTxt(pasada && S.real ? S.real.kgCap : S.kg)}</p><p class="d">${pasada && S.real ? 'vendida' : M.conPerd ? 'cocida, incluye lo que se te fue' : 'cocida, en mostrador'}</p></div>
+      <div class="kpi"><p class="l">Carne a vender</p><p class="v">${kgTxt(pasada && S.real ? S.real.kgCap : S.kg)}</p><p class="d">${pasada && S.real ? 'vendida' : M.conPerd ? 'cocida, incluye lo que se te fue' : 'cocida, en mostrador'}${!pasada && pedSem.kg>0 ? ` · ${+pedSem.kg.toFixed(1)} kg ya apartados en pedidos` : ''}</p></div>
       <div class="kpi buy"><p class="l">Pedido sugerido</p><p class="v">${kgTxt(S.pedido)}</p><p class="d">${S.bandaKg ? `carne cruda · ${Math.round(S.pedido-S.bandaKg)}–${Math.round(S.pedido+S.bandaKg)} kg` : 'carne cruda'}</p></div>
       <div class="kpi"><p class="l">Hace un año</p><p class="v">${yoy ? fmt(yoy.ventaCap) : '—'}</p><p class="d">${yoy ? `${esc(yoy.nota)} · compraste ${kgTxt(yoy.compraKg||null)}${yoy.cierres?` · sobró ${kgTxt(yoy.sobranteKg)}`:''}` : 'Aún sin historial de hace un año'}</p></div>
     </div>
@@ -2749,6 +2888,586 @@ async function confirmarPrecarga(){
 }
 
 /* =========================================================
+   Pedidos (v2.8): apartados para recoger. Se guardan primero en
+   la tablet y se mandan a la pestaña Pedidos. Al entregarlos se
+   vuelven venta normal (renglones en Ventas con el folio como ticket,
+   en la fecha de entrega). 15 minutos antes de la hora acordada la
+   app avisa para prepararlo.
+   ========================================================= */
+const PED_COLS = ['Folio','ID','Creado','Actualizado','Estado','Cliente','Teléfono','Fecha recoger','Hora','Tomó',
+  'Productos','Detalle','Kg carne','Total','Forma de pago','Abono','Método abono','Fecha abono',
+  'Saldo','Método saldo','Fecha entrega','Ticket venta','Notas','Motivo'];
+const PED_AVISO_MIN = 15;          // minutos antes de la hora para avisar
+const PED_FORMAS = [['Pagado','Ya pagó todo','No se cobra nada al recoger'],['Abono','Dejó abono','Captura cuánto y con qué pagó'],['Al recoger','Paga al recoger','Se cobra completo al entregar']];
+let pedidos = leerJSON('carnitas_pedidos', []);
+let pdTomadores = leerJSON('carnitas_tomadores', []);
+let pdAvisados = leerJSON('carnitas_ped_avisados', {});
+let pdListos = leerJSON('carnitas_ped_listos', {});
+let ped = null;              // el pedido abierto en la captura
+let pdLineas = [];           // productos del pedido en captura (misma forma que el ticket)
+let pdCat = Object.keys(CATS)[0];
+let pdFiltro = 'hoy';
+let pdSyncTxt = '';
+let capturaPedido = false;
+let pdEnt = null;            // pedido que se está entregando
+
+// La captura de productos (panel de cantidades) sirve para Ventas y para Pedidos
+function catCaptura(){ return capturaPedido ? pdCat : catActiva; }
+function panelCaptura(){ return document.getElementById(capturaPedido ? 'pd_qty' : 'qtypanel'); }
+function itemsCaptura(){ return capturaPedido ? pdLineas : ticket; }
+function renderCaptura(){ if(capturaPedido) renderLineasPed(); else renderTicket(); }
+
+function guardarPeds(){ guardarJSON('carnitas_pedidos', pedidos); }
+function pedPendienteEnvio(id){ return outbox.some(i=>i.action==='pedido' && i.ped && i.ped['ID']===id); }
+function estadoPed(p){ return p['Estado'] || 'Pendiente'; }
+function fechaPed(p){ return String(p['Fecha recoger']||'').slice(0,10); }
+function pdHora(p){ const m = String(p['Hora']||'').match(/\d{1,2}:\d{2}/g); if(!m) return ''; const [h,mi] = m[m.length-1].split(':'); return `${pad(h)}:${mi}`; }
+function minutosPara(p){
+  const f = fechaPed(p), h = pdHora(p); if(!f || !h) return null;
+  const [y,mo,d] = f.split('-').map(Number), [hh,mm] = h.split(':').map(Number);
+  return Math.round((new Date(y, mo-1, d, hh, mm) - new Date())/60000);
+}
+function lineasDe(p){ try{ const l = JSON.parse(p['Detalle']||'[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; } }
+function kgLinea(it){
+  if(it.categoria!=='Carne') return 0;
+  if(it.modo==='Fracción') return num(it.cantidad);
+  if(it.modo==='Gramos') return num(it.cantidad)/1000;
+  if(it.modo==='Monto') return num(it.kgEquivalente);
+  return 0;
+}
+function horaTxt(h){ if(!h) return '—'; const [hh,mm] = h.split(':').map(Number); return `${hh}:${pad(mm)}`; }
+function cuandoTxt(min){
+  if(min==null) return '';
+  if(min < 0) return `atrasado ${-min<60 ? -min+' min' : Math.floor(-min/60)+' h '+(-min%60)+' min'}`;
+  if(min < 60) return `en ${min} min`;
+  return `en ${Math.floor(min/60)} h ${pad(min%60)} min`;
+}
+
+function irPed(m){
+  capturaPedido = m==='nuevo';
+  document.getElementById('ped-lista').classList.toggle('hidden', m!=='lista');
+  document.getElementById('ped-nuevo').classList.toggle('hidden', m!=='nuevo');
+  document.getElementById('pd_side').classList.remove('abierto');
+  if(m==='lista'){
+    document.getElementById('hsub').textContent = TITULOS.pedidos[1];
+    renderListaPed();
+    cargarPedidos();
+  }
+  window.scrollTo(0,0);
+}
+
+async function cargarPedidos(silencio){
+  if(!servicioListo()){ pdSyncTxt = 'Configura el servicio en Ajustes para guardar en la hoja'; if(vistaActual==='pedidos') renderListaPed(); return; }
+  try{
+    const data = await apiGet('pedidos');
+    const cols = data.columnas || PED_COLS;
+    const soloFecha = ['Fecha recoger'];
+    const remotos = (data.filas||[]).map(r=>{
+                                       const o = {};
+                                       cols.forEach((h,i)=>o[h] = r[i]==null ? '' : (soloFecha.includes(h) ? String(r[i]).slice(0,10) : r[i]));
+                                       return o; })
+                                     .filter(o=>o['ID']);
+    const ids = {};
+    remotos.forEach(o=>ids[o['ID']] = true);
+    // Los que aún no llegan a la hoja se conservan como están en la tablet
+    const locales = pedidos.filter(p=>!ids[p['ID']] || pedPendienteEnvio(p['ID']));
+    pedidos = remotos.filter(o=>!locales.some(p=>p['ID']===o['ID'])).concat(locales);
+    guardarPeds();
+    if(Array.isArray(data.tomadores) && data.tomadores.length){ pdTomadores = data.tomadores; guardarJSON('carnitas_tomadores', pdTomadores); }
+    pdSyncTxt = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
+  }catch(e){
+    pdSyncTxt = /Acción no reconocida/.test(e.message) ? 'Actualiza el servicio de Apps Script a la versión 2.8 para guardar pedidos en la hoja' : 'Sin conexión: se muestran los pedidos guardados en la tablet';
+  }
+  if(vistaActual==='pedidos' && !capturaPedido) renderListaPed();
+  revisarAlarmas();
+}
+
+/* ---------- Lista ---------- */
+function pedidosFiltrados(f){
+  const h = hoy(), m = sumarDias(h, 1);
+  const orden = (a,b)=>(fechaPed(a)+pdHora(a)).localeCompare(fechaPed(b)+pdHora(b));
+  if(f==='hoy') return pedidos.filter(p=>fechaPed(p)===h).sort(orden);
+  if(f==='manana') return pedidos.filter(p=>fechaPed(p)===m).sort(orden);
+  if(f==='pend') return pedidos.filter(p=>estadoPed(p)==='Pendiente').sort(orden);
+  const desde = sumarDias(h, -30);
+  return pedidos.filter(p=>fechaPed(p)>=desde).sort((a,b)=>orden(b,a));
+}
+
+function renderListaPed(){
+  const h = hoy();
+  const n = f=>pedidosFiltrados(f).filter(p=>f==='hist' || estadoPed(p)!=='Cancelado').length;
+  const tabs = [['hoy',`Hoy · ${n('hoy')}`],['manana',`Mañana · ${n('manana')}`],['pend',`Pendientes · ${n('pend')}`],['hist','Últimos 30 días']];
+  document.getElementById('pd_tabs').innerHTML = tabs.map(([k,t])=>`<button class="pdtab ${pdFiltro===k?'on':''}" onclick="pdFiltro='${k}';renderListaPed()">${t}</button>`).join('') +
+    `<button type="button" class="nueva" onclick="nuevoPed()"><svg class="icon icon--sm" aria-hidden="true"><use href="icons/icons.svg#icon-pedidos"/></svg>Nuevo pedido</button>`;
+
+  const lista = pedidosFiltrados(pdFiltro);
+  const activos = lista.filter(p=>!['Cancelado','No pasó'].includes(estadoPed(p)));
+  const pend = activos.filter(p=>estadoPed(p)==='Pendiente');
+  const kg = activos.reduce((s,p)=>s+num(p['Kg carne']),0);
+  const cobrado = activos.reduce((s,p)=>s+(estadoPed(p)==='Entregado' ? num(p['Total']) : num(p['Abono'])),0);
+  const porCobrar = pend.reduce((s,p)=>s+Math.max(0, num(p['Total'])-num(p['Abono'])),0);
+  if(pdFiltro==='hist'){
+    const res = lista.filter(p=>['Entregado','No pasó','Cancelado'].includes(estadoPed(p)));
+    const noPaso = res.filter(p=>estadoPed(p)==='No pasó').length;
+    const ent = res.filter(p=>estadoPed(p)==='Entregado');
+    const porQuien = {}; lista.forEach(p=>{ const t = p['Tomó']||'—'; porQuien[t] = (porQuien[t]||0)+1; });
+    const top = Object.entries(porQuien).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('pd_kpis').innerHTML = `
+      <div class="ckpi"><small>Pedidos</small><b>${lista.length}</b><span>${ent.length} entregados</span></div>
+      <div class="ckpi"><small>No pasaron</small><b>${res.length ? Math.round(noPaso/res.length*100)+'%' : '—'}</b><span>${noPaso} de ${res.length} resueltos</span></div>
+      <div class="ckpi"><small>Ticket promedio</small><b>${ent.length ? fmt(ent.reduce((s,p)=>s+num(p['Total']),0)/ent.length) : '—'}</b><span>pedidos entregados</span></div>
+      <div class="ckpi"><small>Más pedidos tomó</small><b>${top ? esc(top[0]) : '—'}</b><span>${top ? top[1]+' pedidos' : ''}</span></div>`;
+  } else {
+    document.getElementById('pd_kpis').innerHTML = `
+      <div class="ckpi"><small>Pedidos</small><b>${activos.length}</b><span>${activos.length-pend.length} entregado${activos.length-pend.length===1?'':'s'} · ${pend.length} por entregar</span></div>
+      <div class="ckpi"><small>Carne apartada</small><b>${+kg.toFixed(2)} kg</b><span>cocida</span></div>
+      <div class="ckpi"><small>Ya cobrado</small><b style="color:var(--good)">${fmt(cobrado)}</b><span>pagos, abonos y entregados</span></div>
+      <div class="ckpi"><small>Por cobrar al entregar</small><b style="color:var(--accent-light)">${fmt(porCobrar)}</b><span>${pend.length} pendiente${pend.length===1?'':'s'}</span></div>`;
+  }
+
+  const el = document.getElementById('pd_lista');
+  if(!lista.length){
+    el.innerHTML = `<div class="cotvacio" style="background:var(--card);border:1px solid var(--border);border-radius:12px">${pdFiltro==='pend' ? 'No hay pedidos pendientes.' : 'Sin pedidos aquí.'} Toca <b>Nuevo pedido</b> para apartar uno.</div>`;
+  } else {
+    el.innerHTML = lista.map(p=>{
+      const est = estadoPed(p), min = est==='Pendiente' && fechaPed(p)===h ? minutosPara(p) : null;
+      const abono = num(p['Abono']), tot = num(p['Total']), forma = p['Forma de pago'] || 'Al recoger';
+      const chip = est==='Entregado' ? `<span class="pdchip p-Pagado">Liquidado</span>`
+        : forma==='Pagado' ? `<span class="pdchip p-Pagado">Pagado · ${esc(p['Método abono']||'')}</span>`
+        : forma==='Abono' ? `<span class="pdchip p-Abono">Abonó ${fmt(abono)} · debe ${fmt(tot-abono)}</span>`
+        : `<span class="pdchip p-recoger">Paga al recoger</span>`;
+      const cls = est!=='Pendiente' ? 'fin' : min!=null && min<0 ? 'tarde' : min!=null && min<=PED_AVISO_MIN ? 'pronto' : '';
+      const dia = pdFiltro==='hoy' ? '' : `${esc(fechaCorta(fechaPed(p)))} · `;
+      const accion = est==='Pendiente' ? `<button onclick="abrirEntrega('${jsq(p['ID'])}')">Entregar</button>` : `<span class="cest e-${esc(est.replace(' ','-'))}">${esc(est)}</span>`;
+      return `<div class="pdcard ${cls}">
+        <div class="hr"><b>${horaTxt(pdHora(p))}</b><small>${esc(p['Folio'] || 'por enviar')}</small></div>
+        <div class="tx" onclick="abrirPed('${jsq(p['ID'])}')"><b>${esc(p['Cliente'])}</b>
+          <p>${esc(p['Productos'])}</p>
+          <p>${dia}Lo tomó ${esc(p['Tomó']||'—')}${min!=null ? ` · <span class="cuando ${min<0?'tarde':''}">${cuandoTxt(min)}</span>` : ''}${p['Notas'] ? ' · ' + esc(p['Notas']) : ''}${est!=='Pendiente' && p['Motivo'] ? ' · ' + esc(p['Motivo']) : ''}</p></div>
+        <div class="mt"><b>${fmt(tot)}</b>${chip}</div>
+        <div class="ac">${accion}</div></div>`;
+    }).join('');
+  }
+
+  // Para preparar: lo que falta entregar, por producto
+  const tot = {};
+  pend.forEach(p=>lineasDe(p).forEach(it=>{
+    const tipo = (CATS[it.categoria]||{}).tipo;
+    const k = it.producto;
+    if(!tot[k]) tot[k] = {tipo, kg:0, n:0, g:0};
+    if(tipo==='kilo') tot[k].kg += it.modo==='Gramos' ? num(it.cantidad)/1000 : it.modo==='Monto' ? num(it.kgEquivalente) : num(it.cantidad);
+    else if(tipo==='gramos') tot[k].g += it.modo==='Monto' ? num(it.kgEquivalente)*1000 : num(it.cantidad);
+    else tot[k].n += num(it.cantidad);
+  }));
+  const filas = Object.entries(tot).map(([k,v])=>{
+    const q = v.tipo==='kilo' ? `${+v.kg.toFixed(2)} kg` : v.tipo==='gramos' ? `${Math.round(v.g)} g` : v.tipo==='pollo' ? `${textoMedios(v.n)} pollo${v.n>1?'s':''}` : `${v.n}`;
+    return `<div class="crl"><span>${esc(k)}</span><b>${q}</b></div>`;
+  }).join('');
+  const titulo = pdFiltro==='hoy' ? 'Para preparar · hoy' : pdFiltro==='manana' ? 'Para preparar · mañana' : 'Para preparar';
+  document.getElementById('pd_prep').innerHTML = `<h4>${titulo}</h4><p class="hint" style="margin:0 0 6px">Lo que falta entregar, por producto</p>` +
+    (filas || '<p class="hint">Nada pendiente.</p>') +
+    (filas ? `<p class="hint" style="color:var(--accent-light);margin-top:8px">Esta carne ya está comprometida: apártala antes de abrir mostrador.</p>` : '');
+  const nEnv = outbox.filter(i=>i.action==='pedido').length;
+  document.getElementById('pd_sync').textContent = (nEnv ? `${nEnv} por enviar a la hoja · ` : '') + pdSyncTxt;
+}
+
+/* ---------- Captura ---------- */
+function nuevoPed(){
+  ped = {'ID': nuevoId(), 'Estado':'Pendiente', 'Fecha recoger': hoy(), 'Hora':'', 'Tomó': localStorage.getItem('carnitas_ultimo_tomo') || '', 'Forma de pago':'Al recoger', 'Método abono':''};
+  pdLineas = [];
+  pdCat = Object.keys(CATS)[0];
+  llenarFormPed();
+  document.getElementById('hsub').textContent = 'Nuevo pedido';
+  irPed('nuevo');
+}
+
+function abrirPed(id){
+  const p = pedidos.find(x=>x['ID']===id);
+  if(!p) return;
+  if(estadoPed(p)!=='Pendiente'){ toast(`Pedido ${estadoPed(p).toLowerCase()}${p['Ticket venta'] ? ' · ticket ' + p['Ticket venta'] : ''}`); return; }
+  ped = Object.assign({}, p);
+  pdLineas = lineasDe(p);
+  llenarFormPed();
+  document.getElementById('hsub').textContent = (ped['Folio'] || 'Pedido') + ' · ' + ped['Cliente'];
+  irPed('nuevo');
+}
+
+function llenarFormPed(){
+  const set = (id, v)=>{ document.getElementById(id).value = v==null ? '' : v; };
+  set('pd_cliente', ped['Cliente']); set('pd_tel', ped['Teléfono']); set('pd_notas', ped['Notas']);
+  set('pd_hora', pdHora(ped)); set('pd_fecha', fechaPed(ped)); set('pd_abono', ped['Forma de pago']==='Abono' ? ped['Abono'] : '');
+  document.getElementById('pd_folio').textContent = ped['Folio'] || (ped['Creado'] ? 'Por enviar' : 'Nuevo pedido');
+  document.getElementById('pd_qty').innerHTML = '';
+  renderDiaPed(); renderTomoPed(); renderPagoPed(); renderChipsPed(); renderGridPed(); renderLineasPed();
+  document.getElementById('pd_btns').innerHTML = ped['Creado']
+    ? `<button onclick="cancelarPed()">Cancelar pedido</button><button class="pri" onclick="guardarPed()">Guardar cambios</button>`
+    : `<button onclick="irPed('lista')">Descartar</button><button class="pri" onclick="guardarPed()">Guardar pedido</button>`;
+}
+
+function renderDiaPed(){
+  const f = fechaPed(ped), h = hoy(), m = sumarDias(h,1);
+  const sel = f===h ? 0 : f===m ? 1 : 2;
+  document.getElementById('pd_dia').innerHTML = [['Hoy',h],['Mañana',m],['Otra fecha','']].map(([t,v],i)=>`<button class="${i===sel?'on':''}" onclick="pdDia('${v}')">${t}${i<2?' · '+esc(fechaCorta(v)):''}</button>`).join('');
+  document.getElementById('pd_fecha').classList.toggle('hidden', sel!==2);
+  renderHorasPed();
+}
+function pdDia(v){
+  if(v){ ped['Fecha recoger'] = v; }
+  else { const i = document.getElementById('pd_fecha'); if(!i.value || [hoy(), sumarDias(hoy(),1)].includes(i.value)) i.value = sumarDias(hoy(), 2); ped['Fecha recoger'] = i.value; }
+  renderDiaPed();
+  if(!v) document.getElementById('pd_fecha').classList.remove('hidden');
+}
+function pdFechaCambio(){ const v = val('pd_fecha'); if(v){ ped['Fecha recoger'] = v; renderHorasPed(); } }
+
+// Horas rápidas: hoy, cada media hora desde la siguiente; otro día, de 9 a 15
+function renderHorasPed(){
+  let horas = [];
+  if(fechaPed(ped)===hoy()){
+    const d = new Date(); let t = d.getHours()*60 + d.getMinutes() + 15; t = Math.ceil(t/30)*30;
+    for(let i=0;i<7 && t<22*60;i++, t+=30) horas.push(`${pad(Math.floor(t/60))}:${pad(t%60)}`);
+  } else horas = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00'];
+  const actual = val('pd_hora');
+  document.getElementById('pd_horas').innerHTML = horas.map(x=>`<button type="button" class="${x===actual?'on':''}" onclick="document.getElementById('pd_hora').value='${x}';pdMarcarHora()">${horaTxt(x)}</button>`).join('');
+}
+function pdMarcarHora(){ const v = val('pd_hora'); document.querySelectorAll('#pd_horas button').forEach(b=>b.classList.toggle('on', b.textContent===horaTxt(v))); }
+
+function renderTomoPed(){
+  const nombres = [...new Set(['Miguel'].concat(pdTomadores))];
+  const t = ped['Tomó'] || '';
+  if(t && !nombres.includes(t)) nombres.push(t);
+  document.getElementById('pd_tomo').innerHTML = nombres.map(n=>`<button type="button" class="${n===t?'on':''}" onclick="pdTomo('${jsq(n)}')">${esc(n)}</button>`).join('') +
+    `<button type="button" onclick="pdTomo(null)">+ Otro</button>`;
+  document.getElementById('pd_tomo_otro').classList.add('hidden');
+}
+function pdTomo(n){
+  if(n==null){ ped['Tomó'] = ''; document.querySelectorAll('#pd_tomo button').forEach(b=>b.classList.remove('on')); const i = document.getElementById('pd_tomo_otro'); i.classList.remove('hidden'); i.value = ''; i.focus(); return; }
+  ped['Tomó'] = n;
+  document.getElementById('pd_tomo_otro').classList.add('hidden');
+  document.querySelectorAll('#pd_tomo button').forEach(b=>b.classList.toggle('on', b.textContent===n));
+}
+
+function renderPagoPed(){
+  document.getElementById('pd_pago').innerHTML = PED_FORMAS.map(([k,t,d])=>`<button type="button" class="${ped['Forma de pago']===k?'on':''}" onclick="pdForma('${k}')">${t}<small>${d}</small></button>`).join('');
+  document.getElementById('pd_metodo').innerHTML = ['Efectivo','Tarjeta','Transferencia'].map(m=>`<button type="button" class="${ped['Método abono']===m?'on':''}" onclick="pdMetodo('${m}')">${m==='Transferencia'?'Transf.':m}</button>`).join('');
+  calcPed();
+}
+function pdForma(k){ ped['Forma de pago'] = k; renderPagoPed(); if(k==='Abono') enfocar('pd_abono'); }
+function pdMetodo(m){ ped['Método abono'] = m; renderPagoPed(); }
+
+function renderChipsPed(){
+  document.getElementById('pd_chips').innerHTML = Object.keys(CATS).map(c=>`<button type="button" class="chip ${c===pdCat?'active':''}" onclick="pdCat='${jsq(c)}';document.getElementById('pd_qty').innerHTML='';renderChipsPed();renderGridPed()">${esc(etqCat(c))}</button>`).join('');
+}
+function renderGridPed(){
+  const g = document.getElementById('pd_grid');
+  g.innerHTML = '';
+  CATS[pdCat].productos.forEach(p=>{
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'prod'; d.textContent = p;
+    d.onclick = ()=>{ document.querySelectorAll('#pd_grid .prod').forEach(el=>el.classList.remove('selected')); d.classList.add('selected'); modoCaptura = null; abrirCantidad(p); };
+    g.appendChild(d);
+  });
+}
+function renderLineasPed(){
+  document.getElementById('pd_lineas').innerHTML = pdLineas.length
+    ? pdLineas.map((it,i)=>`<div class="tkline"><span class="lbl">${esc(etiquetaItem(it))}</span><b>${fmt(it.total)}</b><button class="x" onclick="pdLineas.splice(${i},1);renderLineasPed()" aria-label="Quitar">✕</button></div>`).join('')
+    : '<p class="hint">Toca un producto para agregarlo.</p>';
+  calcPed();
+}
+
+function totalPed(){ return Math.round(pdLineas.reduce((s,i)=>s+i.total,0)); }
+function calcPed(){
+  if(!ped) return;
+  const total = totalPed(), forma = ped['Forma de pago'];
+  const pagado = forma==='Pagado' ? total : forma==='Abono' ? Math.min(total, Math.max(0, num(val('pd_abono')))) : 0;
+  document.getElementById('pd_abonobox').classList.toggle('hidden', forma==='Al recoger');
+  document.getElementById('pd_montobox').classList.toggle('hidden', forma!=='Abono');
+  document.getElementById('pd_total').textContent = fmt(total);
+  document.getElementById('pd_pagado').textContent = fmt(pagado);
+  document.getElementById('pd_saldo').textContent = fmt(total - pagado);
+  document.getElementById('pd_bartot').textContent = fmt(total);
+}
+
+function guardarPed(){
+  if(!ped) return;
+  const otro = document.getElementById('pd_tomo_otro');
+  if(!otro.classList.contains('hidden') && otro.value.trim()) ped['Tomó'] = otro.value.trim();
+  const cliente = val('pd_cliente').trim(), hora = val('pd_hora'), total = totalPed(), forma = ped['Forma de pago'];
+  const abono = forma==='Pagado' ? total : forma==='Abono' ? Math.round(num(val('pd_abono'))) : 0;
+  const err = !cliente ? 'Falta el nombre del cliente' : !fechaPed(ped) ? 'Falta el día' : !hora ? 'Falta la hora en que pasa' : !ped['Tomó'] ? 'Falta quién tomó el pedido'
+    : !pdLineas.length ? 'Agrega al menos un producto' : forma==='Abono' && !(abono>0) ? 'Captura el monto del abono'
+    : forma==='Abono' && abono>=total ? 'El abono cubre todo: elige "Ya pagó todo"' : forma!=='Al recoger' && !ped['Método abono'] ? 'Elige con qué pagó' : null;
+  if(err){ toast(err, true); document.getElementById('pd_side').classList.add('abierto'); return; }
+  const previo = pedidos.find(p=>p['ID']===ped['ID']);
+  const cambioAbono = !previo || num(previo['Abono'])!==abono || previo['Método abono']!==ped['Método abono'];
+  Object.assign(ped, {
+    'Cliente': cliente, 'Teléfono': val('pd_tel').trim(), 'Hora': hora, 'Notas': val('pd_notas').trim(),
+    'Detalle': JSON.stringify(pdLineas), 'Productos': pdLineas.map(etiquetaItem).join(' · '),
+    'Kg carne': Math.round(pdLineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
+    'Total': total, 'Abono': abono, 'Saldo': total - abono,
+    'Método abono': forma==='Al recoger' ? '' : ped['Método abono'],
+    'Fecha abono': abono>0 ? (cambioAbono ? fechaHoraSheets() : (previo['Fecha abono'] || fechaHoraSheets())) : ''
+  });
+  if(!ped['Creado']) ped['Creado'] = fechaHoraSheets();
+  try{ localStorage.setItem('carnitas_ultimo_tomo', ped['Tomó']); }catch(e){}
+  // Si cambió la hora, que vuelva a avisar
+  if(previo && (pdHora(previo)!==hora || fechaPed(previo)!==fechaPed(ped))){ delete pdAvisados[ped['ID']]; delete pdListos[ped['ID']]; guardarJSON('carnitas_ped_avisados', pdAvisados); guardarJSON('carnitas_ped_listos', pdListos); }
+  encolarPed(Object.assign({}, ped));
+  pedirPermisoAvisos();
+  toast(previo ? 'Pedido actualizado' : `Pedido guardado · te aviso ${PED_AVISO_MIN} min antes`);
+  pdFiltro = fechaPed(ped)===hoy() ? 'hoy' : fechaPed(ped)===sumarDias(hoy(),1) ? 'manana' : 'pend';
+  irPed('lista');
+}
+
+/** Guarda en la tablet y encola el envío a la hoja (una sola entrada por pedido). */
+function encolarPed(p){
+  const i = pedidos.findIndex(x=>x['ID']===p['ID']);
+  const sinVentas = Object.assign({}, p); delete sinVentas.ventas;
+  if(i>=0) pedidos[i] = sinVentas; else pedidos.push(sinVentas);
+  guardarPeds();
+  outbox = outbox.filter(x=>!(x.action==='pedido' && x.ped['ID']===p['ID'] && !x.ped.ventas));
+  outbox.push({id: nuevoId(), action:'pedido', ped: p, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox);
+  updateBadge();
+  enviarPendientes().then(()=>{ if(vistaActual==='pedidos' && !capturaPedido) renderListaPed(); });
+  revisarAlarmas();
+}
+
+/** Respuesta de la hoja: guarda el folio y el estado que asignó. */
+function pedEnviado(item, r){
+  const p = pedidos.find(x=>x['ID']===item.ped['ID']);
+  [p, ped && ped['ID']===item.ped['ID'] ? ped : null].forEach(o=>{
+    if(!o) return;
+    o['Folio'] = r.folio;
+    if(r.estado) o['Estado'] = r.estado;
+    if(r.ticket) o['Ticket venta'] = r.ticket;
+  });
+  outbox.forEach(x=>{ if(x.action==='pedido' && x.ped['ID']===item.ped['ID']) x.ped['Folio'] = r.folio; });
+  guardarPeds();
+}
+
+/* ---------- Cancelar / No pasó ---------- */
+function cancelarPed(id){
+  const p = id ? pedidos.find(x=>x['ID']===id) : ped;
+  if(!p) return;
+  const abono = num(p['Abono']);
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <h2>${esc(p['Cliente'])} · ${esc(p['Folio']||'pedido')}</h2>
+        <label style="margin-top:0">¿Qué pasó?</label>
+        <div class="seg" id="pdc_tipo"><button class="on" onclick="marcarSeg('pdc_tipo',0)">No pasó</button><button onclick="marcarSeg('pdc_tipo',1)">Canceló</button></div>
+        <label for="pdc_motivo">Motivo y qué pasó con lo apartado</label>
+        <input type="text" id="pdc_motivo" placeholder="${abono>0 ? `Ej. abono de ${fmt(abono)} queda a favor` : 'Ej. no contestó, se vendió en mostrador'}">
+        <button class="addbtn" onclick="confirmarCancelPed('${jsq(p['ID'])}')">Guardar</button>
+        <button class="addbtn alt" onclick="cerrarModal()">Regresar</button>
+      </div>
+    </div>`;
+}
+function confirmarCancelPed(id){
+  const p = pedidos.find(x=>x['ID']===id) || (ped && ped['ID']===id ? ped : null);
+  if(!p) return;
+  const noPaso = document.querySelector('#pdc_tipo button').classList.contains('on');
+  const nuevo = Object.assign({}, p, {'Estado': noPaso ? 'No pasó' : 'Cancelado', 'Motivo': val('pdc_motivo').trim()});
+  cerrarModal();
+  encolarPed(nuevo);
+  toast(noPaso ? 'Marcado como "No pasó"' : 'Pedido cancelado');
+  irPed('lista');
+}
+
+/* ---------- Entregar ---------- */
+function abrirEntrega(id){
+  const p = pedidos.find(x=>x['ID']===id);
+  if(!p || estadoPed(p)!=='Pendiente') return;
+  pdEnt = {p, lineas: lineasDe(p).map(it=>Object.assign({}, it)), metodo: null};
+  pdEnt.pidio = pdEnt.lineas.map(etiquetaItem);
+  if(!pdEnt.lineas.length){ toast('El pedido no tiene productos. Ábrelo y agrégalos.', true); return; }
+  const tomo = p['Tomó'] ? ` · lo tomó ${esc(p['Tomó'])}` : '';
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet wide">
+        <h2>Entregar a ${esc(p['Cliente'])}</h2>
+        <p class="hint" style="margin:-6px 0 10px">${esc(p['Folio']||'Pedido')} · ${esc(fechaCorta(fechaPed(p)))} · ${horaTxt(pdHora(p))}${tomo}${p['Notas'] ? ' · ' + esc(p['Notas']) : ''}</p>
+        <div class="sheetcols">
+          <div>
+            <div class="pdent" id="pde_lineas"></div>
+            <p class="hint">Si al pesar sale distinto, ajústalo aquí: la venta se guarda con lo que de verdad se llevó.</p>
+          </div>
+          <div>
+            <div id="pde_tot"></div>
+            <div id="pde_pago"></div>
+            <button class="addbtn" onclick="entregarPed()">Entregar y registrar venta</button>
+            <p class="hint">Se agrega a Ventas con ticket ${esc(p['Folio']||'del pedido')} y la fecha de hoy. No se vuelve a capturar nada.</p>
+            <div class="ctwo" style="margin-top:6px"><button class="addbtn alt" onclick="cancelarPed('${jsq(p['ID'])}')">No pasó / canceló</button><button class="addbtn alt" onclick="cerrarModal();abrirPed('${jsq(p['ID'])}')">Editar pedido</button></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  renderEntrega();
+}
+function renderEntrega(){
+  document.getElementById('pde_lineas').innerHTML = pdEnt.lineas.map((it,i)=>{
+    const pesable = it.modo==='Fracción' || it.modo==='Gramos';
+    const q = it.modo==='Gramos' ? num(it.cantidad)/1000 : num(it.cantidad);
+    return `<div class="ln"><span>${esc(it.producto)}<br><small>pidió ${esc(pdEnt.pidio[i])}</small></span>
+      ${pesable ? `<span><input type="number" step="0.005" min="0" inputmode="decimal" value="${+q.toFixed(3)}" aria-label="Kilos de ${esc(it.producto)}" onchange="pdPeso(${i}, this.value)"> kg</span>` : ''}
+      <b>${fmt(it.total)}</b></div>`;
+  }).join('');
+  const total = Math.round(pdEnt.lineas.reduce((s,i)=>s+i.total,0)), abono = num(pdEnt.p['Abono']);
+  const cobrar = total - abono;
+  document.getElementById('pde_tot').innerHTML = `
+    <div class="crl"><span>Total</span><b>${fmt(total)}</b></div>
+    ${abono>0 ? `<div class="crl"><span>${pdEnt.p['Forma de pago']==='Pagado'?'Pagó':'Abono'} · ${esc(pdEnt.p['Método abono']||'')} · ${esc(fechaCorta(String(pdEnt.p['Fecha abono']||'').slice(0,10)))}</span><b style="color:var(--good)">− ${fmt(abono)}</b></div>` : ''}
+    <div class="crl big"><span>${cobrar>=0 ? 'Cobrar ahora' : 'A favor del cliente'}</span><b style="color:var(--accent-light)">${fmt(Math.abs(cobrar))}</b></div>`;
+  document.getElementById('pde_pago').innerHTML = cobrar>0
+    ? `<label>Método de pago</label><div class="paysel">${['Efectivo','Tarjeta','Transferencia'].map(m=>`<button class="${pdEnt.metodo===m?'on':''}" onclick="pdEnt.metodo='${m}';renderEntrega()">${m==='Transferencia'?'Transf.':m}</button>`).join('')}</div>`
+    : cobrar<0 ? `<p class="hint" style="color:var(--accent-light)">Pesó menos de lo pagado: devuélvele ${fmt(-cobrar)} o déjalo a favor (anótalo en el pedido).</p>` : '';
+}
+function pdPeso(i, v){
+  const it = pdEnt.lineas[i], kg = num(v);
+  if(!(kg>0)){ toast('Captura los kilos', true); renderEntrega(); return; }
+  if(it.modo==='Gramos'){ it.cantidad = Math.round(kg*1000); it.total = it.precioUnit*kg; }
+  else { it.modo = 'Fracción'; it.cantidad = Math.round(kg*1000)/1000; it.total = precioFraccion(it.producto, it.cantidad) || it.precioUnit*kg; }
+  renderEntrega();
+}
+function entregarPed(){
+  const p = pdEnt.p, total = Math.round(pdEnt.lineas.reduce((s,i)=>s+i.total,0)), abono = num(p['Abono']);
+  const cobrar = Math.max(0, total - abono);
+  if(cobrar>0 && !pdEnt.metodo){ toast(`Elige cómo pagó los ${fmt(cobrar)}`, true); return; }
+  const metodo = cobrar>0 ? pdEnt.metodo : (p['Método abono'] || 'Efectivo');
+  const fecha = fechaHoraSheets();
+  const ventas = pdEnt.lineas.map(it=>[fecha, p['Folio'] || 'PED-' + p['ID'], it.categoria, it.producto, it.modo, it.cantidad, Math.round(it.precioUnit), Math.round(it.total), metodo]);
+  const nuevo = Object.assign({}, p, {
+    'Estado':'Entregado', 'Fecha entrega': fecha, 'Detalle': JSON.stringify(pdEnt.lineas),
+    'Productos': pdEnt.lineas.map(etiquetaItem).join(' · '), 'Kg carne': Math.round(pdEnt.lineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
+    'Total': total, 'Saldo': cobrar, 'Método saldo': metodo, ventas
+  });
+  cerrarModal();
+  encolarPed(nuevo);
+  delete pdListos[p['ID']]; guardarJSON('carnitas_ped_listos', pdListos);
+  toast(`Pedido entregado · ${cobrar>0 ? 'cobraste ' + fmt(cobrar) + ' ' + metodo.toLowerCase() : 'ya estaba pagado'}`);
+  if(vistaActual==='pedidos') renderListaPed();
+}
+
+/** Renglones de Ventas de pedidos entregados que aún no llegan a la hoja (para el reporte del día). */
+function ventasPedPendientes(){ return outbox.filter(i=>i.action==='pedido' && i.ped && Array.isArray(i.ped.ventas)).flatMap(i=>i.ped.ventas); }
+
+/**
+ * Ajuste del corte de caja por pedidos: la venta de un pedido entra completa el día que se entrega
+ * con el método del saldo, pero el abono se cobró el día del abono con su propio método.
+ * Devuelve, por método, cuánto restar (abonos cobrados otro día) y cuánto sumar (abonos recibidos hoy).
+ */
+function ajusteCajaPed(dia){
+  const aj = {Efectivo:0, Tarjeta:0, Transferencia:0}, info = {entregados:0, montoEnt:0, previos:0, hoyRec:0};
+  pedidos.forEach(p=>{
+    const ab = num(p['Abono']), fAb = String(p['Fecha abono']||'').slice(0,10);
+    if(estadoPed(p)==='Entregado' && String(p['Fecha entrega']||'').slice(0,10)===dia){
+      info.entregados++; info.montoEnt += num(p['Total']);
+      if(ab>0){ const m = p['Método saldo'] || p['Método abono']; aj[m] = (aj[m]||0) - ab; if(fAb!==dia) info.previos += ab; }
+    }
+    if(ab>0 && fAb===dia){ const m = p['Método abono']; aj[m] = (aj[m]||0) + ab; if(!(estadoPed(p)==='Entregado' && String(p['Fecha entrega']||'').slice(0,10)===dia)) info.hoyRec += ab; }
+  });
+  return {aj, info};
+}
+
+/** kg de carne apartados en pedidos pendientes de la semana vie→jue. */
+function kgPedidosSemana(vie){
+  const fin = sumarDias(vie, 6);
+  const L = pedidos.filter(p=>estadoPed(p)==='Pendiente' && fechaPed(p)>=vie && fechaPed(p)<=fin);
+  return {kg: L.reduce((s,p)=>s+num(p['Kg carne']),0), n: L.length};
+}
+
+/* ---------- Aviso 15 minutos antes ---------- */
+let audioCtx = null;
+document.addEventListener('pointerdown', ()=>{
+  // El navegador solo deja sonar después de que tocas la pantalla
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    else if(audioCtx.state==='suspended') audioCtx.resume();
+  }catch(e){}
+}, {passive:true});
+
+function sonarAviso(){
+  if(!audioCtx) return;
+  try{
+    const t0 = audioCtx.currentTime;
+    [0, 0.35, 0.7, 1.4, 1.75, 2.1].forEach(d=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t0+d);
+      g.gain.exponentialRampToValueAtTime(0.5, t0+d+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+d+0.25);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0+d); o.stop(t0+d+0.3);
+    });
+  }catch(e){}
+}
+
+async function pedirPermisoAvisos(){
+  if('Notification' in window && Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} }
+}
+
+async function notificarPed(lista){
+  if(!('Notification' in window) || Notification.permission!=='granted') return;
+  const x = lista[0].p;
+  const titulo = `Prepara el pedido de ${x['Cliente']}`;
+  const cuerpo = `Pasa a las ${horaTxt(pdHora(x))} · ${x['Productos']}` + (lista.length>1 ? ` (+${lista.length-1} más)` : '');
+  try{
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if(reg) await reg.showNotification(titulo, {body: cuerpo, tag: 'ped-' + x['ID'], icon: 'icon.png', requireInteraction: true});
+    else new Notification(titulo, {body: cuerpo, icon: 'icon.png'});
+  }catch(e){}
+}
+
+function pedidosProximos(){
+  const h = hoy();
+  return pedidos.filter(p=>estadoPed(p)==='Pendiente' && fechaPed(p)===h && pdHora(p))
+    .map(p=>({p, min: minutosPara(p)})).filter(x=>x.min!=null && x.min<=PED_AVISO_MIN)
+    .sort((a,b)=>a.min-b.min);
+}
+
+function revisarAlarmas(){
+  const prox = pedidosProximos();
+  // Avisa una vez por pedido; si se abrió la app muy tarde (más de 30 min atrasado), solo se muestra en la barra
+  const nuevos = prox.filter(x=>!pdAvisados[x.p['ID']] && x.min>=-30);
+  if(nuevos.length){
+    nuevos.forEach(x=>pdAvisados[x.p['ID']] = Date.now());
+    // Limpia avisos viejos (más de 3 días)
+    Object.keys(pdAvisados).forEach(k=>{ if(Date.now()-pdAvisados[k] > 3*86400000) delete pdAvisados[k]; });
+    guardarJSON('carnitas_ped_avisados', pdAvisados);
+    sonarAviso();
+    if(navigator.vibrate) try{ navigator.vibrate([400,200,400,200,400]); }catch(e){}
+    notificarPed(nuevos);
+    if(!document.querySelector('#modalRoot .overlay')) abrirAvisoPed(nuevos);
+  }
+  renderBannerPed(prox.filter(x=>!pdListos[x.p['ID']]));
+}
+
+function abrirAvisoPed(lista){
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <h2>Es hora de preparar ${lista.length===1 ? 'un pedido' : lista.length + ' pedidos'}</h2>
+        ${lista.map(({p,min})=>`<div class="crl big" style="border-top:0;padding-top:0"><span>${horaTxt(pdHora(p))} · ${esc(p['Cliente'])}</span><b style="font-size:14px;color:var(--accent-light)">${cuandoTxt(min)}</b></div>
+          <p class="hint" style="margin:2px 0 10px">${esc(p['Productos'])}${p['Notas'] ? ' · ' + esc(p['Notas']) : ''}</p>`).join('')}
+        <button class="addbtn" onclick="${lista.map(x=>`pdListos['${jsq(x.p['ID'])}']=1;`).join('')}guardarJSON('carnitas_ped_listos', pdListos);cerrarModal();revisarAlarmas()">Ya lo estoy preparando</button>
+        <button class="addbtn alt" onclick="cerrarModal();pdFiltro='hoy';irVista('pedidos')">Ver pedidos</button>
+      </div>
+    </div>`;
+}
+
+function renderBannerPed(lista){
+  const b = document.getElementById('pdAviso');
+  if(!b) return;
+  if(!lista.length){ b.classList.add('hidden'); b.innerHTML = ''; return; }
+  b.classList.remove('hidden');
+  b.innerHTML = lista.slice(0,3).map(({p,min})=>`<div class="r ${min<0?'tarde':''}"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M5 3 2 6M19 3l3 3"/></svg>
+      <span><b>${horaTxt(pdHora(p))} · ${esc(p['Cliente'])}</b> · ${cuandoTxt(min)} · ${esc(p['Productos'])}</span>
+      <button class="alt" onclick="pdListos['${jsq(p['ID'])}']=1;guardarJSON('carnitas_ped_listos', pdListos);revisarAlarmas()">Listo</button>
+      <button onclick="abrirEntrega('${jsq(p['ID'])}')">Entregar</button></div>`).join('') +
+    (lista.length>3 ? `<div class="r"><span>y ${lista.length-3} más…</span><button onclick="pdFiltro='hoy';irVista('pedidos')">Ver</button></div>` : '');
+}
+
+/* =========================================================
    Arranque
    ========================================================= */
 window.addEventListener('online', enviarPendientes);
@@ -2758,8 +3477,14 @@ setInterval(()=>{ if(outbox.length) enviarPendientes(); }, 60000);
 window.addEventListener('load', ()=>{
   document.getElementById('verInicio').textContent = `v${APP_VERSION}`;
   renderChips(); renderGrid(); renderTicket(); updateBadge();
-  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); }
+  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); }
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  revisarAlarmas();
 });
+// Pedidos: revisa cada 20 s si toca avisar y cada 5 min trae los pedidos de la hoja
+setInterval(revisarAlarmas, 20000);
+setInterval(()=>{ if(servicioListo() && document.visibilityState==='visible') cargarPedidos(true); }, 300000);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') revisarAlarmas(); });
 </script>
 </body>
 </html>

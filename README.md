@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.7.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.8.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -33,6 +33,8 @@ Carnitas App reemplazó una hoja de cálculo manual y una app de terceros como s
 **Cotizaciones para eventos** (v2.4): se cotiza por persona con paquete y extras, con IVA opcional si el cliente pide factura. Cada cotización recibe folio `COT-AA-####`, pasa por Borrador → Enviada → Confirmada (anticipo de 50%) → Liquidada → Convertida en venta, y se puede marcar como Rechazada con motivo. El margen estimado solo se ve en la app. Se guarda en la pestaña `Cotizaciones`.
 
 **Planear la semana** (v2.6, antes *Asuetos y pronóstico*): calcula la venta esperada del fin de semana y el **pedido sugerido de carne cruda**. El pedido es igual a los kilos a vender multiplicados por los kilos crudos que realmente compras por cada kilo vendido. Ese factor es la mediana de 8 semanas y descuenta la carne que sobró. El calendario de **fechas atípicas** (pestaña `Asuetos`) marca cada fecha como ▼ baja, ▲ sube o ? por confirmar, y le da dos impactos: el que dicen tus datos y el que decides tú, que es el que se usa. Después del fin de semana, la app te pide confirmar si la próxima vez usas lo que realmente pasó. El calendario se puede precargar con los festivos de la LFT, Semana Santa, las fechas publicadas de la SEP y de San Luis Potosí, y fechas comerciales como el Día de las Madres y el Día del Padre. Tus fechas propias pueden repetirse cada año. El **cierre del domingo** registra la carne cocida que sobró en la pestaña `Cierres`. El apartado también compara cada fecha contra la misma del año anterior.
+
+**Pedidos** (v2.8): apartados para recoger, casi siempre del mismo día. Cada pedido guarda cliente, teléfono opcional, día y hora en que pasa, quién lo tomó, productos del mismo catálogo y precios que Ventas, notas y cómo paga: *ya pagó todo*, *dejó abono* (monto y método) o *paga al recoger*, con el saldo calculado. Recibe folio `PED-####` y pasa de Pendiente a Entregado, No pasó o Cancelado (con motivo). **15 minutos antes** de la hora acordada la app suena, vibra, manda notificación (si das permiso) y muestra una barra fija con el pedido hasta que lo marcas como listo o lo entregas; el aviso funciona mientras la app está abierta en la tablet. Al **entregar** se ajusta el peso real, se cobra el saldo y el pedido se vuelve venta normal en `Ventas` con el folio como ticket y la fecha de entrega, sin volver a capturar. El corte de caja resta los abonos cobrados otro día y suma los recibidos hoy, y Planear la semana muestra los kilos ya apartados (sin sumarlos: el histórico de ventas ya incluye pedidos). Se guarda en la pestaña `Pedidos`.
 
 La app usa la identidad de **Carnitas Estilo Clay**: paleta «Cobre y Noche» (Naranja Cazo `#E36414`, Azul Noche `#1B263B`, Ámbar `#F2A541`, Manteca `#FFF8F0`, Cobre `#B84A00`), letras Kanit y Archivo, y el escudo de la marca como ícono.
 
@@ -162,6 +164,7 @@ carnitas-app/
 | Cotizaciones | Un renglón por cotización (folio, cliente, evento, importes, pagos y estado) |
 | Asuetos | Fecha inicio · Fecha fin · Nombre · Tipo · Impacto estimado (%) · Considerar · Notas · ID · Actualizado · Efecto · Repetir · Fuente · Real (%) · Revisado |
 | Cierres | Fecha · Carne sobrante (kg) · Notas |
+| Pedidos | Folio · ID · Creado · Actualizado · Estado · Cliente · Teléfono · Fecha recoger · Hora · Tomó · Productos · Detalle · Kg carne · Total · Forma de pago · Abono · Método abono · Fecha abono · Saldo · Método saldo · Fecha entrega · Ticket venta · Notas · Motivo |
 
 ---
 
@@ -192,6 +195,7 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 
 | Versión | Cambios |
 |---|---|
+| **2.8.0** | **Pedidos** para recoger: captura con catálogo y precios de Ventas, quién lo tomó, pago completo / abono / al recoger con saldo, estados Pendiente → Entregado / No pasó / Cancelado, **aviso 15 min antes** (sonido, vibración, notificación y barra fija), entrega con peso real que se registra en `Ventas` con ticket `PED-####` · corte de caja ajustado por abonos · kilos apartados en Planear la semana · KPIs de % que no pasan, ticket promedio y quién toma más pedidos · `sw.js` mínimo (sin caché) para las notificaciones · servicio: pestaña `Pedidos`, acciones `pedidos` (GET, incluye nombres de Sueldos) y `guardarPedido` (POST, folio con candado, una sola venta por pedido) |
 | **2.7.0** | **Clientes perdidos** en el reporte de Ventas (día y semana) y en el tablero 2.4.0: número de clientes, venta perdida estimada (monto capturado o kilos/piezas valorados con tus precios), demanda real (venta + perdida) y % no atendido, qué buscaban, a qué hora y por qué · **Planear la semana** usa la demanda (venta + venta perdida) para no repetir faltantes; el factor crudo/vendido sigue con lo vendido · servicio: `ventas` devuelve `perdidas`, `rango` incluye `VentasPerdidas`, nueva acción `perdidas` |
 | **2.6.0** | **Planear la semana**: pedido sugerido de carne cruda con el factor real de compra contra venta (descuenta lo que sobró), venta esperada con rango y comparación con hace un año · fechas atípicas con efecto ▼/▲/?, impacto de tus datos contra el tuyo y aviso para revisar después del fin de semana · fechas propias que se repiten cada año · precarga ampliada (SEP 2025-2026, FENAPO, Xantolo, Día del Maestro de Primaria SLP, regreso a clases, Día de las Madres y Día del Padre) · cierre del domingo con la carne sobrante (pestaña `Cierres`) · pestaña Histórico con compra contra venta · servicio: `semanal` trae kilos comprados y sobrantes |
 | **2.5.0** | Apartado **Asuetos y pronóstico**: pestaña `Asuetos` con alta/edición/borrado y precarga de festivos de México (con su puente) · pronóstico semanal de venta y kilos de carne ajustado por asueto (impacto capturado, histórico del mismo asueto o promedio de asuetos, con encogimiento hacia 0% cuando hay pocos datos) · tabla de asuetos pasados vs. fin de semana normal · aviso de semana de asueto en la vista Semana · servicio: acciones `asuetos`, `semanal` y `guardarAsuetos` · ícono `icon-asuetos` |
