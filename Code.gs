@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.8.0
+ * Versión: 2.9.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.8.0';
+const SCRIPT_VERSION = '2.9.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -35,12 +35,14 @@ function tzHoja() {
 // Si una pestaña ya existe con menos columnas, se agregan las que falten al final
 // (nunca se mueven ni se borran columnas existentes).
 const HOJAS = {
-  Ventas:         ['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago'],
+  // Categoría 'Regalo' = cortesía: Total es lo que vale, no lo que se cobró (no cuenta como venta). Nota = motivo.
+  Ventas:         ['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago','Nota'],
   Insumos:        ['Fecha','Categoría','Producto','Cantidad','Tipo','Precio unitario','Costo total','Proveedor'],
   Gastos:         ['Fecha','Categoría','Descripción','Monto','Proveedor'],
   Sueldos:        ['Fecha','Nombre','Puesto','Días trabajados','Monto pagado'],
   VentasPerdidas: ['Fecha','Categoría','Kilos estimados','Motivo','Monto estimado','Piezas estimadas'],
-  Precios:        ['Producto','Precio','Precio medio','Precio cuarto'],
+  // Estado: vacío o 'Se vende' · 'Pausada' · 'Ya no'. Solo oculta el producto de la captura; el historial no cambia.
+  Precios:        ['Producto','Precio','Precio medio','Precio cuarto','Estado','Estado desde'],
   Cuenta:         ['Campo','Valor'],
   Cotizaciones:   ['Folio','ID','Creada','Actualizada','Estado','Cliente','WhatsApp','Ocasión','Fecha evento','Horario',
                    'Ubicación','Zona','Personas','Precio por persona','Extras','Cazo','Facturar','Subtotal','IVA','Total',
@@ -62,6 +64,9 @@ const HOJAS = {
 
 // Cortes que se cocinan: los que cuentan para el pedido de carne (sin manteca, pellet ni cuero)
 const CORTES_COCCION = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo'];
+
+// Productos de la categoría Carne en la app (para contar la carne regalada en cortesías)
+const CARNE_VENTA = ['Surtido','Maciza','Pierna','Chamorro','Buche','Aldilla','Nuca','Costilla','Cuerito'];
 
 // Renglones que se crean en la pestaña Cuenta (el valor lo llenas tú en la hoja)
 const CAMPOS_CUENTA = ['CLABE','Beneficiario','Institución','Celular (Dimo)'];
@@ -122,6 +127,7 @@ function doPost(e) {
     if (body.action === 'initCuenta')   return responder(inicializarCuenta());
     if (body.action === 'guardarCotizacion') return responder(guardarCotizacion(body.cot));
     if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
+    if (body.action === 'guardarEstados')    return responder(guardarEstados(body.estados));
     if (body.action === 'guardarAsuetos')    return responder(guardarAsuetos(body.asuetos, body.borrar));
     return responder({ ok: false, error: 'Acción no reconocida' });
   } catch (err) {
@@ -390,6 +396,48 @@ function nombresSueldos_() {
   return Object.keys(vistos).sort((a, b) => vistos[b] - vistos[a]);
 }
 
+/* ---------- Qué vendo (estado de cada producto en Precios) ---------- */
+
+/**
+ * estados = { 'Pollo': 'Ya no', 'Torta': 'Pausada', 'Taco': 'Se vende', ... }
+ * Escribe Estado y la fecha del cambio en la pestaña Precios. Agrega el producto si no existe.
+ * No borra ni cambia nada del historial.
+ */
+function guardarEstados(estados) {
+  estados = estados || {};
+  const validos = ['Se vende', 'Pausada', 'Ya no'];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja('Precios');
+    const enc = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), HOJAS.Precios.length)).getValues()[0];
+    const cE = enc.indexOf('Estado') + 1, cD = enc.indexOf('Estado desde') + 1;
+    if (!cE || !cD) throw new Error('Faltan las columnas Estado en Precios');
+    const n = Math.max(sh.getLastRow() - 1, 0);
+    const nombres = n ? sh.getRange(2, 1, n, 1).getValues().map(r => String(r[0]).trim()) : [];
+    const hoy = Utilities.formatDate(new Date(), tzHoja(), 'yyyy-MM-dd');
+    let cambios = 0;
+    Object.keys(estados).forEach(prod => {
+      const e = validos.indexOf(estados[prod]) >= 0 ? estados[prod] : 'Se vende';
+      let fila = nombres.indexOf(String(prod).trim());
+      if (fila < 0) {
+        fila = nombres.length;
+        nombres.push(String(prod).trim());
+        sh.getRange(fila + 2, 1).setValue(String(prod).trim());
+      }
+      const actual = String(sh.getRange(fila + 2, cE).getValue() || 'Se vende');
+      if (actual !== e) {
+        sh.getRange(fila + 2, cE).setValue(e === 'Se vende' ? '' : e);
+        sh.getRange(fila + 2, cD).setValue(e === 'Se vende' ? '' : hoy);
+        cambios++;
+      }
+    });
+    return { ok: true, cambios: cambios };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /* ---------- Días de asueto ---------- */
 
 /**
@@ -468,9 +516,11 @@ function ventasSemanales(desde) {
   leer('Ventas').forEach(r => {
     const d = String(r[0]).slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || (filtro && d < filtro)) return;
-    if (r[2] === 'Regalo' || r[2] === 'Evento') return;
+    if (r[2] === 'Evento') return;
     const sem = viernesDe_(d);
     const s = out[sem] || (out[sem] = { semana: sem, venta: 0, tickets: {}, kg: 0, dias: {} });
+    // Cortesías: no son venta, pero la carne regalada sí sale del cazo (cuenta para el pedido de carne)
+    if (r[2] === 'Regalo') { s.kg += kgCarne_(r); return; }
     s.venta += Number(r[7]) || 0;
     if (r[1]) s.tickets[r[1]] = true;
     s.kg += kgCarne_(r);
@@ -512,7 +562,7 @@ function viernesDe_(iso) {
 
 /** Kilos de carne de un renglón de Ventas (misma regla que la app). */
 function kgCarne_(r) {
-  if (r[2] !== 'Carne') return 0;
+  if (r[2] !== 'Carne' && !(r[2] === 'Regalo' && CARNE_VENTA.indexOf(String(r[3])) >= 0)) return 0;
   const modo = r[4], cant = Number(r[5]) || 0, precio = Number(r[6]) || 0, total = Number(r[7]) || 0;
   if (modo === 'Fracción' || modo === 'Surtido') return cant;
   if (modo === 'Gramos') return cant / 1000;

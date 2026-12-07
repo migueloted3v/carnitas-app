@@ -468,6 +468,49 @@
     .cotside.abierto>.pdpago,.cotside.abierto>#pd_abonobox{display:flex;flex-direction:column}
     .cotside.abierto>h3{display:block}
   }
+  /* Pedidos v2.9: captura igual que una venta */
+  .pdstrip{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:clamp(10px,1.4vw,16px)}
+  .pdstrip .f label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+  .pdstrip .f input{margin:0}
+  .pdstrip .cli{flex:1 1 200px} .pdstrip .tel{flex:0 1 150px} .pdstrip .hora{flex:0 0 120px} .pdstrip .fecha{flex:0 0 160px} .pdstrip .otro{flex:0 1 160px}
+  .pdstrip .ocas button{padding:10px 12px}
+  .pdnotalbl{display:block;font-size:12px;color:var(--muted);margin:4px 0 4px}
+  #ped-nuevo .grid .prod{color:var(--text);font-family:inherit}
+  #ped-nuevo .prod .sub{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:3px}
+  .pdticket h3{margin:6px 0 0}
+  .cotside.abierto>.pdlineas{flex-direction:column}
+  .cortchip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;background:var(--accent-light);color:var(--on-accent);border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+  .vale{display:block;font-size:11px;color:var(--muted);font-weight:500;text-align:right}
+  .cortseg{max-width:320px}
+  .cortseg button.on.cort{background:var(--accent-light);color:var(--on-accent);border-color:var(--accent-light);font-weight:700}
+  .cortk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cortk small{display:block;font-size:12px;color:var(--muted)} .cortk b{display:block;font-family:"Kanit",sans-serif;font-weight:600;font-size:22px;margin:2px 0}
+  /* Qué vendo */
+  .catwrap{display:flex;gap:clamp(12px,1.6vw,18px);align-items:flex-start}
+  .catlist{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .catrow{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+  .catrow.off{opacity:.75}
+  .catrow .top{display:flex;align-items:center;gap:12px}
+  .catrow .nm{flex:1;min-width:0;background:none;border:0;color:var(--text);text-align:left;padding:4px 0;font-family:inherit}
+  .catrow .nm b{font-size:16px} .catrow .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .est3{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px;flex:none}
+  .est3 button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;min-width:84px}
+  .est3 button.e-vende{background:var(--good);color:#12351F} .est3 button.e-pausa{background:var(--accent-light);color:var(--on-accent)} .est3 button.e-no{background:var(--bad);color:#3B0D0A}
+  .catrow .prods{margin-top:8px;border-top:1px solid var(--border);padding-top:6px}
+  .catrow .prods .top{padding:4px 0 4px 12px}
+  .catrow .prods .est3 button{min-width:72px;padding:7px 8px;font-size:12px}
+  .catside{flex:0 0 clamp(240px,28vw,330px);display:flex;flex-direction:column;gap:10px}
+  .catside .dcard p{font-size:13px;line-height:1.45;margin:0 0 6px}
+  @media (max-width:760px), (orientation:portrait){
+    .catwrap{flex-direction:column} .catside{flex:none;width:100%}
+    .catrow .top{flex-wrap:wrap}
+    #pd_side.cotside{position:static;border-radius:12px;border-bottom:1px solid var(--border);margin-top:12px;padding:14px}
+    #pd_side>*:not(.cotbar){display:block}
+    #pd_side>.crl,#pd_side>.cfolio{display:flex}
+    #pd_side>.cotbtns{display:grid}
+    #pd_side>.pdpago{display:flex}
+    #pd_side .cotbar{display:none}
+  }
 </style>
 </head>
 <body>
@@ -601,38 +644,26 @@
     </div>
 
     <div id="ped-nuevo" class="hidden">
-      <div class="cotwrap">
-        <div class="pdform">
-          <div class="formcard">
-            <h3>Cliente</h3>
-            <div class="ctwo">
-              <div><label for="pd_cliente">Nombre *</label><input type="text" id="pd_cliente" placeholder="Ej. Rosa Martínez"></div>
-              <div><label for="pd_tel">Teléfono (opcional)</label><input type="text" id="pd_tel" inputmode="tel" placeholder="Para avisarle o si no pasa"></div>
-            </div>
-          </div>
-          <div class="formcard">
-            <h3>Pasa por él *</h3>
-            <div class="seg" id="pd_dia"></div>
-            <input type="date" id="pd_fecha" class="hidden" onchange="pdFechaCambio()">
-            <div class="ocas pdhoras" id="pd_horas"></div>
-            <label for="pd_hora">O escribe la hora exacta</label><input type="time" id="pd_hora" oninput="pdMarcarHora()">
-          </div>
-          <div class="formcard">
-            <h3>Lo tomó *</h3>
-            <div class="ocas" id="pd_tomo"></div>
-            <input type="text" id="pd_tomo_otro" class="hidden" placeholder="Nombre" style="margin-top:8px">
-          </div>
-          <div class="formcard">
-            <h3>Qué pide *</h3>
-            <div class="chips" id="pd_chips"></div>
-            <div class="grid" id="pd_grid"></div>
-            <div id="pd_qty"></div>
-            <div class="pdlineas" id="pd_lineas"></div>
-            <label for="pd_notas">Notas</label><input type="text" id="pd_notas" placeholder="Ej. bien dorada, sin pellejo">
-          </div>
+      <div class="pdstrip">
+        <div class="f cli"><label for="pd_cliente">Cliente *</label><input type="text" id="pd_cliente" placeholder="Ej. Rosa Martínez" oninput="pdTituloTicket()"></div>
+        <div class="f tel"><label for="pd_tel">Teléfono</label><input type="text" id="pd_tel" inputmode="tel" placeholder="Opcional"></div>
+        <div class="f"><label>Pasa</label><div class="ocas" id="pd_dia"></div></div>
+        <div class="f fecha hidden" id="pd_fechabox"><label for="pd_fecha">Fecha</label><input type="date" id="pd_fecha" onchange="pdFechaCambio()"></div>
+        <div class="f hora"><label for="pd_hora">Hora *</label><input type="time" id="pd_hora" oninput="pdTituloTicket()"></div>
+        <div class="f"><label>Lo tomó *</label><div class="ocas" id="pd_tomo"></div></div>
+        <div class="f otro hidden" id="pd_tomo_otrobox"><label for="pd_tomo_otro">Nombre</label><input type="text" id="pd_tomo_otro" placeholder="Quién lo tomó"></div>
+      </div>
+      <div class="row2">
+        <div class="colmain">
+          <div class="chips" id="pd_chips"></div>
+          <div class="grid" id="pd_grid"></div>
+          <div id="pd_qty"></div>
+          <label for="pd_notas" class="pdnotalbl">Notas del pedido</label><input type="text" id="pd_notas" placeholder="Ej. bien dorada, sin pellejo">
         </div>
-        <div class="cotside" id="pd_side">
-          <div class="cfolio"><span id="pd_folio">Nuevo pedido</span><span class="cest e-Pendiente">Pendiente</span></div>
+        <div class="cotside pdticket" id="pd_side">
+          <div class="cfolio"><span id="pd_titulo">Pedido</span><span class="cest e-Pendiente" id="pd_folio">Nuevo</span></div>
+          <div class="pdlineas" id="pd_lineas"></div>
+          <div class="crl big"><span>Total</span><b id="pd_total">$0</b></div>
           <h3>¿Cómo paga?</h3>
           <div class="pdpago" id="pd_pago"></div>
           <div id="pd_abonobox">
@@ -640,12 +671,27 @@
             <label>Método</label>
             <div class="paysel" id="pd_metodo"></div>
           </div>
-          <div class="crl big"><span>Total</span><b id="pd_total">$0</b></div>
           <div class="crl"><span>Ya pagó</span><b id="pd_pagado" style="color:var(--good)">$0</b></div>
           <div class="crl"><span>Saldo al recoger</span><b id="pd_saldo" style="color:var(--accent-light)">$0</b></div>
           <div class="cotbtns" id="pd_btns"></div>
-          <div class="cotbar"><button class="sum" onclick="document.getElementById('pd_side').classList.toggle('abierto')"><small>Toca para ver el pago</small><b id="pd_bartot">$0</b></button><button class="pri" onclick="guardarPed()">Guardar</button></div>
+          <div class="cotbar"><button class="sum" onclick="document.getElementById('pd_side').classList.toggle('abierto')"><small id="pd_barsub">Toca para ver el pedido</small><b id="pd_bartot">$0</b></button><button class="pri" onclick="guardarPed()">Guardar</button></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-catalogo" class="hidden">
+    <div class="catwrap">
+      <div class="catlist" id="catList"></div>
+      <div class="catside">
+        <div class="dcard"><h4>Qué significa cada opción</h4>
+          <p><b style="color:var(--good)">Se vende</b> · sale en Ventas y Pedidos.</p>
+          <p><b style="color:var(--accent-light)">Pausada</b> · se oculta por ahora. La reactivas con un toque y queda la fecha en que la pausaste.</p>
+          <p style="margin:0"><b style="color:var(--bad)">Ya no</b> · se oculta de la captura.</p></div>
+        <div class="dcard"><h4>Tu historial no se toca</h4><p class="hint" style="margin:0">Las ventas pasadas siguen en tus reportes, en el tablero y en la comparación contra el año anterior. Solo dejan de aparecer como botones para capturar.</p></div>
+        <div class="dcard"><h4>Dónde se guarda</h4><p class="hint" style="margin:0">En tu Sheet, columna «Estado» de la pestaña Precios. Si lo cambias aquí o en el Excel es lo mismo; la tablet lo toma al sincronizar precios.</p></div>
+        <p class="hint">Toca el nombre de una categoría para pausar o quitar solo un producto.</p>
+        <p class="ver" id="catSync"></p>
       </div>
     </div>
   </div>
@@ -760,7 +806,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.9.0';
 
 /* =========================================================
    Catálogo
@@ -802,7 +848,7 @@ const PRECIOS_DEFAULT = {
 
 
 const ENC = {
-  Ventas:['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago'],
+  Ventas:['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago','Nota'],
   Insumos:['Fecha','Categoría','Producto','Cantidad','Tipo','Precio unitario','Costo total','Proveedor'],
   Gastos:['Fecha','Categoría','Descripción','Monto','Proveedor'],
   Sueldos:['Fecha','Nombre','Puesto','Días trabajados','Monto pagado'],
@@ -818,7 +864,8 @@ const TITULOS = {
   dia:['Ventas','Por día o por semana (viernes a jueves)'],
   cotizaciones:['Cotizaciones','Eventos · precio por persona'],
   asuetos:['Planear la semana','Cuánto vas a vender y cuánta carne pedir'],
-  pedidos:['Pedidos','Apartados para recoger · se cobran al entregar']
+  pedidos:['Pedidos','Apartados para recoger · se cobran al entregar'],
+  catalogo:['Qué vendo','Ajustes · categorías y productos que salen en Ventas y Pedidos']
 };
 
 /* Ícono de cada módulo (símbolos de icons/icons.svg) */
@@ -956,6 +1003,7 @@ async function enviarPendientes(){
       try{
         if(item.action==='cotizacion') cotEnviada(item, await apiPost({action:'guardarCotizacion', cot: item.cot}));
         else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
+        else if(item.action==='estados') await apiPost({action:'guardarEstados', estados: item.estados});
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
         outbox.shift();
         guardarJSON('carnitas_outbox', outbox);
@@ -963,6 +1011,10 @@ async function enviarPendientes(){
         const msg = String(e.message||'');
         if(item.action==='cotizacion' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.4 para guardar cotizaciones', true);
+          break;
+        }
+        if(item.action==='estados' && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.9 para guardar Qué vendo en la hoja', true);
           break;
         }
         if(item.action==='pedido' && /Acción no reconocida/.test(msg)){
@@ -1010,7 +1062,7 @@ async function enviarAhora(){
 function irVista(v){
   vistaActual = v;
   capturaPedido = false;
-  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos'].forEach(id=>{
+  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos','catalogo'].forEach(id=>{
     document.getElementById('view-'+id).classList.toggle('hidden', id!==v);
   });
   document.getElementById('backbtn').classList.toggle('hidden', v==='inicio');
@@ -1025,6 +1077,8 @@ function irVista(v){
   if(v==='cotizaciones'){ irCot('lista'); }
   if(v==='asuetos'){ irAsuetos(); }
   if(v==='pedidos'){ irPed('lista'); }
+  if(v==='catalogo'){ renderCatalogo(); }
+  if(v==='ventas'){ renderChips(); renderGrid(); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
   window.scrollTo(0,0);
 }
@@ -1509,7 +1563,7 @@ function renderVP(){
   const tipoCat = CATS[vp.cat].tipo;
   const modos = tipoCat==='pieza' ? ['Piezas','Monto'] : tipoCat==='pollo' ? ['Pollos','Monto'] : ['Kilos','Monto'];
   if(!modos.includes(vp.modo)) { vp.modo = modos[0]; vp.kilos = null; }
-  document.getElementById('vp_cats').innerHTML = Object.keys(CATS).map(c=>
+  document.getElementById('vp_cats').innerHTML = catsVisibles().map(c=>
     `<button class="chip ${c===vp.cat?'active':''}" onclick="vp.cat='${jsq(c)}';renderVP()">${esc(etqCat(c))}</button>`).join('');
   let cuerpo = '';
   if(vp.modo==='Kilos'){
@@ -1627,7 +1681,8 @@ function htmlPerdidas(P, venta, Pant, txtAnt, sinServicio){
 function renderChips(){
   const c = document.getElementById('chips');
   c.innerHTML = '';
-  Object.keys(CATS).forEach(cat=>{
+  if(!catsVisibles().includes(catActiva)) catActiva = catsVisibles()[0] || Object.keys(CATS)[0];
+  catsVisibles().forEach(cat=>{
     const b = document.createElement('button');
     b.className = 'chip' + (cat===catActiva ? ' active':'');
     b.textContent = etqCat(cat);
@@ -1641,7 +1696,7 @@ function renderGrid(){
   g.innerHTML = '';
   const tipo = CATS[catActiva].tipo;
   const sub = tipo==='pieza' ? 'Por pieza' : tipo==='gramos' ? 'Por gramos' : tipo==='pollo' ? 'Entero o medio' : 'Por kilo';
-  CATS[catActiva].productos.forEach(p=>{
+  prodsVisibles(catActiva).forEach(p=>{
     const d = document.createElement('div');
     d.className = 'prod';
     d.innerHTML = `${esc(p)}<span class="sub">${sub}</span>`;
@@ -1649,6 +1704,7 @@ function renderGrid(){
       document.querySelectorAll('.prod').forEach(el=>el.classList.remove('selected'));
       d.classList.add('selected');
       modoCaptura = null;
+      cortesia = {on:false, nota:''};
       abrirCantidad(p);
     };
     g.appendChild(d);
@@ -1677,10 +1733,12 @@ function abrirCantidad(producto){
     panel.innerHTML = `
       <div class="panel">
         <h3>${esc(producto)} · ${fmt(precioDe(producto))} entero</h3>
+        ${htmlCortesia(p)}
         <div class="qtybtns" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[[0.5,'Medio'],[1,'1'],[1.5,'1½'],[2,'2']].map(([q,t])=>
-          `<button onclick="agregarPollo('${p}',${q})">${t}<small>${fmt(precioFraccion(producto,q))}</small></button>`).join('')}</div>
+          `<button onclick="agregarPollo('${p}',${q})">${t}<small>${precioTxt(precioFraccion(producto,q))}</small></button>`).join('')}</div>
         <label>Otra cantidad</label>
         <input type="number" id="qInput" placeholder="Ej. 3" min="0.5" step="0.5" inputmode="decimal" onkeydown="if(event.key==='Enter')agregarPollo('${p}')">
+        ${htmlNotaCortesia()}
         <button class="addbtn" onclick="agregarPollo('${p}')">Agregar</button>
       </div>`;
     mostrarPanel();
@@ -1690,11 +1748,14 @@ function abrirCantidad(producto){
   if(tipo==='pieza'){
     panel.innerHTML = `
       <div class="panel">
-        <h3>${esc(producto)} · cantidad</h3>
+        <h3>${esc(producto)} · ${fmt(precioDe(producto))} c/u</h3>
+        ${htmlCortesia(p)}
+        ${capturaPedido ? `<div class="qtybtns" style="grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:8px">${[1,2,3,4,5,6,10].map(n=>`<button onclick="agregarPieza('${p}',${n})">${n}<small>${precioTxt(precioDe(producto)*n)}</small></button>`).join('')}</div><label>Otra cantidad</label>` : ''}
         <input type="number" id="qInput" placeholder="Ej. 3" min="1" inputmode="numeric" onkeydown="if(event.key==='Enter')agregarPieza('${p}')">
+        ${htmlNotaCortesia()}
         <button class="addbtn" onclick="agregarPieza('${p}')">Agregar</button>
       </div>`;
-    enfocar('qInput');
+    if(!capturaPedido) enfocar('qInput');
     mostrarPanel();
     return;
   }
@@ -1704,7 +1765,7 @@ function abrirCantidad(producto){
   let cuerpo = '';
   if(modoCaptura==='Kilos'){
     cuerpo = `<div class="qtybtns">${[[0.25,'1/4 kg'],[0.5,'1/2 kg'],[0.75,'3/4 kg'],[1,'1 kg'],[1.25,'1¼ kg'],[1.5,'1½ kg'],[2,'2 kg']].map(([k,t])=>
-      `<button onclick="agregarKilo('${p}',${k})">${t}<small>${fmt(precioFraccion(producto,k))}</small></button>`).join('')}</div>`;
+      `<button onclick="agregarKilo('${p}',${k})">${t}<small>${precioTxt(precioFraccion(producto,k))}</small></button>`).join('')}</div>`;
   } else if(modoCaptura==='Gramos'){
     cuerpo = `<input type="number" id="gInput" placeholder="Ej. 350" inputmode="numeric" onkeydown="if(event.key==='Enter')agregarGramos('${p}')">
               <button class="addbtn" onclick="agregarGramos('${p}')">Agregar</button>`;
@@ -1715,8 +1776,10 @@ function abrirCantidad(producto){
   panel.innerHTML = `
     <div class="panel">
       <h3>${esc(producto)} · ${fmt(precioDe(producto))} el kilo</h3>
-      <div class="seg">${modos.map(m=>`<button class="${m===modoCaptura?'on':''}" onclick="modoCaptura='${m}';abrirCantidad('${p}')">${m}</button>`).join('')}</div>
+      ${htmlCortesia(p)}
+      <div class="seg">${modos.map(m=>`<button class="${m===modoCaptura?'on':''}" onclick="cortesia.nota=val('cortNota');modoCaptura='${m}';abrirCantidad('${p}')">${m}</button>`).join('')}</div>
       ${cuerpo}
+      ${htmlNotaCortesia()}
     </div>`;
   if(modoCaptura==='Gramos') enfocar('gInput');
   if(modoCaptura==='Monto') enfocar('mInput');
@@ -1742,14 +1805,14 @@ function validarPrecio(producto){
 
 function agregarKilo(producto, frac){
   const precio = validarPrecio(producto); if(!precio) return;
-  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Fracción', cantidad:frac, precioUnit:precio, total:precioFraccion(producto, frac)});
+  pushItem({categoria:catCaptura(), producto, modo:'Fracción', cantidad:frac, precioUnit:precio, total:precioFraccion(producto, frac)});
   cerrarPanel(); renderCaptura();
 }
 function agregarGramos(producto){
   const g = num(val('gInput'));
   if(g<=0){ toast('Captura los gramos', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
-  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Gramos', cantidad:Math.round(g), precioUnit:precio, total:precio*g/1000});
+  pushItem({categoria:catCaptura(), producto, modo:'Gramos', cantidad:Math.round(g), precioUnit:precio, total:precio*g/1000});
   cerrarPanel(); renderCaptura();
 }
 function agregarMonto(producto){
@@ -1757,7 +1820,7 @@ function agregarMonto(producto){
   if(m<=0){ toast('Captura el monto', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
   const kg = m/precio;
-  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Monto', cantidad:m, kgEquivalente: Math.round(kg*1000)/1000, precioUnit:precio, total:m});
+  pushItem({categoria:catCaptura(), producto, modo:'Monto', cantidad:m, kgEquivalente: Math.round(kg*1000)/1000, precioUnit:precio, total:m});
   cerrarPanel(); renderCaptura();
 }
 function agregarPollo(producto, q){
@@ -1768,15 +1831,15 @@ function agregarPollo(producto, q){
     if(!(q>0)){ toast('La cantidad mínima es medio pollo', true); return; }
   }
   const precio = validarPrecio(producto); if(!precio) return;
-  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precioFraccion(producto, q)});
+  pushItem({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precioFraccion(producto, q)});
   cerrarPanel(); renderCaptura();
 }
 
-function agregarPieza(producto){
-  const q = parseInt(val('qInput'),10);
+function agregarPieza(producto, n){
+  const q = n || parseInt(val('qInput'),10);
   if(!(q>0)){ toast('Captura la cantidad', true); return; }
   const precio = validarPrecio(producto); if(!precio) return;
-  itemsCaptura().push({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precio*q});
+  pushItem({categoria:catCaptura(), producto, modo:'Piezas', cantidad:q, precioUnit:precio, total:precio*q});
   cerrarPanel(); renderCaptura();
 }
 
@@ -1793,10 +1856,10 @@ function renderTicket(){
   if(ticket.length===0){ items.innerHTML = 'Sin productos aún'; }
   else {
     items.innerHTML = ticket.map((it,i)=>`
-      <div class="tkline"><span class="lbl">${esc(etiquetaItem(it))}</span><span>${fmt(it.total)}</span>
+      <div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}</span><span>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</span>
       <button class="x" onclick="quitar(${i})" aria-label="Quitar">✕</button></div>`).join('');
   }
-  const total = ticket.reduce((s,i)=>s+i.total,0);
+  const total = totalTicket();
   document.getElementById('ticketTotal').textContent = fmt(total);
   document.getElementById('tktotalBar').textContent = fmt(total);
   document.getElementById('tkcount').textContent = ticket.length ? `Ticket · ${ticket.length} producto${ticket.length>1?'s':''} · ver detalle` : 'Ticket · sin productos';
@@ -1810,7 +1873,7 @@ function toggleTicket(){
 }
 function quitar(i){ ticket.splice(i,1); renderTicket(); }
 
-function totalTicket(){ return ticket.reduce((s,i)=>s+i.total,0); }
+function totalTicket(){ return ticket.filter(i=>!i.cortesia).reduce((s,i)=>s+i.total,0); }
 
 function abrirCobro(){
   if(ticket.length===0){ toast('Agrega al menos un producto', true); return; }
@@ -1818,6 +1881,8 @@ function abrirCobro(){
   if(itemInvalido){ toast(`"${itemInvalido.producto}" no tiene cantidad o precio válido. Quítalo y agrégalo de nuevo.`, true); return; }
   cobro = {metodo:null, paga:'exacto'};
   const total = Math.round(totalTicket());
+  // Solo cortesías: no hay nada que cobrar
+  if(total<=0){ finalizarVenta('Efectivo'); return; }
   document.getElementById('modalRoot').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
       <div class="sheet wide">
@@ -1830,9 +1895,7 @@ function abrirCobro(){
               <button id="pm_Tarjeta" onclick="elegirMetodo('Tarjeta')"><svg class="icon icon--sm" aria-hidden="true"><use href="icons/icons.svg#icon-tarjeta"/></svg>Tarjeta</button>
               <button id="pm_Transferencia" onclick="elegirMetodo('Transferencia')"><svg class="icon icon--sm" aria-hidden="true"><use href="icons/icons.svg#icon-transferencia"/></svg>Transf.</button>
             </div>
-            <label>¿Cuántos tacos se regalaron en este ticket? (opcional)</label>
-            <input type="number" id="regaloInput" placeholder="Ej. 0" min="0" inputmode="numeric">
-            <p class="hint">Si lo dejas vacío, cuenta como cero.</p>
+            ${ticket.some(i=>i.cortesia) ? `<p class="hint">Incluye cortesías por ${fmt(ticket.filter(i=>i.cortesia).reduce((s,i)=>s+i.total,0))} que no se cobran.</p>` : `<p class="hint">¿Regalaste algo? Agrégalo como producto con «Cortesía».</p>`}
           </div>
           <div id="cobroDetalle"></div>
         </div>
@@ -1900,7 +1963,6 @@ function cerrarModal(){ document.getElementById('modalRoot').innerHTML=''; }
 
 function finalizarVenta(metodo){
   if(!ticket.length){ cerrarModal(); return; }
-  const regalados = Math.max(0, parseInt(val('regaloInput'),10) || 0);
   // Se toma una copia y se vacía el ticket de inmediato: evita cobros dobles
   const items = ticket; ticket = [];
   cerrarModal(); renderTicket();
@@ -1908,16 +1970,12 @@ function finalizarVenta(metodo){
   const ticketId = 'T' + Date.now();
   const fecha = fechaHoraSheets();
   const rows = [];
-  items.forEach(it=>{
-    // Surtido se guarda como cualquier otra carne: un renglón con lo que se cobró
-    rows.push([fecha, ticketId, it.categoria, it.producto, it.modo, it.cantidad, Math.round(it.precioUnit), Math.round(it.total), metodo]);
-  });
-  if(regalados>0){
-    const precioTaco = precioDe('Taco');
-    rows.push([fecha, ticketId, 'Regalo', 'Taco', 'Regalo', regalados, precioTaco, Math.round(regalados*precioTaco), metodo]);
-  }
+  // Surtido se guarda como cualquier otra carne: un renglón con lo que se cobró.
+  // Las cortesías van como "Regalo" con lo que valen (no cuentan como venta).
+  items.forEach(it=>rows.push(lineaVenta(fecha, ticketId, it, metodo)));
   encolar('Ventas', rows);
-  toast(`Venta registrada · ${metodo}`);
+  const soloCort = items.every(i=>i.cortesia);
+  toast(soloCort ? 'Cortesía registrada' : `Venta registrada · ${metodo}`);
 }
 
 /* =========================================================
@@ -1989,6 +2047,15 @@ async function cargarPrecios(){
       if(nombre && k!=='' && k!=null && isFinite(k)){ precios[String(nombre).trim()] = normPrecio([k, m, c]); n++; }
     });
     guardarJSON('carnitas_precios_v2', precios);
+    // Estado de cada producto (columna Estado de Precios, servicio 2.9). Si hay cambios por enviar, manda la tablet.
+    if((data.filas||[]).some(r=>r.length>4) && !outbox.some(i=>i.action==='estados')){
+      const nuevo = {};
+      (data.filas||[]).forEach(r=>{ const nm = String(r[0]||'').trim(), e = String(r[4]||'').trim();
+        if(nm && (e==='Pausada' || e==='Ya no')) nuevo[nm] = {e, d: String(r[5]||'').slice(0,10)}; });
+      estadoProd = nuevo; guardarJSON('carnitas_estados', estadoProd);
+      renderChips(); renderGrid();
+      if(vistaActual==='catalogo') renderCatalogo();
+    }
     if(document.querySelector('#qtypanel .panel')) cerrarPanel();
     return n;
   }catch(e){ return false; }
@@ -2018,6 +2085,7 @@ function openSettings(){
         <label>Clave de acceso</label>
         <input type="password" id="cfgKey" value="${esc(cfg.key||'')}" placeholder="La clave que te dio crearClave()" autocapitalize="off" autocorrect="off">
         <button class="addbtn" onclick="guardarAjustes()">Guardar y probar conexión</button>
+        <button class="addbtn alt" onclick="cerrarModal();irVista('catalogo')">Qué vendo · categorías y productos</button>
         <button class="addbtn alt" onclick="sincronizarTodo()">Sincronizar precios y cuenta</button>
         <button class="addbtn alt" onclick="crearPestanaPrecios()">Configurar precios de medio y cuarto</button>
         <button class="addbtn alt" onclick="crearPestanaCuenta()">Crear pestaña Cuenta</button>
@@ -2228,7 +2296,7 @@ function renderSemana(act, ant, nPend){
       <div class="dcard"><h4>De la venta a la utilidad</h4>${cascadaSVG(r.total, c)}</div>
       <div class="dcard"><h4>${diasVenta.length>1 ? 'Sábado vs domingo' : 'Venta por día'}</h4>${barras(porDia)}
         ${horaPico ? `<p class="hint" style="margin-top:8px">Hora pico: ${esc(horaPico[0])} · ${fmt(horaPico[1])}</p>` : ''}
-        <p class="hint">Carne vendida: ${r.kg.toFixed(1)} kg${r.tacosRegalo ? ` · Tacos regalados: ${r.tacosRegalo}` : ''}</p></div>
+        <p class="hint">Carne vendida: ${r.kg.toFixed(1)} kg${r.cort.n ? ` · Cortesías: ${r.cort.n}, valen ${fmt(r.cort.valor)}${r.cort.kg ? ` (${+r.cort.kg.toFixed(2)} kg de carne)` : ''}` : ''}</p></div>
       <div class="dcard"><h4>Por categoría</h4>${barras(topCats)}</div>
       <div class="dcard"><h4>Productos principales</h4>${barras(prods)}</div>
       <div class="dcard"><h4>Cobro</h4><div class="paybar">${pagos.map(([p,v])=>`<span style="width:${(v/r.total*100).toFixed(1)}%;background:${colores[p]||'#AEB8C9'}"></span>`).join('')}</div>
@@ -2265,7 +2333,9 @@ function resumir(filas){
     const c = r[2] || 'Sin categoría'; porCat[c] = (porCat[c]||0) + num(r[7]);
     const p = r[8] || 'Sin método'; porPago[p] = (porPago[p]||0) + num(r[7]);
   });
-  return {total, tickets, kg, porHora, porCat, porPago, tacosRegalo: regalos.reduce((s,r)=>s+num(r[5]),0)};
+  const cort = {n: regalos.length, valor: regalos.reduce((s,r)=>s+num(r[7]),0), kg: regalos.reduce((s,r)=>s+kgRegalo(r),0),
+                enPedidos: regalos.filter(r=>/^PED-/.test(String(r[1]))).length};
+  return {total, tickets, kg, porHora, porCat, porPago, cort};
 }
 
 function renderDia(filasDia, filasAnt, nPend, perd){
@@ -2324,6 +2394,10 @@ function renderDia(filasDia, filasAnt, nPend, perd){
       <div class="kpi"><p class="l">Carne vendida</p><p class="v">${r.kg.toFixed(1)} kg</p></div>
     </div>
     ${htmlPerdidas(perd.P, r.total, perd.Pant, DIAS[new Date(diaActual+'T12:00').getDay()].toLowerCase() + ' anterior', perd.viejo && !perd.P.length)}
+    ${r.cort.n ? `<div class="dcard" style="margin-bottom:10px"><h4>Cortesías</h4><div class="cortk">
+      <div><small>Cortesías del día</small><b>${r.cort.n}</b><small>${r.cort.enPedidos} en pedidos · ${r.cort.n-r.cort.enPedidos} en mostrador</small></div>
+      <div><small>Lo que valen</small><b style="color:var(--accent-light)">${fmt(r.cort.valor)}</b><small>${r.total>0 ? (r.cort.valor/r.total*100).toFixed(1)+'% de la venta · ' : ''}no suma a la venta</small></div>
+      <div><small>Carne regalada</small><b>${+r.cort.kg.toFixed(2)} kg</b><small>cuenta para el pedido de carne</small></div></div></div>` : ''}
     <div class="dgrid">
       <div class="dcard"><h4>Venta por hora</h4>${svg}</div>
       <div class="dcard"><h4>Por categoría</h4>${catsHtml}</div>
@@ -2331,7 +2405,7 @@ function renderDia(filasDia, filasAnt, nPend, perd){
         <p class="hint" style="margin-top:8px">Efectivo esperado en caja: <b style="color:var(--text)">${fmt((r.porPago['Efectivo']||0) + cajaPed.aj.Efectivo)}</b></p>
         ${cajaPed.info.entregados ? `<p class="hint">Pedidos entregados: ${cajaPed.info.entregados} · ${fmt(cajaPed.info.montoEnt)}${cajaPed.info.previos ? ` · ${fmt(cajaPed.info.previos)} se cobraron antes (no entran hoy a caja)` : ''}</p>` : ''}
         ${cajaPed.info.hoyRec ? `<p class="hint">Abonos recibidos hoy de pedidos de otro día: ${fmt(cajaPed.info.hoyRec)} (ya sumados a la caja)</p>` : ''}
-        ${r.tacosRegalo>0?`<p class="hint">Tacos regalados: ${r.tacosRegalo}</p>`:''}
+
       </div>
     </div>
     ${nPend?`<p class="hint" style="margin-top:10px">Incluye ${nPend} renglones que aún no se envían a la hoja.</p>`:''}`;
@@ -2888,6 +2962,95 @@ async function confirmarPrecarga(){
 }
 
 /* =========================================================
+   Qué vendo (v2.9): cada producto puede estar Se vende · Pausada · Ya no.
+   Se guarda en la pestaña Precios (columnas Estado y Estado desde).
+   Solo oculta botones de captura; el historial y los reportes no cambian.
+   ========================================================= */
+let estadoProd = leerJSON('carnitas_estados', {});   // {Producto: {e:'Pausada', d:'2026-12-07'}}
+let catAbierta = null;
+function estadoDe(p){ return (estadoProd[p] && estadoProd[p].e) || 'Se vende'; }
+function prodVisible(p){ return estadoDe(p)==='Se vende'; }
+function prodsVisibles(c){ return CATS[c].productos.filter(prodVisible); }
+function catsVisibles(){ return Object.keys(CATS).filter(c=>prodsVisibles(c).length); }
+function estadoCat(c){ const es = [...new Set(CATS[c].productos.map(estadoDe))]; return es.length===1 ? es[0] : null; }
+
+const EST_CLS = {'Se vende':'e-vende', 'Pausada':'e-pausa', 'Ya no':'e-no'};
+function botonesEstado(actual, onclickDe){
+  return `<div class="est3">${['Se vende','Pausada','Ya no'].map(e=>`<button type="button" class="${e===actual?EST_CLS[e]:''}" onclick="${onclickDe(e)}">${e}</button>`).join('')}</div>`;
+}
+function renderCatalogo(){
+  const el = document.getElementById('catList');
+  el.innerHTML = Object.keys(CATS).map(c=>{
+    const ec = estadoCat(c), prods = CATS[c].productos;
+    const vend = prods.filter(prodVisible).length;
+    let det = prods.join(', ');
+    if(ec==='Pausada' || ec==='Ya no'){ const d = (estadoProd[prods[0]]||{}).d; det += ec==='Pausada' ? ` · pausada${d ? ' desde ' + fechaCorta(d) : ''}` : ' · no sale en la captura'; }
+    else if(!ec) det += ` · ${vend} de ${prods.length} se venden`;
+    const abierta = catAbierta===c;
+    return `<div class="catrow ${ec && ec!=='Se vende' ? 'off' : ''}">
+      <div class="top"><button type="button" class="nm" onclick="catAbierta=${abierta?'null':`'${jsq(c)}'`};renderCatalogo()"><b>${esc(c)} ${prods.length>1 ? (abierta?'▴':'▾') : ''}</b><small>${esc(det)}</small></button>
+        ${botonesEstado(ec, e=>`fijarEstado(CATS['${jsq(c)}'].productos,'${e}')`)}</div>
+      ${abierta && prods.length>1 ? `<div class="prods">${prods.map(p=>`<div class="top"><span style="flex:1;font-size:14px">${esc(p)}${estadoDe(p)==='Pausada' && estadoProd[p] && estadoProd[p].d ? `<small style="color:var(--muted)"> · desde ${fechaCorta(estadoProd[p].d)}</small>` : ''}</span>${botonesEstado(estadoDe(p), e=>`fijarEstado(['${jsq(p)}'],'${e}')`)}</div>`).join('')}</div>` : ''}
+    </div>`;
+  }).join('');
+  const pend = outbox.filter(i=>i.action==='estados').length;
+  document.getElementById('catSync').textContent = pend ? 'Cambios por enviar a la hoja' : (servicioListo() ? '' : 'Configura el servicio en Ajustes para guardarlo en la hoja');
+}
+function fijarEstado(prods, e){
+  const cambios = {};
+  prods.forEach(p=>{
+    if(estadoDe(p)===e) return;
+    if(e==='Se vende') delete estadoProd[p]; else estadoProd[p] = {e, d: hoy()};
+    cambios[p] = e;
+  });
+  if(!Object.keys(cambios).length) return;
+  guardarJSON('carnitas_estados', estadoProd);
+  outbox.push({id: nuevoId(), action:'estados', estados: cambios, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox);
+  updateBadge();
+  enviarPendientes().then(()=>{ if(vistaActual==='catalogo') renderCatalogo(); });
+  if(!catsVisibles().includes(catActiva)) catActiva = catsVisibles()[0] || Object.keys(CATS)[0];
+  renderCatalogo();
+  toast(e==='Se vende' ? 'Listo: vuelve a salir en la captura' : e==='Pausada' ? 'Pausado: ya no sale en la captura' : 'Quitado de la captura · el historial se queda');
+}
+
+/* =========================================================
+   Cortesías (v2.9): lo que se regala se captura como producto con
+   el interruptor "Cortesía". No suma al cobro; en Ventas se guarda
+   con Categoría "Regalo" y Total = lo que vale.
+   ========================================================= */
+let cortesia = {on:false, nota:''};
+function setCortesia(v, producto){ cortesia.nota = val('cortNota'); cortesia.on = v; abrirCantidad(producto); }
+function precioTxt(v){ return (cortesia.on ? 'vale ' : '') + fmt(v); }
+function htmlCortesia(p){
+  return `<div class="seg cortseg"><button type="button" class="${cortesia.on?'':'on'}" onclick="setCortesia(false,'${p}')">Se cobra</button><button type="button" class="${cortesia.on?'on cort':''}" onclick="setCortesia(true,'${p}')">Cortesía</button></div>`;
+}
+function htmlNotaCortesia(){
+  return cortesia.on ? `<label for="cortNota">Motivo (opcional)</label><input type="text" id="cortNota" value="${esc(cortesia.nota)}" placeholder="Ej. cliente frecuente, se tardó el pedido">` : '';
+}
+function pushItem(it){
+  if(cortesia.on){ it.cortesia = true; const n = val('cortNota').trim(); if(n) it.nota = n; }
+  itemsCaptura().push(it);
+  cortesia = {on:false, nota:''};
+}
+function esCarneProd(p){ return CATS.Carne.productos.includes(p); }
+// Carne regalada de un renglón "Regalo" de Ventas
+function kgRegalo(r){
+  if(!esCarneProd(String(r[3]))) return 0;
+  const modo = r[4], cant = num(r[5]), precio = num(r[6]), total = num(r[7]);
+  if(modo==='Fracción') return cant;
+  if(modo==='Gramos') return cant/1000;
+  if(modo==='Monto') return precio>0 ? total/precio : 0;
+  return 0;
+}
+function lineaVenta(fecha, ticketId, it, metodo){
+  return it.cortesia
+    ? [fecha, ticketId, 'Regalo', it.producto, it.modo, it.cantidad, Math.round(it.precioUnit), Math.round(it.total), metodo, it.nota || 'Cortesía']
+    : [fecha, ticketId, it.categoria, it.producto, it.modo, it.cantidad, Math.round(it.precioUnit), Math.round(it.total), metodo];
+}
+function etiquetaConCortesia(it){ return (it.cortesia ? 'Cortesía: ' : '') + etiquetaItem(it); }
+
+/* =========================================================
    Pedidos (v2.8): apartados para recoger. Se guardan primero en
    la tablet y se mandan a la pestaña Pedidos. Al entregarlos se
    vuelven venta normal (renglones en Ventas con el folio como ticket,
@@ -3096,40 +3259,35 @@ function llenarFormPed(){
   const set = (id, v)=>{ document.getElementById(id).value = v==null ? '' : v; };
   set('pd_cliente', ped['Cliente']); set('pd_tel', ped['Teléfono']); set('pd_notas', ped['Notas']);
   set('pd_hora', pdHora(ped)); set('pd_fecha', fechaPed(ped)); set('pd_abono', ped['Forma de pago']==='Abono' ? ped['Abono'] : '');
-  document.getElementById('pd_folio').textContent = ped['Folio'] || (ped['Creado'] ? 'Por enviar' : 'Nuevo pedido');
+  document.getElementById('pd_folio').textContent = ped['Folio'] || (ped['Creado'] ? 'Por enviar' : 'Nuevo');
   document.getElementById('pd_qty').innerHTML = '';
-  renderDiaPed(); renderTomoPed(); renderPagoPed(); renderChipsPed(); renderGridPed(); renderLineasPed();
+  cortesia = {on:false, nota:''};
+  if(!catsVisibles().includes(pdCat)) pdCat = catsVisibles()[0] || Object.keys(CATS)[0];
+  renderDiaPed(); renderTomoPed(); renderPagoPed(); renderChipsPed(); renderGridPed(); renderLineasPed(); pdTituloTicket();
   document.getElementById('pd_btns').innerHTML = ped['Creado']
     ? `<button onclick="cancelarPed()">Cancelar pedido</button><button class="pri" onclick="guardarPed()">Guardar cambios</button>`
     : `<button onclick="irPed('lista')">Descartar</button><button class="pri" onclick="guardarPed()">Guardar pedido</button>`;
 }
 
+// "Pedido de Rosa · 13:30" en el encabezado del ticket
+function pdTituloTicket(){
+  const n = val('pd_cliente').trim().split(' ')[0], h = val('pd_hora');
+  document.getElementById('pd_titulo').textContent = 'Pedido' + (n ? ' de ' + n : '') + (h ? ' · ' + horaTxt(h) : '');
+}
+
 function renderDiaPed(){
   const f = fechaPed(ped), h = hoy(), m = sumarDias(h,1);
   const sel = f===h ? 0 : f===m ? 1 : 2;
-  document.getElementById('pd_dia').innerHTML = [['Hoy',h],['Mañana',m],['Otra fecha','']].map(([t,v],i)=>`<button class="${i===sel?'on':''}" onclick="pdDia('${v}')">${t}${i<2?' · '+esc(fechaCorta(v)):''}</button>`).join('');
-  document.getElementById('pd_fecha').classList.toggle('hidden', sel!==2);
-  renderHorasPed();
+  document.getElementById('pd_dia').innerHTML = [['Hoy',h],['Mañana',m],['Otra','']].map(([t,v],i)=>`<button type="button" class="${i===sel?'on':''}" onclick="pdDia('${v}')">${t}</button>`).join('');
+  document.getElementById('pd_fechabox').classList.toggle('hidden', sel!==2);
 }
 function pdDia(v){
   if(v){ ped['Fecha recoger'] = v; }
   else { const i = document.getElementById('pd_fecha'); if(!i.value || [hoy(), sumarDias(hoy(),1)].includes(i.value)) i.value = sumarDias(hoy(), 2); ped['Fecha recoger'] = i.value; }
   renderDiaPed();
-  if(!v) document.getElementById('pd_fecha').classList.remove('hidden');
+  if(!v) document.getElementById('pd_fechabox').classList.remove('hidden');
 }
-function pdFechaCambio(){ const v = val('pd_fecha'); if(v){ ped['Fecha recoger'] = v; renderHorasPed(); } }
-
-// Horas rápidas: hoy, cada media hora desde la siguiente; otro día, de 9 a 15
-function renderHorasPed(){
-  let horas = [];
-  if(fechaPed(ped)===hoy()){
-    const d = new Date(); let t = d.getHours()*60 + d.getMinutes() + 15; t = Math.ceil(t/30)*30;
-    for(let i=0;i<7 && t<22*60;i++, t+=30) horas.push(`${pad(Math.floor(t/60))}:${pad(t%60)}`);
-  } else horas = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00'];
-  const actual = val('pd_hora');
-  document.getElementById('pd_horas').innerHTML = horas.map(x=>`<button type="button" class="${x===actual?'on':''}" onclick="document.getElementById('pd_hora').value='${x}';pdMarcarHora()">${horaTxt(x)}</button>`).join('');
-}
-function pdMarcarHora(){ const v = val('pd_hora'); document.querySelectorAll('#pd_horas button').forEach(b=>b.classList.toggle('on', b.textContent===horaTxt(v))); }
+function pdFechaCambio(){ const v = val('pd_fecha'); if(v) ped['Fecha recoger'] = v; }
 
 function renderTomoPed(){
   const nombres = [...new Set(['Miguel'].concat(pdTomadores))];
@@ -3137,12 +3295,12 @@ function renderTomoPed(){
   if(t && !nombres.includes(t)) nombres.push(t);
   document.getElementById('pd_tomo').innerHTML = nombres.map(n=>`<button type="button" class="${n===t?'on':''}" onclick="pdTomo('${jsq(n)}')">${esc(n)}</button>`).join('') +
     `<button type="button" onclick="pdTomo(null)">+ Otro</button>`;
-  document.getElementById('pd_tomo_otro').classList.add('hidden');
+  document.getElementById('pd_tomo_otrobox').classList.add('hidden');
 }
 function pdTomo(n){
-  if(n==null){ ped['Tomó'] = ''; document.querySelectorAll('#pd_tomo button').forEach(b=>b.classList.remove('on')); const i = document.getElementById('pd_tomo_otro'); i.classList.remove('hidden'); i.value = ''; i.focus(); return; }
+  if(n==null){ ped['Tomó'] = ''; document.querySelectorAll('#pd_tomo button').forEach(b=>b.classList.remove('on')); document.getElementById('pd_tomo_otrobox').classList.remove('hidden'); const i = document.getElementById('pd_tomo_otro'); i.value = ''; i.focus(); return; }
   ped['Tomó'] = n;
-  document.getElementById('pd_tomo_otro').classList.add('hidden');
+  document.getElementById('pd_tomo_otrobox').classList.add('hidden');
   document.querySelectorAll('#pd_tomo button').forEach(b=>b.classList.toggle('on', b.textContent===n));
 }
 
@@ -3154,27 +3312,33 @@ function renderPagoPed(){
 function pdForma(k){ ped['Forma de pago'] = k; renderPagoPed(); if(k==='Abono') enfocar('pd_abono'); }
 function pdMetodo(m){ ped['Método abono'] = m; renderPagoPed(); }
 
+// Igual que Nueva venta: categoría → producto (con su precio) → cuánto
 function renderChipsPed(){
-  document.getElementById('pd_chips').innerHTML = Object.keys(CATS).map(c=>`<button type="button" class="chip ${c===pdCat?'active':''}" onclick="pdCat='${jsq(c)}';document.getElementById('pd_qty').innerHTML='';renderChipsPed();renderGridPed()">${esc(etqCat(c))}</button>`).join('');
+  document.getElementById('pd_chips').innerHTML = catsVisibles().map(c=>`<button type="button" class="chip ${c===pdCat?'active':''}" onclick="pdCat='${jsq(c)}';document.getElementById('pd_qty').innerHTML='';renderChipsPed();renderGridPed()">${esc(etqCat(c))}</button>`).join('');
 }
 function renderGridPed(){
   const g = document.getElementById('pd_grid');
   g.innerHTML = '';
-  CATS[pdCat].productos.forEach(p=>{
+  const tipo = CATS[pdCat].tipo;
+  prodsVisibles(pdCat).forEach(p=>{
+    const pr = precioDe(p);
     const d = document.createElement('button');
-    d.type = 'button'; d.className = 'prod'; d.textContent = p;
-    d.onclick = ()=>{ document.querySelectorAll('#pd_grid .prod').forEach(el=>el.classList.remove('selected')); d.classList.add('selected'); modoCaptura = null; abrirCantidad(p); };
+    d.type = 'button'; d.className = 'prod';
+    d.innerHTML = `${esc(p)}<span class="sub">${pr ? fmt(pr) + (tipo==='kilo' || tipo==='gramos' ? ' el kilo' : tipo==='pollo' ? ' entero' : ' c/u') : 'sin precio'}</span>`;
+    d.onclick = ()=>{ document.querySelectorAll('#pd_grid .prod').forEach(el=>el.classList.remove('selected')); d.classList.add('selected'); modoCaptura = null; cortesia = {on:false, nota:''}; abrirCantidad(p); };
     g.appendChild(d);
   });
 }
 function renderLineasPed(){
   document.getElementById('pd_lineas').innerHTML = pdLineas.length
-    ? pdLineas.map((it,i)=>`<div class="tkline"><span class="lbl">${esc(etiquetaItem(it))}</span><b>${fmt(it.total)}</b><button class="x" onclick="pdLineas.splice(${i},1);renderLineasPed()" aria-label="Quitar">✕</button></div>`).join('')
-    : '<p class="hint">Toca un producto para agregarlo.</p>';
+    ? pdLineas.map((it,i)=>`<div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}${it.nota?`<small style="display:block;color:var(--muted);font-size:12px">${esc(it.nota)}</small>`:''}</span><b>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</b><button class="x" onclick="pdLineas.splice(${i},1);renderLineasPed()" aria-label="Quitar">✕</button></div>`).join('')
+    : '<p class="hint">Elige la categoría, el producto y cuánto. Se va armando aquí.</p>';
+  const n = pdLineas.length;
+  document.getElementById('pd_barsub').textContent = n ? `${n} producto${n>1?'s':''}` : 'Sin productos';
   calcPed();
 }
 
-function totalPed(){ return Math.round(pdLineas.reduce((s,i)=>s+i.total,0)); }
+function totalPed(){ return Math.round(pdLineas.filter(i=>!i.cortesia).reduce((s,i)=>s+i.total,0)); }
 function calcPed(){
   if(!ped) return;
   const total = totalPed(), forma = ped['Forma de pago'];
@@ -3190,18 +3354,18 @@ function calcPed(){
 function guardarPed(){
   if(!ped) return;
   const otro = document.getElementById('pd_tomo_otro');
-  if(!otro.classList.contains('hidden') && otro.value.trim()) ped['Tomó'] = otro.value.trim();
+  if(!document.getElementById('pd_tomo_otrobox').classList.contains('hidden') && otro.value.trim()) ped['Tomó'] = otro.value.trim();
   const cliente = val('pd_cliente').trim(), hora = val('pd_hora'), total = totalPed(), forma = ped['Forma de pago'];
   const abono = forma==='Pagado' ? total : forma==='Abono' ? Math.round(num(val('pd_abono'))) : 0;
   const err = !cliente ? 'Falta el nombre del cliente' : !fechaPed(ped) ? 'Falta el día' : !hora ? 'Falta la hora en que pasa' : !ped['Tomó'] ? 'Falta quién tomó el pedido'
     : !pdLineas.length ? 'Agrega al menos un producto' : forma==='Abono' && !(abono>0) ? 'Captura el monto del abono'
-    : forma==='Abono' && abono>=total ? 'El abono cubre todo: elige "Ya pagó todo"' : forma!=='Al recoger' && !ped['Método abono'] ? 'Elige con qué pagó' : null;
+    : forma==='Abono' && total>0 && abono>=total ? 'El abono cubre todo: elige "Ya pagó todo"' : forma!=='Al recoger' && !ped['Método abono'] ? 'Elige con qué pagó' : null;
   if(err){ toast(err, true); document.getElementById('pd_side').classList.add('abierto'); return; }
   const previo = pedidos.find(p=>p['ID']===ped['ID']);
   const cambioAbono = !previo || num(previo['Abono'])!==abono || previo['Método abono']!==ped['Método abono'];
   Object.assign(ped, {
     'Cliente': cliente, 'Teléfono': val('pd_tel').trim(), 'Hora': hora, 'Notas': val('pd_notas').trim(),
-    'Detalle': JSON.stringify(pdLineas), 'Productos': pdLineas.map(etiquetaItem).join(' · '),
+    'Detalle': JSON.stringify(pdLineas), 'Productos': pdLineas.map(etiquetaConCortesia).join(' · '),
     'Kg carne': Math.round(pdLineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
     'Total': total, 'Abono': abono, 'Saldo': total - abono,
     'Método abono': forma==='Al recoger' ? '' : ped['Método abono'],
@@ -3308,11 +3472,11 @@ function renderEntrega(){
   document.getElementById('pde_lineas').innerHTML = pdEnt.lineas.map((it,i)=>{
     const pesable = it.modo==='Fracción' || it.modo==='Gramos';
     const q = it.modo==='Gramos' ? num(it.cantidad)/1000 : num(it.cantidad);
-    return `<div class="ln"><span>${esc(it.producto)}<br><small>pidió ${esc(pdEnt.pidio[i])}</small></span>
+    return `<div class="ln"><span>${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(it.producto)}<br><small>pidió ${esc(pdEnt.pidio[i])}</small></span>
       ${pesable ? `<span><input type="number" step="0.005" min="0" inputmode="decimal" value="${+q.toFixed(3)}" aria-label="Kilos de ${esc(it.producto)}" onchange="pdPeso(${i}, this.value)"> kg</span>` : ''}
-      <b>${fmt(it.total)}</b></div>`;
+      <b>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</b></div>`;
   }).join('');
-  const total = Math.round(pdEnt.lineas.reduce((s,i)=>s+i.total,0)), abono = num(pdEnt.p['Abono']);
+  const total = Math.round(pdEnt.lineas.filter(i=>!i.cortesia).reduce((s,i)=>s+i.total,0)), abono = num(pdEnt.p['Abono']);
   const cobrar = total - abono;
   document.getElementById('pde_tot').innerHTML = `
     <div class="crl"><span>Total</span><b>${fmt(total)}</b></div>
@@ -3330,15 +3494,15 @@ function pdPeso(i, v){
   renderEntrega();
 }
 function entregarPed(){
-  const p = pdEnt.p, total = Math.round(pdEnt.lineas.reduce((s,i)=>s+i.total,0)), abono = num(p['Abono']);
+  const p = pdEnt.p, total = Math.round(pdEnt.lineas.filter(i=>!i.cortesia).reduce((s,i)=>s+i.total,0)), abono = num(p['Abono']);
   const cobrar = Math.max(0, total - abono);
   if(cobrar>0 && !pdEnt.metodo){ toast(`Elige cómo pagó los ${fmt(cobrar)}`, true); return; }
   const metodo = cobrar>0 ? pdEnt.metodo : (p['Método abono'] || 'Efectivo');
   const fecha = fechaHoraSheets();
-  const ventas = pdEnt.lineas.map(it=>[fecha, p['Folio'] || 'PED-' + p['ID'], it.categoria, it.producto, it.modo, it.cantidad, Math.round(it.precioUnit), Math.round(it.total), metodo]);
+  const ventas = pdEnt.lineas.map(it=>lineaVenta(fecha, p['Folio'] || 'PED-' + p['ID'], it, metodo));
   const nuevo = Object.assign({}, p, {
     'Estado':'Entregado', 'Fecha entrega': fecha, 'Detalle': JSON.stringify(pdEnt.lineas),
-    'Productos': pdEnt.lineas.map(etiquetaItem).join(' · '), 'Kg carne': Math.round(pdEnt.lineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
+    'Productos': pdEnt.lineas.map(etiquetaConCortesia).join(' · '), 'Kg carne': Math.round(pdEnt.lineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
     'Total': total, 'Saldo': cobrar, 'Método saldo': metodo, ventas
   });
   cerrarModal();
