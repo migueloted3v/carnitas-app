@@ -4582,6 +4582,7 @@ const COSTO_SEMANAS = 4;           // semanas completas para el costo automátic
 const COSTO_HIST = 12;             // semanas hacia atrás donde se buscan
 const TORTILLA_VENTA_KG = 24; // precio por kilo de la tortilla que se vende (la de taco cuesta 28 y se regala)
 const GORDITAS_POR_KG_MASA = 16;
+const LITROS_CHARROS_SEMANA = 15;  // 9 L el sábado + ~6 L el domingo (Miguel, dic 2026)
 // Insumos de Carne que cuentan para el costo del kilo vendido (sin chicharrón)
 const CARNE_INSUMOS_COSTO = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete','Pellet','Manteca','Cuero'];
 const CARNE_CORTES_COMPRA = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete'];
@@ -4779,10 +4780,12 @@ async function calcularCostosAuto(silencio){
     // así que el promedio sale alto. Para el producto Tortilla se usa el precio de la de venta que dio Miguel (dic 2026).
     prod['Tortilla'] = {costo: TORTILLA_VENTA_KG, nota: `Precio de compra de la tortilla de venta (${fmt(TORTILLA_VENTA_KG)}/kg). Si sube, ponlo a mano`};
     // Charros: solo semanas donde se capturó la categoría Frijoles charros (antes iba dentro de Verdura y no se puede separar)
-    const conChar = Object.keys(sem).filter(v=>sem[v].char>0 && sem[v].charVenta>0);
-    if(conChar.length>=2){
-      const ch = conChar.reduce((a,v)=>({c:a.c+sem[v].char, v:a.v+sem[v].charVenta}), {c:0, v:0}), ratio = ch.c/ch.v;
-      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: precioDe(p)*ratio, nota: `Insumos de charros = ${Math.round(ratio*100)}% de lo que venden (${conChar.length} semanas con charros capturados; revisa que incluya frijol y verdura)`});
+    // Charros: gasto de la categoría Frijoles charros ÷ litros que se hacen por semana (9 L sábado + ~6 L domingo).
+    // Solo semanas con la categoría capturada (antes iba dentro de Verdura y no se puede separar).
+    const conChar = Object.keys(sem).filter(v=>sem[v].char>0);
+    if(conChar.length>=1){
+      const gasto = conChar.reduce((a,v)=>a+sem[v].char, 0)/conChar.length, porL = gasto/LITROS_CHARROS_SEMANA, pL = precioDe('Litro');
+      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: porL*(pL>0 ? precioDe(p)/pL : 1), nota: `Gasto de charros ${fmt(gasto)}/semana ÷ ${LITROS_CHARROS_SEMANA} L (${conChar.length} semana${conChar.length>1?'s':''} capturada${conChar.length>1?'s':''})${p!=='Litro'?'; proporcional al precio del litro':''}`});
     }
     costosAuto = {t: Date.now(), semanas, prod, factor};
     guardarJSON('carnitas_costos_auto2', costosAuto);
