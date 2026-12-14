@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.12.0
+ * Versión: 2.13.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.12.0';
+const SCRIPT_VERSION = '2.13.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -144,6 +144,7 @@ function doPost(e) {
     if (body.action === 'guardarCotizacion') return responder(guardarCotizacion(body.cot));
     if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
     if (body.action === 'guardarEstados')    return responder(guardarEstados(body.estados));
+    if (body.action === 'editarSueldo')      return responder(editarSueldo(body));
     if (body.action === 'guardarCombo')      return responder(guardarCombo(body.combo));
     if (body.action === 'guardarCostos')     return responder(guardarCostos(body.costos));
     if (body.action === 'guardarAsuetos')    return responder(guardarAsuetos(body.asuetos, body.borrar));
@@ -478,6 +479,49 @@ function nombresSueldos_() {
     if (nombre && String(r[0]).slice(0, 10) >= desde) vistos[nombre] = (vistos[nombre] || 0) + 1;
   });
   return Object.keys(vistos).sort((a, b) => vistos[b] - vistos[a]);
+}
+
+/* ---------- Sueldos: corregir o borrar un pago ---------- */
+
+/**
+ * body.orig  = [fecha, nombre, puesto, días, monto] tal como se guardó
+ * body.nuevo = [fecha, nombre, puesto, días, monto] corregido, o null para borrar el renglón
+ * Busca de abajo hacia arriba el renglón con la misma fecha (día), nombre, días y monto,
+ * y lo corrige en su lugar (no agrega otro). Con id, un reintento no lo aplica dos veces.
+ */
+function editarSueldo(body) {
+  const orig = body.orig, nuevo = body.nuevo;
+  if (!Array.isArray(orig) || orig.length < 5) throw new Error('Pago sin datos');
+  const cache = CacheService.getScriptCache();
+  const idKey = body.id ? 'edit_' + body.id : null;
+  if (idKey && cache.get(idKey)) return { ok: true, duplicado: true };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja('Sueldos');
+    const n = sh.getLastRow() - 1;
+    if (n < 1) throw new Error('No encontré ese pago en la hoja');
+    const valores = sh.getRange(2, 1, n, 5).getValues();
+    const textos = sh.getRange(2, 1, n, 1).getDisplayValues();
+    const igual = (a, b) => Math.abs(Number(a || 0) - Number(b || 0)) < 0.005;
+    let fila = -1;
+    for (let i = n - 1; i >= 0; i--) {
+      const r = valores[i];
+      if (String(fechaCelda(r[0], textos[i][0])).slice(0, 10) === String(orig[0]).slice(0, 10)
+          && String(r[1]).trim() === String(orig[1]).trim()
+          && igual(r[3] || 1, orig[3] || 1) && igual(r[4], orig[4])) { fila = i + 2; break; }
+    }
+    if (fila < 0) throw new Error('No encontré ese pago en la hoja (' + orig[1] + ', ' + String(orig[0]).slice(0, 10) + ')');
+    if (nuevo) {
+      sh.getRange(fila, 1, 1, 5).setValues([[aFecha(String(nuevo[0]).slice(0, 10)), nuevo[1], nuevo[2], nuevo[3], nuevo[4]]]);
+    } else {
+      sh.deleteRow(fila);
+    }
+    if (idKey) cache.put(idKey, '1', 21600);
+    return { ok: true, fila: fila, borrado: !nuevo };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /* ---------- Qué vendo (estado de cada producto en Precios) ---------- */
