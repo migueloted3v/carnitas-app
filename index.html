@@ -511,6 +511,56 @@
     #pd_side>.pdpago{display:flex}
     #pd_side .cotbar{display:none}
   }
+  /* ---------- Insumos › Revisar semana (v2.10) ---------- */
+  #view-insumos>.seg{max-width:420px}
+  .opc{color:var(--muted);font-weight:400}
+  .revkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .revkpis .dcard b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+  .revkpis .dcard small{color:var(--muted);font-size:11px}
+  .revkpis .dcard.warn{border-color:var(--accent-dark);background:#3A2A1E}
+  .revwrap{display:flex;gap:14px;align-items:flex-start}
+  .revmain{flex:1;min-width:0}
+  .revside{width:280px;flex-shrink:0;display:flex;flex-direction:column;gap:10px}
+  .revsec{font-size:12px;color:var(--accent-light);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+  .revsec:first-child{margin-top:0}
+  .revtab{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .revrow{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr)) 120px 250px;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--card2);font-size:13px}
+  .revrow:last-child{border-bottom:0}
+  .revrow.head{background:var(--card2);color:var(--muted);font-size:11px;font-weight:600}
+  .revrow .rn{font-weight:600}
+  .revrow .rn small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .revrow .rd{text-align:center;color:var(--muted);font-size:12px}
+  .revrow .rd b{color:var(--text);font-weight:600}
+  .revrow .rd.vta{color:var(--accent-light)}
+  .revrow .rh{color:var(--muted);font-size:12px}
+  .revrow .re{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .revrow.cad{grid-template-columns:150px 1fr 120px 250px}
+  .revrow .rsum{display:none}
+  .rok{color:var(--good);font-weight:700}
+  .rwarn{color:var(--accent-light);font-weight:700}
+  .rmut{color:var(--muted)}
+  .rbtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700}
+  .rbtn.alt{background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:500}
+  .rbtn.lnk{background:none;border:0;color:var(--accent-light);padding:4px;font-weight:500;text-decoration:underline}
+  .revgap{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-bottom:1px solid var(--card2);color:var(--text);padding:8px 0;font-size:12px;text-align:left}
+  .revgap:last-child{border-bottom:0}
+  .revgap.on{color:var(--accent-light)}
+  .revdup{background:#3A2A1E;border:1px solid var(--accent-dark);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45}
+  .revdup b{color:var(--accent-light)}
+  .pchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .pchips .dchip{padding:9px 13px}
+  .perrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+  .perrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}
+  .perrow .pn{width:80px;font-weight:600}
+  .perrow input[type=number]{flex:1;min-width:0}
+  @media (max-width:980px), (orientation:portrait){
+    .revwrap{flex-direction:column;align-items:stretch}
+    .revside{width:100%}
+    .revrow,.revrow.cad{grid-template-columns:1fr auto}
+    .revrow .rd,.revrow .rh,.revrow.head,.revrow .rl{display:none}
+    .revrow .rsum{display:block;font-weight:400;color:var(--muted);font-size:12px}
+    .revkpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
 </style>
 </head>
 <body>
@@ -697,13 +747,23 @@
   </div>
 
   <div id="view-insumos" class="hidden">
-    <div class="formwrap">
+    <div class="seg"><button id="insModoCap" class="on" onclick="modoInsumos('cap')">Capturar</button><button id="insModoRev" onclick="modoInsumos('rev')">Revisar semana</button></div>
+    <div id="ins_rev" class="hidden">
+      <div class="dbar">
+        <button class="nav" onclick="moverRevision(-1)" aria-label="Semana anterior">‹</button>
+        <div class="fecha"><span id="revLabel"></span><small id="revSub" style="display:block;font-size:11px;color:var(--muted);font-weight:400"></small></div>
+        <button class="nav" onclick="moverRevision(1)" aria-label="Semana siguiente">›</button>
+        <div class="dchips"><button class="dchip" id="revEsta" onclick="irRevision(semanaDe(hoy()))">Esta semana</button></div>
+      </div>
+      <div id="revBody"></div>
+    </div>
+    <div class="formwrap" id="ins_cap">
     <div class="formcard">
       <label>Fecha</label>
       <input type="date" id="ins_fecha">
       <label>Categoría</label>
       <select id="ins_categoria" onchange="toggleInsumoCategoria()">
-        <option>Carne</option><option>Verdura/Salsa</option><option>Bebidas</option><option>Cerveza</option>
+        <option>Carne</option><option>Verdura/Salsa</option><option>Frijoles charros</option><option>Bebidas</option><option>Cerveza</option>
         <option>Desechables</option><option>Oxxo</option><option>Masa</option><option>Tortillas</option>
         <option>Gas</option><option>Luz</option><option>Renta</option><option>Agua</option>
         <option>Internet</option><option>Super</option><option>Otros</option>
@@ -724,10 +784,27 @@
       </div>
 
       <div id="ins_otro_fields" class="hidden">
-        <label>Descripción</label>
+        <label for="ins_desc">Descripción <span class="opc">(opcional, se llena sola)</span></label>
         <input type="text" id="ins_desc" placeholder="Ej. Cilantro, cebolla y limón">
-        <label>Monto</label>
+        <div id="ins_kg_wrap" class="hidden">
+          <label for="ins_kg">Kilos <span class="opc">(opcional)</span></label>
+          <input type="number" id="ins_kg" placeholder="Ej. 18" inputmode="decimal" step="any">
+        </div>
+        <div id="ins_gas_wrap" class="hidden">
+          <label>Tanques <span class="opc">(opcional)</span></label>
+          <div style="display:flex;gap:8px"><input type="number" id="ins_t20" placeholder="De 20 kg" inputmode="numeric" aria-label="Tanques de 20 kg"><input type="number" id="ins_t30" placeholder="De 30 kg" inputmode="numeric" aria-label="Tanques de 30 kg"></div>
+        </div>
+        <label for="ins_monto">Monto</label>
         <input type="number" id="ins_monto" placeholder="Ej. 250" inputmode="decimal" step="any">
+        <div id="ins_char_wrap" class="hidden">
+          <label>¿Incluye cosas para frijoles charros?</label>
+          <div class="seg" style="margin-bottom:0"><button id="ins_charNo" class="on" onclick="charrosSi('ins',false)">No</button><button id="ins_charSi" onclick="charrosSi('ins',true)">Sí</button></div>
+          <div id="ins_char_box" class="hidden">
+            <label for="ins_char">¿Cuánto de la nota fue para charros?</label>
+            <input type="number" id="ins_char" placeholder="Ej. 300" inputmode="decimal" step="any">
+            <p class="hint" id="ins_char_hint"></p>
+          </div>
+        </div>
       </div>
 
       <label>Proveedor / lugar</label>
@@ -765,7 +842,8 @@
       <label>Fecha</label>
       <input type="date" id="su_fecha">
       <label>Nombre del ayudante</label>
-      <input type="text" id="su_nombre" placeholder="Ej. Juan">
+      <div class="pchips" id="su_chips"></div>
+      <input type="text" id="su_nombre" placeholder="Ej. Juan" style="margin-top:6px" oninput="marcarChipSueldo()">
       <label>Puesto / rol</label>
       <input type="text" id="su_puesto" placeholder="Ej. Ayudante de cocina">
       <label>Días trabajados</label>
@@ -806,7 +884,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.10.0';
 
 /* =========================================================
    Catálogo
@@ -1071,9 +1149,9 @@ function irVista(v){
   hicon.classList.toggle('hidden', !ICONOS[v]);
   if(ICONOS[v]) hicon.firstElementChild.setAttribute('href', SPRITE + '#' + ICONOS[v]);
   document.getElementById('hsub').textContent = TITULOS[v][1];
-  if(v==='insumos'){ document.getElementById('ins_fecha').value = hoy(); toggleInsumoCategoria(); renderLista('insumos'); }
+  if(v==='insumos'){ document.getElementById('ins_fecha').value = hoy(); toggleInsumoCategoria(); renderLista('insumos'); modoInsumos(insModo); }
   if(v==='gastos'){ document.getElementById('ga_fecha').value = hoy(); renderLista('gastos'); }
-  if(v==='sueldos'){ document.getElementById('su_fecha').value = hoy(); renderLista('sueldos'); }
+  if(v==='sueldos'){ document.getElementById('su_fecha').value = hoy(); renderLista('sueldos'); renderChipsSueldo(); }
   if(v==='cotizaciones'){ irCot('lista'); }
   if(v==='asuetos'){ irAsuetos(); }
   if(v==='pedidos'){ irPed('lista'); }
@@ -1472,36 +1550,6 @@ function renderLista(tipo){
 /* =========================================================
    Insumos, gastos, sueldos
    ========================================================= */
-function toggleInsumoCategoria(){
-  const esCarne = val('ins_categoria') === 'Carne';
-  document.getElementById('ins_carne_fields').classList.toggle('hidden', !esCarne);
-  document.getElementById('ins_otro_fields').classList.toggle('hidden', esCarne);
-}
-
-function guardarInsumo(){
-  const fecha = val('ins_fecha') || hoy();
-  const cat = val('ins_categoria');
-  const prov = val('ins_proveedor');
-  let producto, cantidad, tipo, precioUnit, total, label;
-  if(cat === 'Carne'){
-    producto = val('ins_producto');
-    cantidad = num(val('ins_cantidad'));
-    precioUnit = num(val('ins_precio'));
-    if(cantidad<=0 || precioUnit<=0){ toast('Captura cantidad y precio', true); return; }
-    tipo = 'Kilogramo'; total = cantidad * precioUnit; label = `${cantidad}kg ${producto}`;
-  } else {
-    producto = val('ins_desc');
-    total = num(val('ins_monto'));
-    if(total<=0){ toast('Captura el monto', true); return; }
-    cantidad = 1; tipo = 'Monto'; precioUnit = total; label = `${cat}: ${producto || '-'}`;
-  }
-  encolar('Insumos', [[fecha, cat, producto, cantidad, tipo, precioUnit, Math.round(total), prov]]);
-  capturasHoy.insumos.unshift({label, monto: total});
-  renderLista('insumos');
-  ['ins_cantidad','ins_precio','ins_desc','ins_monto','ins_proveedor'].forEach(id=>document.getElementById(id).value='');
-  toast('Insumo guardado');
-}
-
 function guardarGasto(){
   const fecha = val('ga_fecha') || hoy();
   const cat = val('ga_categoria');
@@ -1510,6 +1558,7 @@ function guardarGasto(){
   const prov = val('ga_proveedor');
   if(monto<=0){ toast('Captura el monto', true); return; }
   encolar('Gastos', [[fecha, cat, desc, Math.round(monto), prov]]);
+  revAgregar('G', [[fecha, cat, desc, Math.round(monto), prov]]);
   capturasHoy.gastos.unshift({label:`${cat}: ${desc||'-'}`, monto});
   renderLista('gastos');
   ['ga_desc','ga_monto','ga_proveedor'].forEach(id=>document.getElementById(id).value='');
@@ -1524,10 +1573,535 @@ function guardarSueldo(){
   const monto = num(val('su_monto'));
   if(!nombre || monto<=0){ toast('Captura nombre y monto', true); return; }
   encolar('Sueldos', [[fecha, nombre, puesto, dias, Math.round(monto)]]);
+  revAgregar('S', [[fecha, nombre, puesto, dias, Math.round(monto)]]);
   capturasHoy.sueldos.unshift({label:`${nombre} (${puesto||'-'})`, monto});
   renderLista('sueldos');
   ['su_nombre','su_puesto','su_dias','su_monto'].forEach(id=>document.getElementById(id).value='');
   toast('Pago guardado');
+}
+
+/* =========================================================
+   Insumos: descripción automática, kilos/tanques y charros (v2.10)
+   ========================================================= */
+// Si dejas la descripción vacía se guarda con este nombre (o el de la categoría)
+const INS_DESC_AUTO = {'Verdura/Salsa':'Verdura', 'Frijoles charros':'Ingredientes charros'};
+const INS_CON_KG = ['Masa','Tortillas'];
+let insDescAuto = '';
+function descAuto(cat){ return INS_DESC_AUTO[cat] || cat; }
+
+function toggleInsumoCategoria(){
+  const cat = val('ins_categoria');
+  const esCarne = cat === 'Carne';
+  document.getElementById('ins_carne_fields').classList.toggle('hidden', !esCarne);
+  document.getElementById('ins_otro_fields').classList.toggle('hidden', esCarne);
+  document.getElementById('ins_kg_wrap').classList.toggle('hidden', !INS_CON_KG.includes(cat));
+  document.getElementById('ins_gas_wrap').classList.toggle('hidden', cat!=='Gas');
+  document.getElementById('ins_char_wrap').classList.toggle('hidden', cat!=='Verdura/Salsa');
+  // La descripción se llena sola; si ya escribiste algo distinto, no se pisa
+  const d = document.getElementById('ins_desc');
+  if(!d.value.trim() || d.value === insDescAuto){ insDescAuto = esCarne ? '' : descAuto(cat); d.value = insDescAuto; }
+  charrosSi('ins', false);
+}
+
+function charrosSi(pre, si){
+  const no = document.getElementById(pre+'_charNo'), yes = document.getElementById(pre+'_charSi');
+  if(!no) return;
+  no.classList.toggle('on', !si); yes.classList.toggle('on', si);
+  document.getElementById(pre+'_char_box').classList.toggle('hidden', !si);
+  if(!si) document.getElementById(pre+'_char').value = '';
+  const pct = leerJSON('carnitas_pct_charros', null);
+  const h = document.getElementById(pre+'_char_hint');
+  if(h) h.innerHTML = pct ? `¿No lo sabes exacto? <button type="button" class="rbtn lnk" onclick="usarPctCharros('${pre}')">Usar el mismo ${Math.round(pct*100)}% que la última vez</button>` : 'Se guardan 2 renglones: Verdura/Salsa por lo demás y Frijoles charros por esta parte.';
+}
+function usarPctCharros(pre){
+  const pct = leerJSON('carnitas_pct_charros', null), tot = num(val(pre+'_monto'));
+  if(!pct || tot<=0){ toast('Captura primero el monto total', true); return; }
+  document.getElementById(pre+'_char').value = Math.round(tot*pct);
+}
+
+/** Arma los renglones de Insumos (no Carne). Devuelve null y avisa si algo falta. */
+function filasInsumo(o){
+  let total = num(o.monto);
+  if(total<=0){ toast('Captura el monto', true); return null; }
+  const rows = [];
+  const charros = num(o.charros);
+  if(o.cat==='Verdura/Salsa' && charros>0){
+    if(charros >= total){ toast('La parte de charros debe ser menor al total de la nota', true); return null; }
+    rows.push([o.fecha, 'Frijoles charros', descAuto('Frijoles charros'), 1, 'Monto', Math.round(charros), Math.round(charros), o.prov]);
+    guardarJSON('carnitas_pct_charros', charros/total);
+    total -= charros;
+  }
+  let desc = String(o.desc||'').trim() || descAuto(o.cat);
+  let cantidad = 1, tipo = 'Monto';
+  const kg = num(o.kg), t20 = Math.max(0, Math.round(num(o.t20))), t30 = Math.max(0, Math.round(num(o.t30)));
+  if(INS_CON_KG.includes(o.cat) && kg>0){ cantidad = kg; tipo = 'Kilogramo'; }
+  if(o.cat==='Gas' && (t20||t30)){
+    cantidad = 20*t20 + 30*t30; tipo = 'Kg gas';
+    if(desc==='Gas') desc = 'Gas · ' + [t20?`${t20}×20 kg`:'', t30?`${t30}×30 kg`:''].filter(Boolean).join(' + ');
+  }
+  rows.unshift([o.fecha, o.cat, desc, cantidad, tipo, Math.round(total/cantidad*100)/100, Math.round(total), o.prov]);
+  return rows;
+}
+
+function guardarInsumo(){
+  const fecha = val('ins_fecha') || hoy();
+  const cat = val('ins_categoria');
+  const prov = val('ins_proveedor');
+  let rows;
+  if(cat === 'Carne'){
+    const producto = val('ins_producto');
+    const cantidad = num(val('ins_cantidad'));
+    const precioUnit = num(val('ins_precio'));
+    if(cantidad<=0 || precioUnit<=0){ toast('Captura cantidad y precio', true); return; }
+    rows = [[fecha, cat, producto, cantidad, 'Kilogramo', precioUnit, Math.round(cantidad*precioUnit), prov]];
+  } else {
+    rows = filasInsumo({fecha, cat, prov, desc: val('ins_desc'), monto: val('ins_monto'), kg: val('ins_kg'), t20: val('ins_t20'), t30: val('ins_t30'), charros: val('ins_char')});
+    if(!rows) return;
+  }
+  encolar('Insumos', rows);
+  rows.forEach(r=>capturasHoy.insumos.unshift({label: r[1]==='Carne' ? `${r[3]}kg ${r[2]}` : `${r[1]}: ${r[2]}`, monto: r[6]}));
+  revAgregar('I', rows);
+  renderLista('insumos');
+  ['ins_cantidad','ins_precio','ins_monto','ins_proveedor','ins_kg','ins_t20','ins_t30','ins_char'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ins_desc').value = '';
+  toggleInsumoCategoria();
+  toast(rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado');
+}
+
+/* ---------- Sueldos: nombres de una lista ---------- */
+function nombresConocidos(){
+  // La lista que arma Revisar semana ya viene limpia (sin "Pefro" ni "Je ny"); si aún no existe, la del servicio
+  const eq = leerJSON('carnitas_equipo', []);
+  const base = eq.length ? eq : (pdTomadores||[]);
+  const vistos = {};
+  base.forEach(n=>{ if(n) vistos[String(n).trim()] = 1; });
+  return Object.keys(vistos);
+}
+/** Distancia de edición (para detectar nombres mal escritos) */
+function distancia(a, b){
+  a = a.toLowerCase().replace(/\s+/g,''); b = b.toLowerCase().replace(/\s+/g,'');
+  const d = Array.from({length: a.length+1}, (_,i)=>[i]);
+  for(let j=1;j<=b.length;j++) d[0][j] = j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+/** Un nombre con 1 solo pago que se parece a otro con 3 o más es un error de dedo */
+function esErrorDeDedo(p, todos){ return p.pagos.length + p.semana.length <= 1 && todos.some(q=>q!==p && q.pagos.length >= 3 && distancia(p.n, q.n) <= 1); }
+function renderChipsSueldo(){
+  const el = document.getElementById('su_chips'); if(!el) return;
+  const ns = nombresConocidos();
+  el.innerHTML = ns.map(n=>`<button type="button" class="dchip" data-n="${esc(n)}" onclick="elegirSueldo(this.dataset.n)">${esc(n)}</button>`).join('');
+  marcarChipSueldo();
+}
+function elegirSueldo(n){
+  document.getElementById('su_nombre').value = n;
+  const ult = leerJSON('carnitas_ult_sueldo', {})[n.toLowerCase()];
+  if(ult){ document.getElementById('su_monto').placeholder = `Última vez: ${fmt(ult.monto)}`; if(!val('su_puesto')) document.getElementById('su_puesto').value = ult.puesto || ''; }
+  marcarChipSueldo();
+}
+function marcarChipSueldo(){
+  const n = val('su_nombre').trim().toLowerCase();
+  document.querySelectorAll('#su_chips .dchip').forEach(b=>b.classList.toggle('on', b.dataset.n.toLowerCase()===n));
+}
+
+/* =========================================================
+   Insumos › Revisar semana: qué se capturó y qué falta
+   Semana de negocio de viernes a jueves.
+   ========================================================= */
+const REV_SEMANAL = ['Carne','Verdura/Salsa','Frijoles charros','Masa','Tortillas'];
+const REV_CADENCIA = [['Gas',21],['Desechables',21],['Renta',30]];   // [concepto, días entre compras]
+const REV_DIAS = ['vie','sáb','dom','lun','mar','mié','jue'];
+const REV_HIST = 8;          // semanas para sacar lo habitual
+const REV_EQUIPO = 6;        // semanas para saber quién es del equipo
+let insModo = 'cap';
+let revSemana = null, revRaw = null, revRango = null, revPeticion = 0, revInfo = {};
+
+function modoInsumos(m){
+  insModo = m;
+  document.getElementById('insModoCap').classList.toggle('on', m==='cap');
+  document.getElementById('insModoRev').classList.toggle('on', m==='rev');
+  document.getElementById('ins_cap').classList.toggle('hidden', m!=='cap');
+  document.getElementById('ins_rev').classList.toggle('hidden', m!=='rev');
+  if(m==='rev') irRevision(revSemana || semanaDe(hoy()));
+}
+function moverRevision(n){ irRevision(sumarDias(revSemana || semanaDe(hoy()), 7*n)); }
+
+const d10 = r => String(r[0]).slice(0,10);
+const normNombre = n => String(n||'').trim().replace(/\s+/g,' ');
+function medianaPos(xs){ const a = xs.filter(x=>x>0).sort((p,q)=>p-q); if(!a.length) return 0; const m = Math.floor(a.length/2); return a.length%2 ? a[m] : (a[m-1]+a[m])/2; }
+function diasEntre(a, b){ const [y1,m1,x1]=a.split('-').map(Number), [y2,m2,x2]=b.split('-').map(Number); return Math.round((new Date(y2,m2-1,x2) - new Date(y1,m1-1,x1))/86400000); }
+
+async function irRevision(vie, recargar){
+  revSemana = vie;
+  const jue = sumarDias(vie, 6);
+  document.getElementById('revLabel').textContent = `vie ${fechaCorta(vie)} – jue ${fechaCorta(jue)}`;
+  document.getElementById('revEsta').classList.toggle('on', vie===semanaDe(hoy()));
+  const body = document.getElementById('revBody');
+  if(!servicioListo()){ body.innerHTML = `<div class="msg">Configura el servicio en <b>Ajustes</b> para revisar la semana.</div>`; return; }
+  const desde = sumarDias(vie, -7*(REV_HIST+2));
+  // Si la semana ya está dentro de lo que se bajó, no se vuelve a pedir
+  if(!recargar && revRaw && revRango && desde>=revRango[0] && jue<=revRango[1]){ renderRevision(); return; }
+  const mia = ++revPeticion;
+  body.innerHTML = `<div class="msg">Cargando la semana…</div>`;
+  try{
+    const data = await apiGet('rango', {desde, hasta: jue});
+    if(mia !== revPeticion) return;
+    const D = data.datos || {};
+    const pend = h => outbox.filter(i=>i.sheet===h).flatMap(i=>i.rows);
+    revRaw = {V: D.Ventas||[], I: (D.Insumos||[]).concat(pend('Insumos')), G: (D.Gastos||[]).concat(pend('Gastos')),
+              S: (D.Sueldos||[]).concat(pend('Sueldos')), R: (D.Revision||[]).concat(pend('Revision')).concat(leerJSON('carnitas_rev_espera', [])),
+              servicioNuevo: !!D.Revision};
+    revRango = [desde, jue];
+    // Las marcas "No se compró" que esperaban la versión nueva del servicio se mandan ya
+    const espera = leerJSON('carnitas_rev_espera', []);
+    if(revRaw.servicioNuevo && espera.length){ guardarJSON('carnitas_rev_espera', []); encolar('Revision', espera); }
+    renderRevision();
+  }catch(e){
+    if(mia !== revPeticion) return;
+    body.innerHTML = `<div class="msg">No se pudo cargar la semana (${esc(e.message)}).<br><button class="addbtn" style="max-width:220px" onclick="irRevision('${vie}', true)">Reintentar</button></div>`;
+  }
+}
+
+/** Lo que se acaba de capturar se suma a la vista sin volver a bajar todo */
+function revAgregar(k, rows){ if(revRaw) revRaw[k] = revRaw[k].concat(rows); if(insModo==='rev' && revSemana && vistaActual==='insumos') renderRevision(); }
+
+/** Compras de un concepto: Insumos y también Gastos (al principio se capturaban ahí) */
+function comprasDe(c){
+  const out = [];
+  revRaw.I.forEach(r=>{ if(r[1]===c) out.push({d: d10(r), monto: num(r[6]), desc: r[2], prov: String(r[7]||'').trim()}); });
+  revRaw.G.forEach(r=>{ if(r[1]===c) out.push({d: d10(r), monto: num(r[3]), desc: r[2], prov: String(r[4]||'').trim()}); });
+  return out.sort((a,b)=>a.d<b.d?-1:1);
+}
+function marcaRevision(vie, concepto){
+  let est = '';
+  revRaw.R.forEach(r=>{ if(d10(r)===vie && r[1]===concepto) est = r[2]==='Pendiente' ? '' : String(r[2]||''); });
+  return est;
+}
+function diaHabitual(compras){
+  const cnt = [0,0,0,0,0,0,0];
+  compras.forEach(x=>cnt[(diasEntre(semanaDe(x.d), x.d))]++);
+  const top = cnt.map((n,i)=>[n,i]).filter(p=>p[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,2).map(p=>REV_DIAS[p[1]]);
+  return top.join('/');
+}
+
+function infoConcepto(c, vie){
+  const jue = sumarDias(vie, 6);
+  const todas = comprasDe(c);
+  const semana = todas.filter(x=>x.d>=vie && x.d<=jue);
+  const previas = todas.filter(x=>x.d<vie);
+  const porSem = {};
+  previas.forEach(x=>{ const s = semanaDe(x.d); porSem[s] = (porSem[s]||0) + x.monto; });
+  const semanasHist = Array.from({length: REV_HIST}, (_,k)=>sumarDias(vie, -7*(k+1)));
+  const habitual = Math.round(medianaPos(semanasHist.map(s=>porSem[s]||0)));
+  const ult = previas[previas.length-1] || null;
+  const provs = [];
+  todas.slice().reverse().forEach(x=>{ if(x.prov && !provs.includes(x.prov)) provs.push(x.prov); });
+  const dias = REV_DIAS.map((_,i)=>semana.filter(x=>x.d===sumarDias(vie,i)).reduce((s,x)=>s+x.monto,0));
+  return {c, semana, total: semana.reduce((s,x)=>s+x.monto,0), dias, habitual, ult, provs: provs.slice(0,3),
+          diaHab: diaHabitual(todas.slice(-12)), marca: marcaRevision(vie, c), primera: todas.length ? todas[0].d : null,
+         };
+}
+
+function infoCadencia(c, cada, vie){
+  const jue = sumarDias(vie, 6);
+  const i = infoConcepto(c, vie);
+  const antes = comprasDe(c).filter(x=>x.d<=jue);
+  i.cada = cada;
+  i.habitual = Math.round(medianaPos(comprasDe(c).filter(x=>x.d<vie).slice(-6).map(x=>x.monto)));
+  i.ultimaFecha = antes.length ? antes[antes.length-1].d : null;
+  const ref = hoy() < jue ? hoy() : jue;
+  const prev = comprasDe(c).filter(x=>x.d<vie);
+  i.ultPrevia = prev.length ? prev[prev.length-1].d : null;
+  i.hace = i.ultPrevia ? diasEntre(i.ultPrevia, ref) : null;
+  i.toca = !i.semana.length && (i.hace==null || i.hace >= cada);
+  return i;
+}
+
+function equipoDe(vie, guardar){
+  const jue = sumarDias(vie, 6);
+  const filas = revRaw.S.map(r=>({d: d10(r), n: normNombre(r[1]), puesto: r[2], dias: num(r[3]), monto: num(r[4])}));
+  const semanasEq = Array.from({length: REV_EQUIPO}, (_,k)=>sumarDias(vie, -7*(k+1)));
+  const personas = {};
+  filas.forEach(f=>{
+    const k = f.n.toLowerCase(); if(!k) return;
+    const p = personas[k] || (personas[k] = {n: f.n, semanas: new Set(), pagos: [], semana: [], puesto: f.puesto});
+    const s = semanaDe(f.d);
+    if(f.d>=vie && f.d<=jue) p.semana.push(f);
+    else if(f.d<vie){ if(semanasEq.includes(s)) p.semanas.add(s); p.pagos.push(f); p.puesto = f.puesto || p.puesto; }
+  });
+  const lista = Object.values(personas).map(p=>{
+    const ult = p.pagos[p.pagos.length-1];
+    return Object.assign(p, {errorDedo: false, habitual: Math.round(medianaPos(p.pagos.slice(-6).map(x=>x.monto))), ult, nSem: p.semanas.size,
+      total: p.semana.reduce((s,x)=>s+x.monto,0), marca: marcaRevision(vie, 'Sueldo: ' + p.n),
+      diasHab: medianaPos(p.pagos.slice(-6).map(x=>x.dias))});
+  });
+  lista.forEach(p=>p.errorDedo = esErrorDeDedo(p, lista));
+  // Recordar los nombres para elegirlos de una lista en Sueldos
+  if(guardar){ guardarJSON('carnitas_equipo', lista.filter(p=>!p.errorDedo && p.pagos.length>=1).sort((a,b)=>b.nSem-a.nSem || b.pagos.length-a.pagos.length).map(p=>p.n));
+    const ultSueldo = leerJSON('carnitas_ult_sueldo', {});
+  lista.forEach(p=>{ if(p.ult) ultSueldo[p.n.toLowerCase()] = {monto: p.ult.monto, puesto: p.ult.puesto}; });
+  guardarJSON('carnitas_ult_sueldo', ultSueldo); }
+  return {
+    habituales: lista.filter(p=>p.nSem>=2 || (p.semana.length && p.nSem>=1)).sort((a,b)=>b.nSem-a.nSem),
+    ocasionales: lista.filter(p=>p.nSem===1 && !p.semana.length && !p.errorDedo),
+    otrosPagados: lista.filter(p=>p.semana.length && p.nSem===0)
+  };
+}
+
+function duplicadosSemana(vie){
+  const jue = sumarDias(vie, 6), vistos = {}, dups = [];
+  revRaw.I.forEach(r=>{
+    const d = d10(r); if(d<vie || d>jue) return;
+    const k = [d, r[1], r[2], num(r[3]), num(r[6])].join('|');
+    if(vistos[k]) dups.push({d, cat: r[1], prod: r[2], monto: num(r[6])}); else vistos[k] = 1;
+  });
+  return dups;
+}
+
+/** Qué le falta a una semana (para la lista de semanas con huecos) */
+function faltantesSemana(vie){
+  const falta = [];
+  REV_SEMANAL.forEach(c=>{
+    const i = infoConcepto(c, vie);
+    if(c==='Frijoles charros' && (!i.primera || i.primera > sumarDias(vie,6))) return;   // aún no existía la categoría
+    if(!i.semana.length && !i.marca) falta.push(c==='Verdura/Salsa' ? 'verdura' : c.toLowerCase());
+  });
+  const eq = equipoDe(vie);
+  const pagados = eq.habituales.concat(eq.otrosPagados).some(p=>p.semana.length);
+  const marcados = eq.habituales.some(p=>p.marca);
+  if(!pagados && !marcados) falta.unshift('sueldos');
+  return falta;
+}
+
+function renderRevision(){
+  const vie = revSemana, jue = sumarDias(vie, 6), hoyIso = hoy();
+  const body = document.getElementById('revBody');
+  const ventasDia = REV_DIAS.map((_,i)=>revRaw.V.filter(r=>d10(r)===sumarDias(vie,i)).length);
+  const diasVenta = REV_DIAS.filter((_,i)=>ventasDia[i]>0);
+  document.getElementById('revSub').textContent = diasVenta.length ? `Ventas ${diasVenta.join(' y ')}` : (vie>hoyIso ? 'Semana futura' : 'Sin ventas capturadas');
+  revInfo = {};
+  const semanales = REV_SEMANAL.map(c=>revInfo[c] = infoConcepto(c, vie));
+  const cadencia = REV_CADENCIA.map(([c,cada])=>revInfo[c] = infoCadencia(c, cada, vie));
+  const eq = equipoDe(vie, true);
+  revInfo._eq = eq;
+
+  // Resumen
+  const enLista = semanales.concat(cadencia.filter(i=>i.semana.length || i.toca || i.marca));
+  const listos = enLista.filter(i=>i.semana.length || i.marca);
+  const faltan = enLista.filter(i=>!i.semana.length && !i.marca);
+  const eqLista = eq.habituales;
+  const eqListos = eqLista.filter(p=>p.semana.length || p.marca);
+  const eqFaltan = eqLista.filter(p=>!p.semana.length && !p.marca);
+  const costo = ['I','G'].reduce((s,k)=>s + revRaw[k].filter(r=>d10(r)>=vie && d10(r)<=jue).reduce((t,r)=>t+num(k==='I'?r[6]:r[3]),0),0)
+              + revRaw.S.filter(r=>d10(r)>=vie && d10(r)<=jue).reduce((t,r)=>t+num(r[4]),0);
+  const faltaMonto = faltan.reduce((s,i)=>s+(i.habitual||0),0) + eqFaltan.reduce((s,p)=>s+(p.habitual||0),0);
+
+  const diasCeldas = (i) => REV_DIAS.map((d,k)=>`<div class="rd${ventasDia[k]?' vta':''}">${i.dias[k] ? `<b>${fmt(i.dias[k])}</b>` : '·'}</div>`).join('');
+  const resumenLinea = (i) => i.semana.length ? `${i.semana.length>1?i.semana.length+' renglones · ':''}${fmt(i.total)}` : (i.habitual ? `Habitual ${fmt(i.habitual)}${i.diaHab?' · '+i.diaHab:''}` : 'Sin historial');
+  const botones = (c, txtNo) => `<button class="rbtn alt" onclick="revMarcar('${esc(c)}','${txtNo}')">${txtNo}</button><button class="rbtn" onclick="revCapturar('${esc(c)}')">+ Capturar</button>`;
+  const estado = (i) => {
+    if(i.semana.length){
+      const extra = i.habitual && i.total > i.habitual*1.4 ? ` <span class="rwarn" style="font-weight:500;font-size:11px">+${Math.round((i.total/i.habitual-1)*100)}% vs. habitual</span>` : '';
+      return `<span class="rok">✓ Capturado</span>${extra}`;
+    }
+    if(i.marca) return `<span class="rmut">${esc(i.marca)}</span><button class="rbtn lnk" onclick="revMarcar('${esc(i.c)}','Pendiente')">Deshacer</button>`;
+    return botones(i.c, 'No se compró');
+  };
+  const nombreC = c => c==='Verdura/Salsa' ? 'Verdura / Salsa' : c;
+  const filaSem = (i) => `<div class="revrow"><div class="rn">${esc(nombreC(i.c))}${i.c==='Frijoles charros' && !i.primera ? ' <small>nuevo</small>' : ''}<span class="rsum">${resumenLinea(i)}</span></div>${diasCeldas(i)}<div class="rh">${i.habitual?fmt(i.habitual):'—'}${i.diaHab?` · ${i.diaHab}`:''}</div><div class="re">${estado(i)}</div></div>`;
+  const filaCad = (i) => {
+    const ultTxt = i.semana.length ? `${REV_DIAS[diasEntre(vie,i.semana[0].d)]} ${fechaCorta(i.semana[0].d)} · ${fmt(i.total)}` : i.ultPrevia ? `${fechaCorta(i.ultPrevia)} · hace ${i.hace} días` : 'Sin capturas';
+    let st;
+    if(i.semana.length || i.marca) st = estado(i);
+    else if(i.toca) st = `<span class="rwarn">Toca</span>` + botones(i.c, 'No se compró');
+    else st = `<span class="rmut">Aún no toca</span><button class="rbtn lnk" onclick="revCapturar('${esc(i.c)}')">Capturar</button>`;
+    return `<div class="revrow cad"><div class="rn">${esc(i.c)}<span class="rsum">${ultTxt}</span></div><div class="rl">${ultTxt}</div><div class="rh">${i.habitual?fmt(i.habitual):'—'}</div><div class="re">${st}</div></div>`;
+  };
+  const filaPer = (p) => {
+    let st;
+    if(p.semana.length) st = `<span class="rok">✓ ${fmt(p.total)}</span>`;
+    else if(p.marca) st = `<span class="rmut">${esc(p.marca)}</span><button class="rbtn lnk" onclick="revMarcar('${esc('Sueldo: '+p.n)}','Pendiente')">Deshacer</button>`;
+    else st = `<button class="rbtn alt" onclick="revMarcar('${esc('Sueldo: '+p.n)}','No trabajó')">No trabajó</button><button class="rbtn" onclick="revPagar(['${esc(p.n)}'])">+ Pagar</button>`;
+    const hab = p.habitual ? `${fmt(p.habitual)}${p.diasHab?` · ${p.diasHab} día${p.diasHab==1?'':'s'}`:''}` : '—';
+    const dias = REV_DIAS.map((d,k)=>{ const m = p.semana.filter(x=>x.d===sumarDias(vie,k)).reduce((s,x)=>s+x.monto,0); return `<div class="rd${ventasDia[k]?' vta':''}">${m?`<b>${fmt(m)}</b>`:'·'}</div>`; }).join('');
+    return `<div class="revrow"><div class="rn">${esc(p.n)}<span class="rsum">${p.semana.length ? 'Pagado '+fmt(p.total) : 'Habitual '+hab}</span></div>${dias}<div class="rh">${hab}</div><div class="re">${st}</div></div>`;
+  };
+  const head = `<div class="revrow head"><div>Concepto</div>${REV_DIAS.map((d,k)=>`<div class="rd${ventasDia[k]?' vta':''}">${d} ${Number(sumarDias(vie,k).slice(8))}</div>`).join('')}<div>Habitual</div><div style="text-align:right">Estado</div></div>`;
+  const headCad = `<div class="revrow cad head"><div>Concepto</div><div>Última compra</div><div>Habitual</div><div style="text-align:right">Estado</div></div>`;
+
+  // Semanas anteriores con huecos
+  const semAnt = Array.from({length: REV_HIST}, (_,k)=>sumarDias(vie, -7*(k+1)));
+  const huecos = semAnt.map(s=>{
+    const conVenta = revRaw.V.some(r=>d10(r)>=s && d10(r)<=sumarDias(s,6));
+    if(!conVenta) return `<button class="revgap" onclick="irRevision('${s}')"><span>${fechaCorta(s)}</span><span class="rmut">Sin ventas</span></button>`;
+    const f = faltantesSemana(s), dup = duplicadosSemana(s).length;
+    const txt = f.length ? 'Falta: ' + f.join(', ') : '✓ Completa';
+    return `<button class="revgap${f.length||dup?' on':''}" onclick="irRevision('${s}')"><span style="white-space:nowrap">${fechaCorta(s)}</span><span style="text-align:right">${esc(txt)}${dup?' · posible duplicado':''}</span></button>`;
+  }).join('');
+
+  const dups = duplicadosSemana(vie);
+  const dupTxt = dups.length ? `<div class="revdup"><b>Posible doble captura</b><br>${dups.length} renglón${dups.length>1?'es':''} de Insumos se repite${dups.length>1?'n':''} igualito (${esc([...new Set(dups.map(x=>x.cat))].join(', '))}, ${REV_DIAS[diasEntre(vie,dups[0].d)]} ${fechaCorta(dups[0].d)}) por ${fmt(dups.reduce((s,x)=>s+x.monto,0))} de más. Bórralo en la hoja si fue error.</div>` : '';
+  const avisoServ = revRaw.servicioNuevo ? '' : `<div class="aviso" style="border-color:var(--accent-dark)"><b style="color:var(--accent-light)">Actualiza el servicio a la versión 2.10</b> para que "No se compró" y "No trabajó" se guarden en la hoja. Mientras, se quedan en esta tablet.</div>`;
+
+  body.innerHTML = `${avisoServ}
+    <div class="revkpis">
+      <div class="dcard"><small>Lista de la semana</small><b>${listos.length} de ${enLista.length}</b><small>${faltan.length ? 'Faltan ' + faltan.length : 'Todo capturado'}</small></div>
+      <div class="dcard"><small>Sueldos</small><b>${eqListos.length} de ${eqLista.length}</b><small>${eqFaltan.length ? 'Sin capturar: ' + eqFaltan.map(p=>p.n).join(', ') : 'Completo'}</small></div>
+      <div class="dcard"><small>Costos capturados</small><b>${fmt(costo)}</b><small>Insumos, gastos y sueldos</small></div>
+      <div class="dcard${faltaMonto?' warn':''}"><small>Falta vs. lo habitual</small><b>${faltaMonto ? '≈ ' + fmt(faltaMonto) : '$0'}</b><small>${faltaMonto ? 'La utilidad de la semana sale inflada' : 'Semana completa'}</small></div>
+    </div>
+    <div class="revwrap">
+      <div class="revmain">
+        <div class="revsec">Cada semana</div>
+        <div class="revtab">${head}${semanales.map(filaSem).join('')}</div>
+        <div class="revsec">Cada 3–4 semanas · avisa cuando toca</div>
+        <div class="revtab">${headCad}${cadencia.map(filaCad).join('')}</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><div class="revsec" style="flex:1;margin:0 0 6px">Sueldos · equipo de las últimas ${REV_EQUIPO} semanas</div>${eqFaltan.length>1?`<button class="rbtn" style="margin-bottom:6px" onclick="revPagar(null)">Pagar a los ${eqFaltan.length}</button>`:''}</div>
+        <div class="revtab">${head.replace('Concepto','Persona')}${eqLista.concat(eq.otrosPagados).map(filaPer).join('') || '<div class="revrow"><div class="rn rmut">Sin pagos en las últimas semanas</div></div>'}
+          <div class="revrow cad"><div class="rn"><button class="rbtn lnk" onclick="revPagar([])">+ Otra persona</button></div><div class="rl"></div><div class="rh"></div><div class="re">${eq.ocasionales.length?`<span class="rmut" style="font-size:12px">Ocasionales: ${esc(eq.ocasionales.map(p=>p.n).join(', '))}</span>`:''}</div></div>
+        </div>
+      </div>
+      <div class="revside">
+        ${dupTxt}
+        <div class="dcard"><h4 style="color:var(--text);font-weight:600">Semanas anteriores</h4>${huecos}<p class="hint">Toca una semana para abrirla y capturar ahí.</p></div>
+        <div class="dcard" style="font-size:11px;color:var(--muted);line-height:1.45"><b style="color:var(--text)">Habitual</b> = mediana de las últimas ${REV_HIST} semanas en que sí se capturó. "No se compró" quita el pendiente sin inventar un monto.</div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Marcar "No se compró" / "No trabajó" ---------- */
+function revMarcar(concepto, estado){
+  const fila = [revSemana, concepto, estado, '', ahoraTexto()];
+  revRaw.R.push(fila);
+  if(revRaw.servicioNuevo) encolar('Revision', [fila]);
+  else { const e = leerJSON('carnitas_rev_espera', []); e.push(fila); guardarJSON('carnitas_rev_espera', e); }
+  renderRevision();
+  toast(estado==='Pendiente' ? 'Se regresó a pendiente' : `Marcado: ${estado}`);
+}
+function ahoraTexto(){ const d = new Date(); return `${fechaLocal(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }
+
+/* ---------- Capturar ahí mismo ---------- */
+function diasCaptura(def){
+  const vie = revSemana, h = hoy();
+  return REV_DIAS.map((d,k)=>{ const iso = sumarDias(vie,k); return iso>h ? '' : `<button type="button" class="dchip${iso===def?' on':''}" data-f="${iso}" onclick="revDia(this)">${d} ${Number(iso.slice(8))}</button>`; }).join('');
+}
+function revDia(b){ b.parentNode.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('on', x===b)); }
+function revDiaElegido(){ const b = document.querySelector('#ri_dias .dchip.on'); return b ? b.dataset.f : ''; }
+function revDiaDefault(diaHab){
+  const vie = revSemana, h = hoy();
+  const k = REV_DIAS.indexOf(String(diaHab||'').split('/')[0]);
+  const pref = k>=0 ? sumarDias(vie,k) : vie;
+  if(pref<=h) return pref;
+  for(let i=6;i>=0;i--){ const iso = sumarDias(vie,i); if(iso<=h) return iso; }
+  return '';
+}
+
+function revCapturar(c){
+  if(revSemana > hoy()){ toast('Esa semana todavía no empieza', true); return; }
+  if(c==='Carne'){
+    // La carne va por corte: se captura en la forma normal con la fecha de esa semana
+    modoInsumos('cap');
+    document.getElementById('ins_categoria').value = 'Carne'; toggleInsumoCategoria();
+    document.getElementById('ins_fecha').value = revDiaDefault('vie');
+    toast('Captura cada corte; la fecha ya es la de esa semana');
+    return;
+  }
+  const i = revInfo[c] || infoConcepto(c, revSemana);
+  const def = revDiaDefault(i.diaHab);
+  const ultMonto = i.ult ? i.ult.monto : 0;
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Capturar ${esc(c==='Verdura/Salsa'?'Verdura / Salsa':c)}</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <p class="hint" style="margin:4px 0 0">Semana vie ${fechaCorta(revSemana)} – jue ${fechaCorta(sumarDias(revSemana,6))}</p>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <label>¿Qué día?</label>
+          <div class="pchips" id="ri_dias">${diasCaptura(def)}</div>
+          <label for="ri_desc">Descripción <span class="opc">(opcional, se llena sola)</span></label>
+          <input type="text" id="ri_desc" value="${esc(descAuto(c))}">
+          ${INS_CON_KG.includes(c) ? `<label for="ri_kg">Kilos <span class="opc">(opcional)</span></label><input type="number" id="ri_kg" placeholder="Ej. 18" inputmode="decimal" step="any">` : ''}
+          ${c==='Gas' ? `<label>Tanques <span class="opc">(opcional)</span></label><div style="display:flex;gap:8px"><input type="number" id="ri_t20" placeholder="De 20 kg" inputmode="numeric" aria-label="Tanques de 20 kg"><input type="number" id="ri_t30" placeholder="De 30 kg" inputmode="numeric" aria-label="Tanques de 30 kg"></div>` : ''}
+          <label for="ri_monto">Monto *</label>
+          <input type="number" id="ri_monto" placeholder="${ultMonto ? 'Última vez: '+fmt(ultMonto) : 'Ej. 300'}" inputmode="decimal" step="any">
+          ${c==='Verdura/Salsa' ? `<label>¿Incluye cosas para frijoles charros?</label>
+            <div class="seg" style="margin-bottom:0"><button id="ri_charNo" class="on" onclick="charrosSi('ri',false)">No</button><button id="ri_charSi" onclick="charrosSi('ri',true)">Sí</button></div>
+            <div id="ri_char_box" class="hidden"><label for="ri_char">¿Cuánto de la nota fue para charros?</label><input type="number" id="ri_char" placeholder="Ej. 300" inputmode="decimal" step="any"><p class="hint" id="ri_char_hint"></p></div>` : ''}
+          <label for="ri_prov">Proveedor</label>
+          ${i.provs.length ? `<div class="pchips">${i.provs.map((p,k)=>`<button type="button" class="dchip${k===0?' on':''}" data-p="${esc(p)}" onclick="revProv(this)">${esc(p)}${k===0?' · el de siempre':''}</button>`).join('')}</div>` : ''}
+          <input type="text" id="ri_prov" value="${esc(i.provs[0]||'')}" placeholder="Ej. Tortillería" style="margin-top:6px">
+        </div>
+        <button class="addbtn" onclick="revGuardarInsumo('${esc(c)}')">Guardar y volver a la semana</button>
+      </div>
+    </div>`;
+  if(c==='Verdura/Salsa') charrosSi('ri', false);
+  // Los botones de día usan el mismo id de contenedor
+}
+function revProv(b){ b.parentNode.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('on', x===b)); document.getElementById('ri_prov').value = b.dataset.p; }
+function revGuardarInsumo(c){
+  const fecha = revDiaElegido();
+  if(!fecha){ toast('Elige el día', true); return; }
+  const rows = filasInsumo({fecha, cat: c, prov: val('ri_prov').trim(), desc: val('ri_desc'), monto: val('ri_monto'), kg: val('ri_kg'), t20: val('ri_t20'), t30: val('ri_t30'), charros: val('ri_char')});
+  if(!rows) return;
+  encolar('Insumos', rows);
+  rows.forEach(r=>capturasHoy.insumos.unshift({label: `${r[1]}: ${r[2]}`, monto: r[6]}));
+  cerrarModal();
+  revAgregar('I', rows);
+  toast(rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado');
+}
+
+/* ---------- Pagar sueldos de la semana ---------- */
+function revPagar(nombres){
+  if(revSemana > hoy()){ toast('Esa semana todavía no empieza', true); return; }
+  const eq = revInfo._eq || equipoDe(revSemana);
+  const faltan = eq.habituales.filter(p=>!p.semana.length && !p.marca);
+  const marcar = nombres===null ? faltan.map(p=>p.n) : nombres;
+  const lista = faltan.concat(eq.ocasionales.filter(p=>!p.marca));
+  if(nombres && nombres.length) nombres.forEach(n=>{ if(!lista.some(p=>p.n===n)){ const p = eq.habituales.find(x=>x.n===n); if(p) lista.push(p); } });
+  const def = revDiaDefault('dom');
+  const filas = lista.map((p,k)=>`<div class="perrow">
+      <input type="checkbox" id="rp_ck${k}" data-n="${esc(p.n)}" data-puesto="${esc(String(p.puesto||'').length>1 ? p.puesto : 'General')}" ${marcar.includes(p.n)?'checked':''} aria-label="Pagar a ${esc(p.n)}">
+      <span class="pn">${esc(p.n)}</span>
+      <div class="pchips" style="margin:0" id="rp_d${k}">${[1,2].map(d=>`<button type="button" class="dchip${Math.round(p.diasHab||1)===d?' on':''}" data-d="${d}" onclick="revDia(this)">${d} día${d>1?'s':''}</button>`).join('')}</div>
+      <input type="number" id="rp_m${k}" placeholder="${p.ult?'Últ. '+fmt(p.ult.monto):'Monto'}" inputmode="decimal" step="any" aria-label="Monto de ${esc(p.n)}">
+    </div>`).join('');
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Pagar sueldos de la semana</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <label>¿Qué día se pagó?</label>
+          <div class="pchips" id="ri_dias">${diasCaptura(def)}</div>
+          <label>Quién y cuánto <span class="opc">(quita a quien no trabajó)</span></label>
+          <div id="rp_lista">${filas}</div>
+          <div class="perrow"><span style="width:22px"></span><input type="text" id="rp_otro" placeholder="Otra persona" style="flex:1;min-width:0"><input type="number" id="rp_otro_m" placeholder="Monto" inputmode="decimal" step="any" style="flex:1;min-width:0"></div>
+        </div>
+        <button class="addbtn" onclick="revGuardarSueldos(${lista.length})">Guardar pagos</button>
+      </div>
+    </div>`;
+  if(nombres && nombres.length===0) document.getElementById('rp_otro').focus();
+}
+function revGuardarSueldos(n){
+  const fecha = revDiaElegido();
+  if(!fecha){ toast('Elige el día', true); return; }
+  const rows = [];
+  for(let k=0;k<n;k++){
+    const ck = document.getElementById('rp_ck'+k);
+    if(!ck || !ck.checked) continue;
+    const monto = num(val('rp_m'+k));
+    if(monto<=0){ toast(`Captura el monto de ${ck.dataset.n}`, true); return; }
+    const d = document.querySelector(`#rp_d${k} .dchip.on`);
+    rows.push([fecha, ck.dataset.n, ck.dataset.puesto, d ? Number(d.dataset.d) : 1, Math.round(monto)]);
+  }
+  const otro = normNombre(val('rp_otro')), om = num(val('rp_otro_m'));
+  if(otro){ if(om<=0){ toast(`Captura el monto de ${otro}`, true); return; } rows.push([fecha, otro, 'General', 1, Math.round(om)]); }
+  if(!rows.length){ toast('Marca al menos a una persona', true); return; }
+  encolar('Sueldos', rows);
+  rows.forEach(r=>capturasHoy.sueldos.unshift({label:`${r[1]} (${r[2]||'-'})`, monto: r[4]}));
+  cerrarModal();
+  revAgregar('S', rows);
+  toast(rows.length>1 ? `Guardados ${rows.length} pagos` : 'Pago guardado');
 }
 
 /* =========================================================

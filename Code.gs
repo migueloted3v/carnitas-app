@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.9.0
+ * Versión: 2.10.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.9.0';
+const SCRIPT_VERSION = '2.10.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -57,6 +57,10 @@ const HOJAS = {
   Cierres:        ['Fecha','Carne sobrante (kg)','Notas'],
   // Pedidos para recoger: un renglón por pedido. Al entregarlo se vuelve venta normal
   // (renglones en Ventas con el folio como ticket). Detalle = renglones de la venta en JSON.
+  // Revisión semanal de Insumos y Sueldos: marca que algo NO se compró o alguien NO trabajó esa semana,
+  // para que deje de salir como pendiente sin inventar un monto. Semana = viernes de la semana de negocio.
+  // Estado: 'No se compró' · 'No trabajó' · 'Pendiente' (deshace). Gana el último renglón de cada semana y concepto.
+  Revision:       ['Semana','Concepto','Estado','Nota','Fecha'],
   Pedidos:        ['Folio','ID','Creado','Actualizado','Estado','Cliente','Teléfono','Fecha recoger','Hora','Tomó',
                    'Productos','Detalle','Kg carne','Total','Forma de pago','Abono','Método abono','Fecha abono',
                    'Saldo','Método saldo','Fecha entrega','Ticket venta','Notas','Motivo']
@@ -654,7 +658,7 @@ function porRango(desde, hasta) {
   const ok = /^\d{4}-\d{2}-\d{2}$/;
   if (!ok.test(String(desde)) || !ok.test(String(hasta))) throw new Error('Fechas inválidas');
   const out = {};
-  ['Ventas', 'Insumos', 'Gastos', 'Sueldos', 'VentasPerdidas'].forEach(n => {
+  ['Ventas', 'Insumos', 'Gastos', 'Sueldos', 'VentasPerdidas', 'Revision'].forEach(n => {
     out[n] = leer(n).filter(r => { const d = String(r[0]).slice(0, 10); return d >= desde && d <= hasta; });
   });
   return out;
