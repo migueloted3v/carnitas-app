@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.9.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.10.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -41,6 +41,10 @@ Carnitas App reemplazó una hoja de cálculo manual y una app de terceros como s
 **Qué vendo** (Ajustes › Qué vendo): cada categoría y producto se marca *Se vende*, *Pausada* o *Ya no*. Lo pausado u omitido deja de salir en Ventas y Pedidos, pero el historial, el tablero y las comparaciones no cambian. Se guarda en la pestaña `Precios`, columnas `Estado` y `Estado desde` (vacío = se vende); se puede cambiar en la app o en el Excel.
 
 **Cortesías** (v2.9): en Ventas y Pedidos cualquier producto se puede marcar *Cortesía* con motivo opcional. Sale en el ticket en $0 con lo que vale, se registra en `Ventas` con Categoría `Regalo`, Total = lo que vale y el motivo en la columna `Nota`; no suma a la venta, pero la carne regalada sí cuenta para el pedido de carne. El reporte del día muestra cuántas cortesías, cuánto valen y los kg de carne regalada.
+
+**Insumos › Revisar semana** (v2.10): en la pestaña Insumos, junto a *Capturar*, muestra la semana de negocio (vie–jue) día por día: qué insumos y sueldos se capturaron y cuáles faltan contra lo **habitual** (mediana de las últimas 8 semanas con captura). Semanales: Carne, Verdura/Salsa, Frijoles charros, Masa, Tortillas. Por cadencia, con aviso *Toca*: Gas y Desechables (21 días), Renta (30). Sueldos por persona del equipo de las últimas 6 semanas. Lo que falta se captura ahí mismo (o *Pagar a los N*); *No se compró* / *No trabajó* quita el pendiente sin inventar un monto (pestaña `Revision`). También lista las semanas anteriores con huecos y avisa de renglones de Insumos repetidos.
+
+**Captura de insumos** (v2.10): fuera de Carne la descripción es opcional y se llena sola con la categoría. Masa y Tortillas aceptan kilos (opcional) y Gas los tanques de 20/30 kg (se guarda en kg de gas). Categoría nueva **Frijoles charros**; en Verdura/Salsa se puede decir cuánto de la nota fue para charros y se guardan 2 renglones. En Sueldos el nombre se elige de una lista (los errores de dedo de un solo pago, como "Pefro", no salen).
 
 La app usa la identidad de **Carnitas Estilo Clay**: paleta «Cobre y Noche» (Naranja Cazo `#E36414`, Azul Noche `#1B263B`, Ámbar `#F2A541`, Manteca `#FFF8F0`, Cobre `#B84A00`), letras Kanit y Archivo, y el escudo de la marca como ícono.
 
@@ -104,7 +108,8 @@ Además incluye un **tablero ejecutivo** (`carnitasdashboard.html`) para revisar
 | | |
 |---|---|
 | Carne | Verdura/Salsa |
-| Bebidas | Cerveza |
+| Frijoles charros | Bebidas |
+| Cerveza | |
 | Desechables | Oxxo |
 | Masa | Tortillas |
 | Gas | Luz |
@@ -170,6 +175,7 @@ carnitas-app/
 | Cotizaciones | Un renglón por cotización (folio, cliente, evento, importes, pagos y estado) |
 | Asuetos | Fecha inicio · Fecha fin · Nombre · Tipo · Impacto estimado (%) · Considerar · Notas · ID · Actualizado · Efecto · Repetir · Fuente · Real (%) · Revisado |
 | Cierres | Fecha · Carne sobrante (kg) · Notas |
+| Revision | Semana · Concepto · Estado (No se compró · No trabajó · Pendiente) · Nota · Fecha |
 | Pedidos | Folio · ID · Creado · Actualizado · Estado · Cliente · Teléfono · Fecha recoger · Hora · Tomó · Productos · Detalle · Kg carne · Total · Forma de pago · Abono · Método abono · Fecha abono · Saldo · Método saldo · Fecha entrega · Ticket venta · Notas · Motivo |
 
 ---
@@ -201,6 +207,7 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 
 | Versión | Cambios |
 |---|---|
+| **2.10.0** | **Insumos › Revisar semana**: qué se capturó y qué falta por día contra lo habitual, aviso *Toca* para Gas/Desechables/Renta, sueldos por persona, captura y pago ahí mismo, *No se compró* / *No trabajó*, semanas anteriores con huecos y aviso de renglones repetidos · descripción automática y opcional, kilos de masa/tortillas y tanques de gas · categoría **Frijoles charros** y división de la nota de verdura · nombres de Sueldos de una lista · servicio: pestaña `Revision`, `rango` la incluye |
 | **2.9.0** | Pedidos con captura tipo venta (categoría → producto → cantidad, piezas rápidas) · **Qué vendo**: Se vende / Pausada / Ya no por categoría y producto, guardado en `Precios` (`Estado`, `Estado desde`) · **Cortesías** en Ventas y Pedidos (renglón `Regalo` con lo que vale y motivo en la nueva columna `Nota` de `Ventas`), tarjeta de cortesías en el día · servicio: acción `guardarEstados` (POST), carne regalada cuenta en kg semanales |
 | **2.8.0** | **Pedidos** para recoger: captura con catálogo y precios de Ventas, quién lo tomó, pago completo / abono / al recoger con saldo, estados Pendiente → Entregado / No pasó / Cancelado, **aviso 15 min antes** (sonido, vibración, notificación y barra fija), entrega con peso real que se registra en `Ventas` con ticket `PED-####` · corte de caja ajustado por abonos · kilos apartados en Planear la semana · KPIs de % que no pasan, ticket promedio y quién toma más pedidos · `sw.js` mínimo (sin caché) para las notificaciones · servicio: pestaña `Pedidos`, acciones `pedidos` (GET, incluye nombres de Sueldos) y `guardarPedido` (POST, folio con candado, una sola venta por pedido) |
 | **2.7.0** | **Clientes perdidos** en el reporte de Ventas (día y semana) y en el tablero 2.4.0: número de clientes, venta perdida estimada (monto capturado o kilos/piezas valorados con tus precios), demanda real (venta + perdida) y % no atendido, qué buscaban, a qué hora y por qué · **Planear la semana** usa la demanda (venta + venta perdida) para no repetir faltantes; el factor crudo/vendido sigue con lo vendido · servicio: `ventas` devuelve `perdidas`, `rango` incluye `VentasPerdidas`, nueva acción `perdidas` |
