@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.13.0
+ * Versión: 2.15.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.13.0';
+const SCRIPT_VERSION = '2.15.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -57,6 +57,12 @@ const HOJAS = {
                    'Efecto','Repetir','Fuente','Real (%)','Revisado'],
   // Cierre del fin de semana: carne cocida que sobró (para afinar el siguiente pedido)
   Cierres:        ['Fecha','Carne sobrante (kg)','Notas'],
+  // Cierre del día (v2.15): un renglón por producto y día. Lo preparado sale de la olla, la masa o los kilos comprados;
+  // Vendido es lo que salió en Ventas (incluye cortesías). Lo que sobró se reparte en: Se usa o se guarda (sábado: pasa al
+  // domingo; domingo: se guarda) · Equipo (comida del equipo) · Se regaló (gordas) · Merma (se tiró).
+  // El renglón "Tacos de cortesía" guarda en Vendido cuántos se dieron (1 por cada venta de más de $50).
+  // ID = fecha|producto. Volver a guardar el mismo día reemplaza sus renglones.
+  CierreDia:      ['Fecha','Producto','Unidad','Preparado','Vendido','Se usa o se guarda','Equipo','Se regaló','Merma','Notas','ID','Actualizado'],
   // Pedidos para recoger: un renglón por pedido. Al entregarlo se vuelve venta normal
   // (renglones en Ventas con el folio como ticket). Detalle = renglones de la venta en JSON.
   // Revisión semanal de Insumos y Sueldos: marca que algo NO se compró o alguien NO trabajó esa semana,
@@ -124,6 +130,7 @@ function doGet(e) {
       case 'rango':    return responder({ ok: true, datos: porRango(p.desde, p.hasta) });
       case 'ventas':   return responder({ ok: true, filas: ventasPorFechas(p.fechas), perdidas: ventasPorFechas(p.fechas, 'VentasPerdidas') });
       case 'perdidas': return responder({ ok: true, filas: perdidasDesde_(p.desde) });
+      case 'cierres':  return responder({ ok: true, filas: cierresDesde_(p.desde) });
       case 'combos':   return responder({ ok: true, combos: leerObjetos_('Combos'), detalle: leerObjetos_('ComboDetalle'), costos: leerObjetos_('Costos') });
       case 'todo':     return responder({ ok: true, version: SCRIPT_VERSION, tz: tzHoja(), datos: leerTodo() });
       default:         return responder({ ok: false, error: 'Acción no reconocida' });
@@ -147,6 +154,7 @@ function doPost(e) {
     if (body.action === 'editarSueldo')      return responder(editarSueldo(body));
     if (body.action === 'guardarCombo')      return responder(guardarCombo(body.combo));
     if (body.action === 'guardarCostos')     return responder(guardarCostos(body.costos));
+    if (body.action === 'guardarCierreDia')  return responder(guardarCierreDia(body));
     if (body.action === 'guardarAsuetos')    return responder(guardarAsuetos(body.asuetos, body.borrar));
     return responder({ ok: false, error: 'Acción no reconocida' });
   } catch (err) {
@@ -336,6 +344,59 @@ function guardarCotizacion(cot) {
 }
 
 function ahoraTexto_() { return Utilities.formatDate(new Date(), tzHoja(), 'yyyy-MM-dd HH:mm:ss'); }
+
+/* ---------- Cierre del día (v2.15) ---------- */
+
+/** Renglones de CierreDia desde una fecha (aaaa-mm-dd), como objetos. */
+function cierresDesde_(desde) {
+  const f = /^\d{4}-\d{2}-\d{2}$/.test(String(desde || '')) ? String(desde) : '';
+  return leerObjetos_('CierreDia').filter(o => { const d = String(o['Fecha']).slice(0, 10); return !f || d >= f; });
+}
+
+/**
+ * Guarda el cierre de un día: borra los renglones que ya tenía esa fecha en CierreDia y escribe los nuevos.
+ * body = { fecha: 'aaaa-mm-dd', filas: [{Producto, Unidad, Preparado, Vendido, ...}], carne: {kg, notas} | null }
+ * carne: solo el domingo. Se escribe también en Cierres (la carne que se guarda para el siguiente fin de semana),
+ * así Planear compra la sigue descontando. Si ese domingo ya tenía un renglón puesto por el cierre, se reemplaza.
+ */
+function guardarCierreDia(body) {
+  const fecha = String(body.fecha || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error('Cierre sin fecha');
+  if (!Array.isArray(body.filas)) throw new Error('Cierre sin productos');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const enc = HOJAS.CierreDia, sh = asegurarHoja('CierreDia');
+    const n = Math.max(sh.getLastRow() - 1, 0);
+    if (n) {
+      const fechas = sh.getRange(2, 1, n, 1).getValues().map(r => r[0] instanceof Date ? Utilities.formatDate(r[0], tzHoja(), 'yyyy-MM-dd') : String(r[0]).slice(0, 10));
+      for (let i = fechas.length - 1; i >= 0; i--) if (fechas[i] === fecha) sh.deleteRow(i + 2);
+    }
+    const ahora = ahoraTexto_();
+    const filas = body.filas.map(o => enc.map(h => h === 'Fecha' ? fecha : h === 'ID' ? fecha + '|' + o['Producto'] : h === 'Actualizado' ? ahora : (o[h] == null ? '' : o[h])));
+    if (filas.length) {
+      const ini = sh.getLastRow() + 1;
+      sh.getRange(ini, 1, filas.length, 1).setNumberFormat('@');
+      sh.getRange(ini, 1, filas.length, enc.length).setValues(filas);
+    }
+    // Carne del domingo → Cierres (solo el renglón que puso el cierre; los capturados a mano no se tocan)
+    const ci = asegurarHoja('Cierres'), nc = Math.max(ci.getLastRow() - 1, 0);
+    if (nc) {
+      const vals = ci.getRange(2, 1, nc, 3).getValues();
+      for (let i = vals.length - 1; i >= 0; i--) {
+        const d = vals[i][0] instanceof Date ? Utilities.formatDate(vals[i][0], tzHoja(), 'yyyy-MM-dd') : String(vals[i][0]).slice(0, 10);
+        if (d === fecha && /^Cierre del día/.test(String(vals[i][2]))) ci.deleteRow(i + 2);
+      }
+    }
+    if (body.carne && Number(body.carne.kg) > 0) {
+      const r = ci.getLastRow() + 1;
+      ci.getRange(r, 1, 1, 3).setValues([[aFecha(fecha + ' 20:00:00'), Number(body.carne.kg), 'Cierre del día' + (body.carne.notas ? ' · ' + body.carne.notas : '')]]);
+    }
+    return { ok: true, filas: filas.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
 
 /* ---------- Pedidos ---------- */
 
