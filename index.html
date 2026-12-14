@@ -1040,7 +1040,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.14.0';
+const APP_VERSION = '2.14.1';
 
 /* =========================================================
    Catálogo
@@ -4589,7 +4589,7 @@ const CORTE_COMPRA = {Pierna:'Pierna', Maciza:'Pierna', Nuca:'Nuca', Aldilla:'Al
 
 let combos = leerJSON('carnitas_combos', []);
 let costosCfg = leerJSON('carnitas_costos', {});          // {Producto: {costo, fuente:'Manual'}}
-let costosAuto = leerJSON('carnitas_costos_auto', null);  // {t, semanas:[vie], prod:{P:{costo, nota}}, factor:{P:f}}
+let costosAuto = leerJSON('carnitas_costos_auto2', null);  // {t, semanas:[vie], prod:{P:{costo, nota}}, factor:{P:f}}
 let cb = null;                     // combo abierto en el editor
 let cbModo = 'mano', cbVer = 'lista', cbAgregar = null;   // cbAgregar = {cat, prod} mientras eliges cantidad
 let cbCand = [], cbReglas = {ahorro: CB_AHORRO, redondeo: CB_REDONDEO, min: MARGEN_MIN, max: ''}, cbRes = null, cbOrden = 'pct';
@@ -4772,14 +4772,18 @@ async function calcularCostosAuto(silencio){
     if(T.masaKg>0){ gord = T.masaKgCosto/T.masaKg/GORDITAS_POR_KG_MASA; gNota = `Masa a ${fmt(T.masaKgCosto/T.masaKg)}/kg ÷ ${GORDITAS_POR_KG_MASA} gorditas`; }
     else if(T.gord>0 && T.masa>0){ gord = T.masa/T.gord; gNota = `Masa ÷ gorditas vendidas (${sTxt})`; }
     if(gord!=null){ prod['Gorda normal'] = {costo: gord, nota: gNota}; prod['Gorda rellena'] = {costo: gord, nota: 'Solo la masa: súmale el relleno a mano'}; }
-    if(T.tortKg>0) prod['Tortilla'] = {costo: T.tortKgCosto/T.tortKg, nota: 'Precio de compra por kilo'};
-    else if(T.tortVend>0 && T.tort>0) prod['Tortilla'] = {costo: T.tort/T.tortVend, nota: `Compra ÷ kg vendidos (${sTxt})`};
-    if(T.charVenta>0 && T.char>0){
-      const ratio = T.char/T.charVenta;
-      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: precioDe(p)*ratio, nota: `Insumos de charros = ${Math.round(ratio*100)}% de lo que venden`});
+    // Tortilla: solo con compras que traen kilos. Dividir la compra entre los kilos VENDIDOS no sirve:
+    // casi toda la tortilla se da con la carne y solo se venden 1–3 kg por semana (daba ~$117/kg).
+    const todas = Object.values(sem).reduce((a,w)=>({kg:a.kg+w.tortKg, costo:a.costo+w.tortKgCosto}), {kg:0, costo:0});
+    if(todas.kg>0) prod['Tortilla'] = {costo: todas.costo/todas.kg, nota: 'Precio de compra por kilo (compras con kilos capturados)'};
+    // Charros: solo semanas donde se capturó la categoría Frijoles charros (antes iba dentro de Verdura y no se puede separar)
+    const conChar = Object.keys(sem).filter(v=>sem[v].char>0 && sem[v].charVenta>0);
+    if(conChar.length>=2){
+      const ch = conChar.reduce((a,v)=>({c:a.c+sem[v].char, v:a.v+sem[v].charVenta}), {c:0, v:0}), ratio = ch.c/ch.v;
+      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: precioDe(p)*ratio, nota: `Insumos de charros = ${Math.round(ratio*100)}% de lo que venden (${conChar.length} semanas con charros capturados; revisa que incluya frijol y verdura)`});
     }
     costosAuto = {t: Date.now(), semanas, prod, factor};
-    guardarJSON('carnitas_costos_auto', costosAuto);
+    guardarJSON('carnitas_costos_auto2', costosAuto);
     if(vistaActual==='costos') renderCostos();
     if(vistaActual==='combos') renderCombos();
     if(!silencio) toast(`Costos calculados con ${sTxt}`);
@@ -4798,7 +4802,7 @@ function renderCostos(){
     const a = A && A.prod && A.prod[p], m = costosCfg[p] && costosCfg[p].fuente==='Manual' ? costosCfg[p].costo : '';
     const usa = costoUnit(p), pr = precioDe(p), mg = usa!=null && pr>0 ? (pr-usa)/pr*100 : null;
     if(c!==catAnt){ filas += `<tr class="cscat"><th colspan="6" scope="colgroup">${esc(c)}</th></tr>`; catAnt = c; }
-    filas += `<tr><th scope="row">${esc(p)}<small>${a ? esc(a.nota) : 'Sin cálculo automático: ponlo a mano'}</small></th>
+    filas += `<tr><th scope="row">${esc(p)}<small>${a ? esc(a.nota) : p==='Tortilla' ? 'Captura los kilos cuando compres tortilla (Insumos › Tortillas) o pon aquí lo que te cuesta el kilo' : CATS['Frijoles charros'].productos.includes(p) ? 'Faltan semanas con Frijoles charros capturado en Insumos: ponlo a mano' : 'Sin cálculo automático: ponlo a mano'}</small></th>
       <td>${unidadDe(p)}</td><td>${a ? fmt2(a.costo) : '—'}</td>
       <td><input type="number" inputmode="decimal" step="any" min="0" class="csin" data-p="${esc(p)}" value="${m===''?'':m}" placeholder="${a ? 'Auto' : 'Ej. 15'}" aria-label="Costo manual de ${esc(p)}" oninput="csVista()"></td>
       <td class="csusa" data-p="${esc(p)}">${usa!=null ? fmt2(usa) : '<span class="falta">Falta</span>'}</td>
