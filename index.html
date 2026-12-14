@@ -561,6 +561,116 @@
     .revrow .rsum{display:block;font-weight:400;color:var(--muted);font-size:12px}
     .revkpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+
+  /* ---------- Combos y costos (v2.12) ---------- */
+  .sr{position:absolute;left:-9999px}
+  .vtabs{display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:12px;gap:4px}
+  .vtabs button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:11px 8px;font-size:15px;font-weight:600}
+  .vtabs button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+  .cbcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+  .cbcard{text-align:left;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .cbcard.on{background:var(--card2);border:2px solid var(--accent)}
+  .cbcard .t{display:flex;justify-content:space-between;gap:8px;font-size:18px}
+  .cbcard .d{font-size:13px;color:var(--muted);line-height:1.45}
+  .cbcard .v{font-size:12px;color:var(--accent-light)}
+  .cbcortes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+  .cbcortes button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:13px 4px;font-size:14px;font-weight:600}
+  .cbcortes button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .tkline .cbsub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .cbchip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--accent-light);margin-right:6px}
+  .cbwrap{display:flex;gap:16px;align-items:flex-start}
+  .cblist{flex:0 0 260px;display:flex;flex-direction:column;gap:8px}
+  .cblist h4{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 0}
+  .cbitem{text-align:left;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+  .cbitem.on{background:var(--card2);border:2px solid var(--accent)}
+  .cbitem.fin{background:transparent;border-style:dashed;color:var(--muted)}
+  .cbitem .t{display:flex;justify-content:space-between;gap:8px}
+  .cbitem .s{font-size:12px;color:var(--muted)}
+  .cbitem em,.mg{font-style:normal;font-weight:700}
+  .good{color:var(--good)} .mid{color:var(--accent-light)} .bad{color:var(--bad)}
+  .cbmain{flex:1;min-width:0}
+  .cbtop{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .cbtop .seg{flex:1;margin:0;max-width:440px}
+  .cbback{display:none;background:none;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:9px 12px;font-size:14px}
+  .cbedit{display:flex;gap:16px;align-items:flex-start}
+  .cbcol{flex:1;min-width:0}
+  .cbside{flex:0 0 300px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(76px + var(--st))}
+  .cbdatos{display:flex;gap:10px;flex-wrap:wrap}
+  .cbdatos .f{flex:1 1 150px;min-width:0}.cbdatos .f.nom{flex:2 1 220px}
+  .cbdatos label,.cblbl{font-size:12px;color:var(--muted);display:block;margin:0 0 4px}
+  .cblbl{margin:14px 0 6px;font-weight:600}
+  .cbchips{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .cbpanel{margin-top:4px}
+  .cbtabla,.cstabla{overflow-x:auto;margin-top:8px}
+  .cbtabla table,.cstabla table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+  .cbtabla th,.cbtabla td,.cstabla th,.cstabla td{padding:8px;border-bottom:1px solid var(--card2);text-align:right;font-weight:500}
+  .cbtabla thead th,.cstabla thead th{background:var(--card);color:var(--muted);font-size:11px;font-weight:600}
+  .cbtabla th[scope=row],.cstabla th[scope=row],.cbtabla thead th:first-child,.cstabla thead th:first-child{text-align:left;font-weight:600}
+  #view-combos a,#view-costos a,#v_combos a,#pd_combos a{color:var(--accent-light)}
+  .cbtabla tfoot th,.cbtabla tfoot td{background:var(--card);font-weight:700;border-bottom:0}
+  .cbtabla .x,.cbcand .x{background:none;border:0;color:var(--muted);font-size:16px;padding:6px}
+  .step{display:inline-flex;align-items:center;gap:6px}
+  .step button{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:17px;font-weight:700}
+  .step b{min-width:52px;text-align:center}
+  .falta{color:var(--bad);font-weight:700}
+  .cbprecio{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px;cursor:pointer}
+  .cbprecio.on{border:2px solid var(--accent)}
+  .cbprecio input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}
+  .cbprecio span{flex:1;font-size:14px}.cbprecio small{display:block;font-size:11px;color:var(--muted)}
+  .cbprecio b{font-size:22px}
+  .cbprecio input[type=number]{width:100px;flex:none;text-align:right;font-weight:700;padding:8px}
+  .cbmargen{border-radius:12px;padding:12px;border:1px solid var(--border);background:var(--card)}
+  .cbmargen.mid{background:#3A2A1E;border-color:var(--accent-dark)} .cbmargen.good{background:#1E3A2B;border-color:#4C9A5B} .cbmargen.bad{background:#3A1E22;border-color:#A34B4B}
+  .cbmargen small{font-size:12px;font-weight:600}.cbmargen p{margin:4px 0 0;font-size:13px;color:var(--text)}
+  .cbmargen .big{display:block;font-size:38px;line-height:1.1;font-family:"Kanit",sans-serif;font-weight:600;color:var(--text)}
+  .cbmargen>span{font-size:13px;color:var(--text)}
+  .cbmargen .bar{height:8px;background:var(--bg);border-radius:4px;margin-top:10px;position:relative}
+  .cbmargen .bar i{position:absolute;left:0;top:0;height:8px;border-radius:4px;background:currentColor}
+  .cbmargen .bar em{position:absolute;top:-4px;width:2px;height:16px;background:var(--text)} .cbmargen .bar em.o{background:var(--good)}
+  .cbmargen .barlbl{font-size:11px;color:var(--muted);margin-top:5px}
+  .cbkpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cbkpis div{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+  .cbkpis small{display:block;font-size:11px;color:var(--muted)} .cbkpis b{font-size:17px} .cbkpis b span{font-size:12px;color:var(--muted)}
+  .cbnota{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.45}
+  .cbmini{display:none;position:sticky;top:calc(70px + var(--st));z-index:2;gap:14px;align-items:center;border-radius:12px;padding:10px 14px;margin-bottom:12px;border:1px solid var(--border);background:var(--card)}
+  .cbmini.mid{background:#3A2A1E;border-color:var(--accent-dark)} .cbmini.good{background:#1E3A2B;border-color:#4C9A5B} .cbmini.bad{background:#3A1E22;border-color:#A34B4B}
+  .cbmini small{display:block;font-size:12px;font-weight:600}.cbmini b{font-size:30px;font-family:"Kanit",sans-serif;font-weight:600;color:var(--text)}
+  .cbmini>div:last-child{display:flex;flex-direction:column;font-size:14px;color:var(--text)}.cbmini>div:last-child b{font-size:14px;font-family:inherit}
+  .cbmini>div:last-child span+span{font-size:12px;color:var(--muted)}
+  .cbbtns{display:flex;gap:8px}.cbbtns .addbtn{margin-top:0}
+  .cbcand{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:6px;flex-wrap:wrap}
+  .cbcand>b{flex:1 1 120px}.cbcand .a{color:var(--muted);font-size:13px}
+  .cbreglas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .cbreglas label{font-size:12px;color:var(--muted)}
+  .cbres{flex:0 0 420px}
+  .cbwin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cbwin div{border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:2px}
+  .cbwin .g{background:#1E3A2B;border:1px solid #4C9A5B}.cbwin .g small{color:var(--good)}
+  .cbwin .o{background:#3A2A1E;border:1px solid var(--accent-dark)}.cbwin .o small{color:var(--accent-light)}
+  .cbwin small{font-size:11px;font-weight:600}.cbwin b{font-size:16px}.cbwin span{font-size:12px;color:var(--muted);line-height:1.35}
+  .cbord{display:flex;align-items:center;gap:8px;justify-content:space-between}.cbord .seg{margin:0;flex:0 0 200px}
+  .cbreslist{display:flex;flex-direction:column;gap:8px}
+  .cbopc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .cbopc.win{border:2px solid #4C9A5B}
+  .cbopc .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+  .cbopc p{margin:4px 0 6px;font-size:13px;color:var(--muted)}.cbopc p em{color:var(--accent-light)}
+  .cbopc button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+  .cbsug{background:#1E3A2B;border:1px solid #4C9A5B;border-radius:10px;padding:10px 12px;margin:-4px 0 12px;display:flex;gap:10px;align-items:center;font-size:14px}
+  .cbsug span{flex:1}.cbsug button{background:var(--good);color:#12351F;border:0;border-radius:8px;padding:9px 12px;font-weight:700}
+  .cshead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .cshead .addbtn{width:auto;margin-top:0;padding:10px 16px}
+  .cstabla tr.cscat th{background:var(--bg);color:var(--accent-light);text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .cstabla th small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+  .cstabla input{width:96px;text-align:right;padding:7px}
+  @media (max-width:980px), (orientation:portrait){
+    .cbwrap{display:block}
+    .cbwrap .cblist{display:flex}.cbwrap.ver-editor .cblist{display:none}
+    .cbwrap .cbmain{display:none}.cbwrap.ver-editor .cbmain{display:block}
+    .cbback{display:block}
+    .cbedit{flex-direction:column;align-items:stretch}
+    .cbmini{display:flex}.cbside,.cbres{flex:none;width:100%;position:static}
+    .cbreglas{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
@@ -601,6 +711,8 @@
   <div id="view-ventas" class="hidden">
     <div class="row2">
       <div class="colmain">
+        <div class="vtabs hidden" id="v_tabs"></div>
+        <div id="v_combos" class="hidden"></div>
         <div class="chips" id="chips"></div>
         <button class="lostbtn" onclick="abrirVentaPerdida()"><svg class="icon icon--sm" aria-hidden="true"><use href="icons/icons.svg#icon-venta-perdida"/></svg>¿Se te fue un cliente? Registrar venta perdida</button>
         <div class="grid" id="grid"></div>
@@ -705,6 +817,8 @@
       </div>
       <div class="row2">
         <div class="colmain">
+          <div class="vtabs hidden" id="pd_vtabs"></div>
+          <div id="pd_combos" class="hidden"></div>
           <div class="chips" id="pd_chips"></div>
           <div class="grid" id="pd_grid"></div>
           <div id="pd_qty"></div>
@@ -729,6 +843,15 @@
       </div>
     </div>
   </div>
+
+  <div id="view-combos" class="hidden">
+    <div class="cbwrap" id="cb_wrap">
+      <div class="cblist" id="cb_lista"></div>
+      <div class="cbmain" id="cb_main"></div>
+    </div>
+  </div>
+
+  <div id="view-costos" class="hidden"><div id="cs_body"></div></div>
 
   <div id="view-catalogo" class="hidden">
     <div class="catwrap">
@@ -884,7 +1007,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '2.12.0';
 
 /* =========================================================
    Catálogo
@@ -943,7 +1066,9 @@ const TITULOS = {
   cotizaciones:['Cotizaciones','Eventos · precio por persona'],
   asuetos:['Planear la semana','Cuánto vas a vender y cuánta carne pedir'],
   pedidos:['Pedidos','Apartados para recoger · se cobran al entregar'],
-  catalogo:['Qué vendo','Ajustes · categorías y productos que salen en Ventas y Pedidos']
+  catalogo:['Qué vendo','Ajustes · categorías y productos que salen en Ventas y Pedidos'],
+  combos:['Combos','Ajustes · arma paquetes por temporada y ve su margen'],
+  costos:['Costos por producto','Ajustes · lo que te cuesta cada producto, para el margen']
 };
 
 /* Ícono de cada módulo (símbolos de icons/icons.svg) */
@@ -1082,6 +1207,8 @@ async function enviarPendientes(){
         if(item.action==='cotizacion') cotEnviada(item, await apiPost({action:'guardarCotizacion', cot: item.cot}));
         else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
         else if(item.action==='estados') await apiPost({action:'guardarEstados', estados: item.estados});
+        else if(item.action==='combo') await apiPost({action:'guardarCombo', combo: item.combo});
+        else if(item.action==='costos') await apiPost({action:'guardarCostos', costos: item.costos});
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
         outbox.shift();
         guardarJSON('carnitas_outbox', outbox);
@@ -1095,11 +1222,15 @@ async function enviarPendientes(){
           toast('Actualiza el servicio de Apps Script a la versión 2.9 para guardar Qué vendo en la hoja', true);
           break;
         }
+        if((item.action==='combo' || item.action==='costos') && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.12 para guardar combos y costos en la hoja', true);
+          break;
+        }
         if(item.action==='pedido' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.8 para guardar pedidos en la hoja', true);
           break;
         }
-        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID/.test(msg)){
+        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID|Combo sin ID|Costos inválidos/.test(msg)){
           // Error permanente: se aparta para no bloquear lo demás
           const fallidos = leerJSON('carnitas_fallidos', []);
           fallidos.push(Object.assign({error: msg}, item));
@@ -1140,7 +1271,7 @@ async function enviarAhora(){
 function irVista(v){
   vistaActual = v;
   capturaPedido = false;
-  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos','catalogo'].forEach(id=>{
+  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos','catalogo','combos','costos'].forEach(id=>{
     document.getElementById('view-'+id).classList.toggle('hidden', id!==v);
   });
   document.getElementById('backbtn').classList.toggle('hidden', v==='inicio');
@@ -1156,7 +1287,9 @@ function irVista(v){
   if(v==='asuetos'){ irAsuetos(); }
   if(v==='pedidos'){ irPed('lista'); }
   if(v==='catalogo'){ renderCatalogo(); }
-  if(v==='ventas'){ renderChips(); renderGrid(); }
+  if(v==='ventas'){ renderChips(); renderGrid(); renderVentaTabs(); }
+  if(v==='combos'){ irCombos(); }
+  if(v==='costos'){ renderCostos(); if(servicioListo() && (!costosAuto || Date.now()-num(costosAuto.t) > 6*3600e3)) calcularCostosAuto(true); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
   window.scrollTo(0,0);
 }
@@ -2420,6 +2553,7 @@ function agregarPieza(producto, n){
 function textoMedios(q){ const e = Math.floor(q), m = q - e > 0.01; return e===0 ? '½' : `${e}${m?'½':''}`; }
 
 function etiquetaItem(it){
+  if(it.combo) return `Combo ${it.nombre}` + (it.corte && it.corte!=='Surtido' ? ` · ${it.corte}` : '');
   if(CATS[it.categoria] && CATS[it.categoria].tipo==='pollo') return `${textoMedios(it.cantidad)} ${it.producto}`;
   if(it.modo==='Monto') return `${fmt(it.cantidad)} de ${it.producto} (~${it.kgEquivalente}kg)`;
   return `${it.cantidad}${it.modo==='Fracción'?' kg':it.modo==='Gramos'?' g':'x'} ${it.producto}`;
@@ -2430,7 +2564,7 @@ function renderTicket(){
   if(ticket.length===0){ items.innerHTML = 'Sin productos aún'; }
   else {
     items.innerHTML = ticket.map((it,i)=>`
-      <div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}</span><span>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</span>
+      <div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}${it.combo ? `<small class="cbsub">${esc(contenidoCombo(it))}${it.normal>it.total ? ' · ahorra ' + fmt(it.normal-it.total) : ''}</small>` : ''}</span><span>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</span>
       <button class="x" onclick="quitar(${i})" aria-label="Quitar">✕</button></div>`).join('');
   }
   const total = totalTicket();
@@ -2445,7 +2579,7 @@ function toggleTicket(){
   document.getElementById('ticket').classList.toggle('open');
   renderTicket();
 }
-function quitar(i){ ticket.splice(i,1); renderTicket(); }
+function quitar(i){ ticket.splice(i,1); renderTicket(); if(ventaTab==='combos') renderVentaTabs(); }
 
 function totalTicket(){ return ticket.filter(i=>!i.cortesia).reduce((s,i)=>s+i.total,0); }
 
@@ -2461,6 +2595,7 @@ function abrirCobro(){
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
       <div class="sheet wide">
         <h2>Cobrar ${fmt(total)}</h2>
+        ${(()=>{ const sg = sugerenciaCombo(); return sg ? `<div class="cbsug"><span>Esto ya completa el combo <b>${esc(sg.c['Nombre'])}</b>: ahorra ${fmt(sg.ahorro)}.</span><button onclick="aplicarSugerencia('${jsq(sg.c.ID)}')">¿Lo cobro como combo?</button></div>` : ''; })()}
         <div class="sheetcols">
           <div>
             <label style="margin-top:0">Método de pago</label>
@@ -2539,14 +2674,14 @@ function finalizarVenta(metodo){
   if(!ticket.length){ cerrarModal(); return; }
   // Se toma una copia y se vacía el ticket de inmediato: evita cobros dobles
   const items = ticket; ticket = [];
-  cerrarModal(); renderTicket();
+  cerrarModal(); renderTicket(); if(ventaTab==='combos') renderVentaTabs();
 
   const ticketId = 'T' + Date.now();
   const fecha = fechaHoraSheets();
   const rows = [];
   // Surtido se guarda como cualquier otra carne: un renglón con lo que se cobró.
   // Las cortesías van como "Regalo" con lo que valen (no cuentan como venta).
-  items.forEach(it=>rows.push(lineaVenta(fecha, ticketId, it, metodo)));
+  items.forEach(it=>rows.push(...filasVenta(fecha, ticketId, it, metodo)));
   encolar('Ventas', rows);
   const soloCort = items.every(i=>i.cortesia);
   toast(soloCort ? 'Cortesía registrada' : `Venta registrada · ${metodo}`);
@@ -2601,7 +2736,7 @@ async function crearPestanaCuenta(){
 
 async function sincronizarTodo(){
   if(!servicioListo()){ toast('Configura el servicio en Ajustes', true); return; }
-  const [n, okC] = await Promise.all([cargarPrecios(), cargarCuenta()]);
+  const [n, okC] = await Promise.all([cargarPrecios(), cargarCuenta(), cargarCombos(true)]);
   if(n===false) toast('No se pudieron leer los precios', true);
   else toast(`${n} precios actualizados · cuenta ${okC ? (cuenta.length ? 'actualizada' : 'vacía') : 'sin cambios'}`);
 }
@@ -2660,6 +2795,8 @@ function openSettings(){
         <input type="password" id="cfgKey" value="${esc(cfg.key||'')}" placeholder="La clave que te dio crearClave()" autocapitalize="off" autocorrect="off">
         <button class="addbtn" onclick="guardarAjustes()">Guardar y probar conexión</button>
         <button class="addbtn alt" onclick="cerrarModal();irVista('catalogo')">Qué vendo · categorías y productos</button>
+        <button class="addbtn alt" onclick="cerrarModal();irVista('combos')">Combos · armar y ver margen</button>
+        <button class="addbtn alt" onclick="cerrarModal();irVista('costos')">Costos por producto</button>
         <button class="addbtn alt" onclick="sincronizarTodo()">Sincronizar precios y cuenta</button>
         <button class="addbtn alt" onclick="crearPestanaPrecios()">Configurar precios de medio y cuarto</button>
         <button class="addbtn alt" onclick="crearPestanaCuenta()">Crear pestaña Cuenta</button>
@@ -3666,6 +3803,7 @@ function minutosPara(p){
 }
 function lineasDe(p){ try{ const l = JSON.parse(p['Detalle']||'[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; } }
 function kgLinea(it){
+  if(it.combo) return (it.lineas||[]).reduce((s,l)=>s+kgLinea(l),0);
   if(it.categoria!=='Carne') return 0;
   if(it.modo==='Fracción') return num(it.cantidad);
   if(it.modo==='Gramos') return num(it.cantidad)/1000;
@@ -3837,7 +3975,8 @@ function llenarFormPed(){
   document.getElementById('pd_qty').innerHTML = '';
   cortesia = {on:false, nota:''};
   if(!catsVisibles().includes(pdCat)) pdCat = catsVisibles()[0] || Object.keys(CATS)[0];
-  renderDiaPed(); renderTomoPed(); renderPagoPed(); renderChipsPed(); renderGridPed(); renderLineasPed(); pdTituloTicket();
+  pdTab = 'prod';
+  renderDiaPed(); renderTomoPed(); renderPagoPed(); renderChipsPed(); renderGridPed(); renderLineasPed(); pdTituloTicket(); renderPedTabs();
   document.getElementById('pd_btns').innerHTML = ped['Creado']
     ? `<button onclick="cancelarPed()">Cancelar pedido</button><button class="pri" onclick="guardarPed()">Guardar cambios</button>`
     : `<button onclick="irPed('lista')">Descartar</button><button class="pri" onclick="guardarPed()">Guardar pedido</button>`;
@@ -3858,10 +3997,10 @@ function renderDiaPed(){
 function pdDia(v){
   if(v){ ped['Fecha recoger'] = v; }
   else { const i = document.getElementById('pd_fecha'); if(!i.value || [hoy(), sumarDias(hoy(),1)].includes(i.value)) i.value = sumarDias(hoy(), 2); ped['Fecha recoger'] = i.value; }
-  renderDiaPed();
+  renderDiaPed(); renderPedTabs();
   if(!v) document.getElementById('pd_fechabox').classList.remove('hidden');
 }
-function pdFechaCambio(){ const v = val('pd_fecha'); if(v) ped['Fecha recoger'] = v; }
+function pdFechaCambio(){ const v = val('pd_fecha'); if(v){ ped['Fecha recoger'] = v; renderPedTabs(); } }
 
 function renderTomoPed(){
   const nombres = [...new Set(['Miguel'].concat(pdTomadores))];
@@ -3905,7 +4044,7 @@ function renderGridPed(){
 }
 function renderLineasPed(){
   document.getElementById('pd_lineas').innerHTML = pdLineas.length
-    ? pdLineas.map((it,i)=>`<div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}${it.nota?`<small style="display:block;color:var(--muted);font-size:12px">${esc(it.nota)}</small>`:''}</span><b>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</b><button class="x" onclick="pdLineas.splice(${i},1);renderLineasPed()" aria-label="Quitar">✕</button></div>`).join('')
+    ? pdLineas.map((it,i)=>`<div class="tkline"><span class="lbl">${it.cortesia?'<span class="cortchip">CORTESÍA</span>':''}${esc(etiquetaItem(it))}${it.combo ? `<small class="cbsub">${esc(contenidoCombo(it))}</small>` : ''}${it.nota?`<small style="display:block;color:var(--muted);font-size:12px">${esc(it.nota)}</small>`:''}</span><b>${it.cortesia ? `$0<span class="vale">vale ${fmt(it.total)}</span>` : fmt(it.total)}</b><button class="x" onclick="pdLineas.splice(${i},1);renderLineasPed();renderPedTabs()" aria-label="Quitar">✕</button></div>`).join('')
     : '<p class="hint">Elige la categoría, el producto y cuánto. Se va armando aquí.</p>';
   const n = pdLineas.length;
   document.getElementById('pd_barsub').textContent = n ? `${n} producto${n>1?'s':''}` : 'Sin productos';
@@ -4073,7 +4212,7 @@ function entregarPed(){
   if(cobrar>0 && !pdEnt.metodo){ toast(`Elige cómo pagó los ${fmt(cobrar)}`, true); return; }
   const metodo = cobrar>0 ? pdEnt.metodo : (p['Método abono'] || 'Efectivo');
   const fecha = fechaHoraSheets();
-  const ventas = pdEnt.lineas.map(it=>lineaVenta(fecha, p['Folio'] || 'PED-' + p['ID'], it, metodo));
+  const ventas = pdEnt.lineas.flatMap(it=>filasVenta(fecha, p['Folio'] || 'PED-' + p['ID'], it, metodo));
   const nuevo = Object.assign({}, p, {
     'Estado':'Entregado', 'Fecha entrega': fecha, 'Detalle': JSON.stringify(pdEnt.lineas),
     'Productos': pdEnt.lineas.map(etiquetaConCortesia).join(' · '), 'Kg carne': Math.round(pdEnt.lineas.reduce((s,it)=>s+kgLinea(it),0)*1000)/1000,
@@ -4206,6 +4345,681 @@ function renderBannerPed(lista){
 }
 
 /* =========================================================
+   Combos por temporada y costos por producto (v2.12)
+   - Costos: costo por unidad de cada producto. "Auto" sale de Insumos y
+     Ventas de las últimas semanas completas; "Manual" lo fijas tú y no se pisa.
+   - Combos: nombre, vigencia (inicio/fin), productos y precio (sugerido o tuyo).
+     El margen es de contribución: solo lo que cuesta cada producto (gas, renta
+     y sueldos no se reparten).
+   - Al cobrar, un combo se guarda en Ventas como sus productos, con el precio
+     del combo repartido según su precio normal, y la columna Combo con su nombre.
+   ========================================================= */
+const CB_AHORRO = 15;              // % de ahorro al cliente para el precio sugerido
+const CB_REDONDEO = 10;            // el precio sugerido se redondea a múltiplos de $10
+const MARGEN_MIN = 35, MARGEN_OBJ = 50;   // metas de margen (las mismas de cotizaciones)
+const COSTO_SEMANAS = 4;           // semanas completas para el costo automático
+const COSTO_HIST = 12;             // semanas hacia atrás donde se buscan
+const GORDITAS_POR_KG_MASA = 16;
+// Insumos de Carne que cuentan para el costo del kilo vendido (sin chicharrón)
+const CARNE_INSUMOS_COSTO = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete','Pellet','Manteca','Cuero'];
+const CARNE_CORTES_COMPRA = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete'];
+// Corte que se vende → corte que se compra (para el costo por corte)
+const CORTE_COMPRA = {Pierna:'Pierna', Maciza:'Pierna', Nuca:'Nuca', Aldilla:'Aldilla', Costilla:'Costilla', Buche:'Buche', Chamorro:'Codillo'};
+
+let combos = leerJSON('carnitas_combos', []);
+let costosCfg = leerJSON('carnitas_costos', {});          // {Producto: {costo, fuente:'Manual'}}
+let costosAuto = leerJSON('carnitas_costos_auto', null);  // {t, semanas:[vie], prod:{P:{costo, nota}}, factor:{P:f}}
+let cb = null;                     // combo abierto en el editor
+let cbModo = 'mano', cbVer = 'lista', cbAgregar = null;   // cbAgregar = {cat, prod} mientras eliges cantidad
+let cbCand = [], cbReglas = {ahorro: CB_AHORRO, redondeo: CB_REDONDEO, min: MARGEN_MIN, max: ''}, cbRes = null, cbOrden = 'pct';
+let ventaTab = 'normal', pdTab = 'prod';
+
+/* ---------- Utilidades ---------- */
+function pct1(x){ return (Math.round(x*10)/10).toFixed(1) + '%'; }
+function tipoDe(cat){ return CATS[cat] ? CATS[cat].tipo : 'pieza'; }
+function catDeProd(p){ return Object.keys(CATS).find(c=>CATS[c].productos.includes(p)) || ''; }
+function unidadDe(p){ const t = tipoDe(catDeProd(p)); return t==='kilo' || t==='gramos' ? 'kg' : t==='pollo' ? 'pollo' : 'pza'; }
+/** Cantidad de la línea en la unidad del costo (kg, pieza o pollo) */
+function qUnidad(l){ return l.modo==='Gramos' ? num(l.cantidad)/1000 : num(l.cantidad); }
+function precioNormalLinea(l){
+  const t = tipoDe(l.categoria), q = num(l.cantidad);
+  if(l.modo==='Gramos') return precioDe(l.producto)*q/1000;
+  if(t==='kilo' || t==='pollo') return precioFraccion(l.producto, q);
+  return precioDe(l.producto)*q;
+}
+function cantTxt(l){
+  const t = tipoDe(l.categoria), q = num(l.cantidad);
+  if(l.modo==='Gramos') return `${q} g`;
+  if(t==='kilo') return `${q===0.25?'¼':q===0.5?'½':q===0.75?'¾':String(q).replace('.25','¼').replace('.5','½').replace('.75','¾')} kg`;
+  if(t==='pollo') return textoMedios(q);
+  return `${q}`;
+}
+function prodTxt(l){ return l.categoria==='Frijoles charros' ? `Charros ${String(l.producto).toLowerCase()}` : l.producto; }
+function lineaTxt(l){ return `${cantTxt(l)} ${prodTxt(l)}`; }
+function modoLinea(cat){ const t = tipoDe(cat); return t==='kilo' ? 'Fracción' : t==='gramos' ? 'Gramos' : 'Piezas'; }
+function pasoDe(l){ const t = tipoDe(l.categoria); return l.modo==='Gramos' ? 50 : t==='kilo' || t==='pollo' ? (t==='pollo' ? 0.5 : 0.25) : 1; }
+
+/** Costo por unidad: el manual si lo fijaste, si no el automático; null si no hay */
+function costoUnit(p){
+  const m = costosCfg[p];
+  if(m && m.fuente==='Manual' && num(m.costo)>0) return num(m.costo);
+  const a = costosAuto && costosAuto.prod && costosAuto.prod[p];
+  if(a && num(a.costo)>0) return num(a.costo);
+  if(m && num(m.costo)>0) return num(m.costo);
+  return null;
+}
+function costoLinea(l){ const c = costoUnit(l.producto); return c==null ? null : c*qUnidad(l); }
+/** Costo del kilo de un corte en particular (Aldilla, Costilla…), con el factor de su precio de compra */
+function costoCorte(corte){
+  const base = costoUnit('Surtido');
+  if(base==null) return null;
+  if(costosCfg[corte] && costosCfg[corte].fuente==='Manual') return num(costosCfg[corte].costo);
+  const f = costosAuto && costosAuto.factor ? costosAuto.factor[corte] : null;
+  return f ? base*f : base;
+}
+
+/* ---------- Cálculo del combo ---------- */
+function sugeridoDe(normal, ahorro, redondeo){ const r = redondeo || CB_REDONDEO; return Math.max(r, Math.round(normal*(1-(ahorro==null?CB_AHORRO:ahorro)/100)/r)*r); }
+function calcCombo(lineas, precio){
+  const normal = lineas.reduce((s,l)=>s+precioNormalLinea(l),0);
+  const faltan = [];
+  const costo = lineas.reduce((s,l)=>{ const c = costoLinea(l); if(c==null){ faltan.push(l.producto); return s; } return s+c; },0);
+  const sug = sugeridoDe(normal);
+  const P = precio==null ? sug : precio;
+  const kgCarne = lineas.reduce((s,l)=>s+(l.categoria==='Carne' ? qUnidad(l) : 0),0);
+  const r = {normal, costo, faltan, sugerido: sug, precio: P, ganancia: P-costo, margen: P>0 ? (P-costo)/P*100 : 0,
+    ahorro: normal-P, ahorroPct: normal>0 ? (normal-P)/normal*100 : 0, margenSuelto: normal>0 ? (normal-costo)/normal*100 : 0,
+    para50: Math.ceil(costo/(1-MARGEN_OBJ/100)/CB_REDONDEO)*CB_REDONDEO, kgCarne};
+  // Si el cliente pide el corte más caro al mismo precio
+  if(kgCarne>0){
+    const peor = ['Aldilla','Costilla'].map(c=>({c, k: costoCorte(c)})).filter(x=>x.k!=null).sort((a,b)=>b.k-a.k)[0];
+    const sur = costoUnit('Surtido');
+    if(peor && sur!=null && peor.k>sur){ const c2 = costo + (peor.k-sur)*kgCarne; r.peor = {corte: peor.c, margen: P>0 ? (P-c2)/P*100 : 0}; }
+  }
+  return r;
+}
+function claseMargen(m){ return m>=MARGEN_OBJ ? 'good' : m>=MARGEN_MIN ? 'mid' : 'bad'; }
+function precioCombo(c){ return num(c['Precio']); }
+function comboVigente(c, fecha){
+  if(String(c['Estado']||'')!=='Activo') return false;
+  const ini = String(c['Inicio']||'').slice(0,10), fin = String(c['Fin']||'').slice(0,10);
+  return (!ini || ini<=fecha) && (!fin || fecha<=fin);
+}
+function combosVigentes(fecha){ return combos.filter(c=>comboVigente(c, fecha) && (c.lineas||[]).length); }
+function estadoCombo(c){
+  const e = String(c['Estado']||'Borrador'), h = hoy();
+  if(e!=='Activo') return e;
+  const ini = String(c['Inicio']||'').slice(0,10), fin = String(c['Fin']||'').slice(0,10);
+  if(fin && fin<h) return 'Terminado';
+  if(ini && ini>h) return 'Programado';
+  return 'Vigente';
+}
+function vigenciaTxt(c){
+  const ini = String(c['Inicio']||'').slice(0,10), fin = String(c['Fin']||'').slice(0,10);
+  if(!ini && !fin) return 'Sin fechas';
+  if(!fin) return `Desde ${fechaCorta(ini)} · sin fecha de fin`;
+  return `${ini ? fechaCorta(ini) : 'Hoy'} – ${fechaCorta(fin)}`;
+}
+
+/* ---------- Carga y guardado ---------- */
+function guardarCombosLocal(){ guardarJSON('carnitas_combos', combos); }
+async function cargarCombos(silencio){
+  if(!servicioListo()) return false;
+  try{
+    const d = await apiGet('combos');
+    const det = {};
+    (d.detalle||[]).forEach(r=>{ const id = String(r['ID combo']); (det[id] = det[id] || []).push({categoria: r['Categoría'], producto: r['Producto'], modo: r['Modo'], cantidad: num(r['Cantidad'])}); });
+    const pend = outbox.filter(i=>i.action==='combo').map(i=>comboDePayload(i.combo));
+    const lista = (d.combos||[]).map(c=>Object.assign({}, c, {ID: String(c['ID']), lineas: det[String(c['ID'])] || []}));
+    pend.forEach(p=>{ const i = lista.findIndex(x=>x.ID===p.ID); if(i>=0) lista[i] = p; else lista.push(p); });
+    combos = lista; guardarCombosLocal();
+    if(!outbox.some(i=>i.action==='costos')){
+      const nuevo = {};
+      (d.costos||[]).forEach(r=>{ const p = String(r['Producto']||'').trim(); if(p && String(r['Fuente'])==='Manual') nuevo[p] = {costo: num(r['Costo']), fuente:'Manual'}; });
+      costosCfg = nuevo; guardarJSON('carnitas_costos', costosCfg);
+      // Si esta tablet nunca calculó, usa lo último que quedó guardado en la hoja
+      if(!costosAuto && (d.costos||[]).length){
+        const prod = {}; (d.costos||[]).forEach(r=>{ if(num(r['Costo auto'])>0) prod[String(r['Producto'])] = {costo: num(r['Costo auto']), nota: String(r['Notas']||'')}; });
+        costosAuto = {t: 0, semanas: [], prod, factor: {}, deHoja: true};
+      }
+    }
+    renderVentaTabs();
+    if(vistaActual==='combos') renderCombos();
+    return true;
+  }catch(e){ if(!silencio && /Acción no reconocida/.test(e.message)) toast('Actualiza el servicio de Apps Script a la versión 2.12 para guardar combos', true); return false; }
+}
+function encolarCombo(c){
+  const i = combos.findIndex(x=>x.ID===c.ID);
+  if(i>=0) combos[i] = c; else combos.push(c);
+  guardarCombosLocal();
+  outbox = outbox.filter(x=>!(x.action==='combo' && x.combo.ID===c.ID));
+  outbox.push({id: nuevoId(), action:'combo', combo: payloadCombo(c), creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox); updateBadge(); enviarPendientes();
+}
+function comboDePayload(p){
+  return Object.assign({}, p, {lineas: (p.lineas||[]).map(l=>({categoria: l['Categoría'], producto: l['Producto'], modo: l['Modo'], cantidad: num(l['Cantidad'])}))});
+}
+function payloadCombo(c){
+  return Object.assign({}, c, {lineas: (c.lineas||[]).map(l=>({'Categoría': l.categoria, 'Producto': l.producto, 'Modo': l.modo, 'Cantidad': l.cantidad,
+    'Precio normal': Math.round(precioNormalLinea(l)*100)/100, 'Costo': costoLinea(l)==null ? '' : Math.round(costoLinea(l)*100)/100}))});
+}
+
+/* ---------- Costo automático ---------- */
+function kgFila(r){
+  const modo = r[4], cant = num(r[5]), precio = num(r[6]), total = num(r[7]);
+  if(modo==='Fracción' || modo==='Surtido') return cant;
+  if(modo==='Gramos') return cant/1000;
+  if(modo==='Monto' || modo==='Dinero') return precio>0 ? total/precio : 0;
+  return 0;
+}
+async function calcularCostosAuto(silencio){
+  if(!servicioListo()){ if(!silencio) toast('Configura el servicio en Ajustes', true); return false; }
+  const esta = semanaDe(hoy()), hasta = sumarDias(esta, -1), desde = sumarDias(esta, -7*COSTO_HIST);
+  try{
+    const D = (await apiGet('rango', {desde, hasta})).datos || {};
+    const sem = {}, S = v => sem[v] = sem[v] || {carne:0, carneKg:0, masa:0, masaKgCosto:0, masaKg:0, gord:0, tort:0, tortKgCosto:0, tortKg:0, tortVend:0, char:0, charVenta:0};
+    const compraCorte = {};
+    (D.Insumos||[]).forEach(r=>{
+      const w = S(semanaDe(d10(r))), cat = r[1], prod = String(r[2]||'').trim(), costo = num(r[6]), q = num(r[3]);
+      if(cat==='Carne'){
+        if(CARNE_INSUMOS_COSTO.includes(prod)) w.carne += costo;
+        if(CARNE_CORTES_COMPRA.includes(prod) && q>0){ const c = compraCorte[prod] = compraCorte[prod] || {kg:0, costo:0}; c.kg += q; c.costo += costo; }
+      } else if(cat==='Masa'){ w.masa += costo; if(r[4]==='Kilogramo' && q>0){ w.masaKg += q; w.masaKgCosto += costo; } }
+      else if(cat==='Tortillas'){ w.tort += costo; if(r[4]==='Kilogramo' && q>0){ w.tortKg += q; w.tortKgCosto += costo; } }
+      else if(cat==='Frijoles charros'){ w.char += costo; }
+    });
+    (D.Ventas||[]).forEach(r=>{
+      const w = S(semanaDe(d10(r))), cat = r[2], prod = String(r[3]||'');
+      if(cat==='Carne' && prod!=='Cuerito') w.carneKg += kgFila(r);
+      else if(cat==='Regalo' && esCarneProd(prod) && prod!=='Cuerito') w.carneKg += kgFila(r);
+      else if(cat==='Gorditas') w.gord += num(r[5]);
+      else if(cat==='Tortillas') w.tortVend += kgFila(r);
+      else if(cat==='Frijoles charros') w.charVenta += num(r[7]);
+    });
+    const semanas = Object.keys(sem).filter(v=>sem[v].carne>0 && sem[v].carneKg>0).sort().slice(-COSTO_SEMANAS);
+    if(!semanas.length){ if(!silencio) toast('No hay semanas con compras y ventas de carne para calcular', true); return false; }
+    const T = semanas.reduce((a,v)=>{ Object.keys(sem[v]).forEach(k=>a[k]=(a[k]||0)+sem[v][k]); return a; }, {});
+    const prod = {}, nS = semanas.length, sTxt = `${nS} semana${nS>1?'s':''}`;
+    const kgCarne = T.carne/T.carneKg;
+    CATS.Carne.productos.filter(p=>p!=='Cuerito').forEach(p=>prod[p] = {costo: kgCarne, nota: `Carne, pellet, manteca y cuero ÷ kg que salieron (${sTxt})`});
+    // Factor por corte según su precio de compra contra el promedio
+    const tot = Object.values(compraCorte).reduce((a,c)=>({kg:a.kg+c.kg, costo:a.costo+c.costo}), {kg:0, costo:0});
+    const prom = tot.kg ? tot.costo/tot.kg : 0, factor = {};
+    Object.keys(CORTE_COMPRA).forEach(v=>{ const c = compraCorte[CORTE_COMPRA[v]]; if(c && c.kg && prom) factor[v] = (c.costo/c.kg)/prom; });
+    Object.keys(factor).forEach(v=>{ prod[v] = {costo: kgCarne*factor[v], nota: `Costo del kilo × ${factor[v].toFixed(2)} por su precio de compra`}; });
+    let gord = null, gNota = '';
+    if(T.masaKg>0){ gord = T.masaKgCosto/T.masaKg/GORDITAS_POR_KG_MASA; gNota = `Masa a ${fmt(T.masaKgCosto/T.masaKg)}/kg ÷ ${GORDITAS_POR_KG_MASA} gorditas`; }
+    else if(T.gord>0 && T.masa>0){ gord = T.masa/T.gord; gNota = `Masa ÷ gorditas vendidas (${sTxt})`; }
+    if(gord!=null){ prod['Gorda normal'] = {costo: gord, nota: gNota}; prod['Gorda rellena'] = {costo: gord, nota: 'Solo la masa: súmale el relleno a mano'}; }
+    if(T.tortKg>0) prod['Tortilla'] = {costo: T.tortKgCosto/T.tortKg, nota: 'Precio de compra por kilo'};
+    else if(T.tortVend>0 && T.tort>0) prod['Tortilla'] = {costo: T.tort/T.tortVend, nota: `Compra ÷ kg vendidos (${sTxt})`};
+    if(T.charVenta>0 && T.char>0){
+      const ratio = T.char/T.charVenta;
+      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: precioDe(p)*ratio, nota: `Insumos de charros = ${Math.round(ratio*100)}% de lo que venden`});
+    }
+    costosAuto = {t: Date.now(), semanas, prod, factor};
+    guardarJSON('carnitas_costos_auto', costosAuto);
+    if(vistaActual==='costos') renderCostos();
+    if(vistaActual==='combos') renderCombos();
+    if(!silencio) toast(`Costos calculados con ${sTxt}`);
+    return true;
+  }catch(e){ if(!silencio) toast('No se pudo calcular: ' + e.message, true); return false; }
+}
+
+/* ---------- Pantalla Costos por producto ---------- */
+function productosCosteables(){ return Object.keys(CATS).flatMap(c=>CATS[c].productos.filter(p=>estadoDe(p)!=='Ya no').map(p=>({c, p}))); }
+function renderCostos(){
+  const el = document.getElementById('cs_body');
+  const A = costosAuto;
+  const sem = A && A.semanas && A.semanas.length ? `${A.semanas.length} semana${A.semanas.length>1?'s':''} completas: vie ${fechaCorta(A.semanas[0])} a jue ${fechaCorta(sumarDias(A.semanas[A.semanas.length-1],6))}` : A && A.deHoja ? 'Lo último guardado en la hoja' : 'Aún no se calcula';
+  let filas = '', catAnt = '';
+  productosCosteables().forEach(({c,p})=>{
+    const a = A && A.prod && A.prod[p], m = costosCfg[p] && costosCfg[p].fuente==='Manual' ? costosCfg[p].costo : '';
+    const usa = costoUnit(p), pr = precioDe(p), mg = usa!=null && pr>0 ? (pr-usa)/pr*100 : null;
+    if(c!==catAnt){ filas += `<tr class="cscat"><th colspan="6" scope="colgroup">${esc(c)}</th></tr>`; catAnt = c; }
+    filas += `<tr><th scope="row">${esc(p)}<small>${a ? esc(a.nota) : 'Sin cálculo automático: ponlo a mano'}</small></th>
+      <td>${unidadDe(p)}</td><td>${a ? fmt2(a.costo) : '—'}</td>
+      <td><input type="number" inputmode="decimal" step="any" min="0" class="csin" data-p="${esc(p)}" value="${m===''?'':m}" placeholder="${a ? 'Auto' : 'Ej. 15'}" aria-label="Costo manual de ${esc(p)}" oninput="csVista()"></td>
+      <td class="csusa" data-p="${esc(p)}">${usa!=null ? fmt2(usa) : '<span class="falta">Falta</span>'}</td>
+      <td>${mg==null ? '—' : `<span class="mg ${claseMargen(mg)}">${Math.round(mg)}%</span>`}</td></tr>`;
+  });
+  el.innerHTML = `
+    <div class="cshead">
+      <div><b>Costo por unidad de cada producto</b><p class="hint">${esc(sem)}. Si escribes tu costo, ese se usa y no se pisa al recalcular. Vacío = automático.</p></div>
+      <button class="addbtn alt" onclick="calcularCostosAuto()">Recalcular con Insumos</button>
+    </div>
+    <div class="cstabla"><table><thead><tr><th scope="col">Producto</th><th scope="col">Unidad</th><th scope="col">Auto</th><th scope="col">Mi costo</th><th scope="col">Se usa</th><th scope="col">Margen suelto</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="hint">Margen de contribución: solo lo que se gasta por producto. Gas, renta, verdura de la salsa, desechables y sueldos no se reparten; se ven en la utilidad de la semana. La carne automática incluye lo que se fue en tacos, gorditas rellenas y sobrante, así que es un costo conservador.</p>
+    <button class="addbtn" onclick="guardarCostos()">Guardar costos</button>`;
+}
+function fmt2(n){ return n>=100 ? fmt(n) : '$' + (Math.round(n*100)/100).toFixed(2); }
+function csVista(){
+  document.querySelectorAll('.csin').forEach(i=>{
+    const p = i.dataset.p, v = num(i.value), a = costosAuto && costosAuto.prod && costosAuto.prod[p];
+    const td = document.querySelector(`.csusa[data-p="${CSS.escape(p)}"]`);
+    if(td) td.innerHTML = v>0 ? fmt2(v) : a ? fmt2(a.costo) : '<span class="falta">Falta</span>';
+  });
+}
+function guardarCostos(){
+  const nuevo = {};
+  document.querySelectorAll('.csin').forEach(i=>{ const v = num(i.value); if(v>0) nuevo[i.dataset.p] = {costo: v, fuente:'Manual'}; });
+  costosCfg = nuevo; guardarJSON('carnitas_costos', costosCfg);
+  const ahora = ahoraTexto(), sem = costosAuto && costosAuto.semanas ? costosAuto.semanas.length : '';
+  const filas = productosCosteables().map(({c,p})=>{
+    const a = costosAuto && costosAuto.prod && costosAuto.prod[p], m = nuevo[p];
+    const usa = costoUnit(p);
+    return {'Producto': p, 'Categoría': c, 'Unidad': unidadDe(p), 'Costo': usa==null ? '' : Math.round(usa*100)/100, 'Fuente': m ? 'Manual' : a ? 'Auto' : '',
+      'Costo auto': a ? Math.round(a.costo*100)/100 : '', 'Semanas': a ? sem : '', 'Actualizado': ahora, 'Notas': a ? a.nota : ''};
+  });
+  outbox = outbox.filter(x=>x.action!=='costos');
+  outbox.push({id: nuevoId(), action:'costos', costos: filas, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox); updateBadge(); enviarPendientes();
+  toast('Costos guardados');
+  renderCostos();
+}
+
+/* ---------- Pantalla Combos ---------- */
+function irCombos(){
+  cbVer = 'lista';
+  if(!cb && combos.length){ const v = combos.find(c=>estadoCombo(c)==='Vigente') || combos[0]; abrirCombo(v.ID, true); }
+  renderCombos();
+  cargarCombos(true);
+  if(servicioListo() && (!costosAuto || Date.now()-num(costosAuto.t) > 6*3600e3)) calcularCostosAuto(true);
+}
+function nuevoCombo(){
+  cb = {ID: nuevoId(), 'Nombre':'', 'Inicio': hoy(), 'Fin':'', 'Estado':'Borrador', 'Tipo de precio':'Sugerido', lineas: [], nuevo: true};
+  cbModo = 'mano'; cbVer = 'editor'; cbAgregar = null; cbRes = null;
+  renderCombos();
+  enfocar('cb_nombre');
+}
+function abrirCombo(id, sinRender){
+  const c = combos.find(x=>x.ID===id); if(!c) return;
+  cb = JSON.parse(JSON.stringify(c)); cb.lineas = cb.lineas || [];
+  cb['Inicio'] = String(cb['Inicio']||'').slice(0,10); cb['Fin'] = String(cb['Fin']||'').slice(0,10);
+  cbModo = 'mano'; cbVer = 'editor'; cbAgregar = null; cbRes = null;
+  if(!sinRender) renderCombos();
+}
+function renderCombos(){
+  const wrap = document.getElementById('cb_wrap');
+  wrap.classList.toggle('ver-editor', cbVer==='editor');
+  renderListaCombos();
+  renderEditorCombo();
+}
+function renderListaCombos(){
+  const grupos = [['Vigente','Vigentes hoy'],['Programado','Programados'],['Borrador','Borradores'],['Pausado','Pausados'],['Terminado','Terminados']];
+  const tarjeta = c=>{
+    const r = calcCombo(c.lineas||[], precioCombo(c) || null), est = estadoCombo(c);
+    return `<button type="button" class="cbitem ${cb && cb.ID===c.ID ? 'on' : ''} ${est==='Terminado'?'fin':''}" onclick="abrirCombo('${jsq(c.ID)}')">
+      <span class="t"><b>${esc(c['Nombre']||'Sin nombre')}</b><b>${fmt(precioCombo(c))}</b></span>
+      <span class="s">${esc(vigenciaTxt(c))}${r.faltan.length ? ' · faltan costos' : ` · margen <em class="${claseMargen(r.margen)}">${Math.round(r.margen)}%</em>`}</span></button>`;
+  };
+  const html = grupos.map(([k,t])=>{ const L = combos.filter(c=>estadoCombo(c)===k); return L.length ? `<h4>${t}</h4>${L.map(tarjeta).join('')}` : ''; }).join('');
+  document.getElementById('cb_lista').innerHTML = `
+    <button type="button" class="addbtn" style="margin-top:0" onclick="nuevoCombo()">+ Nuevo combo</button>
+    ${html || '<p class="hint" style="margin:12px 0">Aún no tienes combos. Arma el primero con «Nuevo combo».</p>'}
+    <button type="button" class="addbtn alt" onclick="irVista('costos')">Costos por producto</button>
+    <p class="hint">Un combo terminado no se borra: queda para comparar el año que entra.</p>`;
+}
+function renderEditorCombo(){
+  const el = document.getElementById('cb_main');
+  if(!cb){ el.innerHTML = `<div class="msg">Elige un combo de la lista o arma uno nuevo.</div>`; return; }
+  el.innerHTML = `
+    <div class="cbtop">
+      <button type="button" class="cbback" onclick="cbVer='lista';renderCombos()">‹ Mis combos</button>
+      <div class="seg cbseg"><button type="button" class="${cbModo==='mano'?'on':''}" onclick="cbModo='mano';renderEditorCombo()">Armar a mano</button><button type="button" class="${cbModo==='mejor'?'on':''}" onclick="cbIrMejor()">Buscar mejor margen</button></div>
+    </div>
+    ${cbModo==='mano' ? htmlMano() : htmlMejor()}`;
+}
+function htmlMano(){
+  const r = calcCombo(cb.lineas, cb['Tipo de precio']==='Mío' && num(cb.miPrecio || cb['Precio'])>0 ? num(cb.miPrecio || cb['Precio']) : null);
+  const est = cb.nuevo ? 'Nuevo' : estadoCombo(cb);
+  return `
+  <div class="cbedit">
+    <div class="cbcol">
+      ${cb.lineas.length && !r.faltan.length ? `<div class="cbmini ${claseMargen(r.margen)}"><div><small>Margen del combo</small><b>${pct1(r.margen)}</b></div><div><span>Te quedan <b>${fmt(r.ganancia)}</b> de ${fmt(r.precio)}</span><span>Costo ${fmt(r.costo)} · suelto ${fmt(r.normal)}</span></div></div>` : ''}
+      <div class="cbdatos">
+        <div class="f nom"><label for="cb_nombre">Nombre del combo</label><input type="text" id="cb_nombre" value="${esc(cb['Nombre'])}" placeholder="Ej. Navideño familiar" oninput="cb['Nombre']=this.value"></div>
+        <div class="f"><label for="cb_ini">Empieza</label><input type="date" id="cb_ini" value="${esc(cb['Inicio'])}" onchange="cb['Inicio']=this.value"></div>
+        <div class="f"><label for="cb_fin">Termina <small>(vacío = siempre)</small></label><input type="date" id="cb_fin" value="${esc(cb['Fin'])}" onchange="cb['Fin']=this.value"></div>
+      </div>
+      <p class="cblbl">Agregar producto</p>
+      <div class="chips cbchips">${catsVisibles().map(c=>`<button type="button" class="chip ${cbAgregar && cbAgregar.cat===c?'active':''}" onclick="cbElegirCat('${jsq(c)}')">${esc(etqCat(c))}</button>`).join('')}</div>
+      ${htmlAgregar()}
+      ${cb.lineas.length ? `<div class="cbtabla"><table><thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Precio normal</th><th scope="col">Costo</th><th scope="col"><span class="sr">Quitar</span></th></tr></thead><tbody>
+        ${cb.lineas.map((l,i)=>{ const c = costoLinea(l); return `<tr><th scope="row">${esc(l.categoria==='Carne' ? 'Carne · Surtido' : prodTxt(l))}</th>
+          <td><span class="step"><button type="button" aria-label="Menos" onclick="cbPaso(${i},-1)">−</button><b>${esc(cantTxt(l))}</b><button type="button" aria-label="Más" onclick="cbPaso(${i},1)">+</button></span></td>
+          <td>${fmt(precioNormalLinea(l))}</td><td>${c==null ? '<span class="falta">Falta</span>' : fmt(c)}</td>
+          <td><button type="button" class="x" aria-label="Quitar ${esc(l.producto)}" onclick="cb.lineas.splice(${i},1);renderEditorCombo()">✕</button></td></tr>`; }).join('')}
+        </tbody><tfoot><tr><th scope="row">Suma</th><td></td><td>${fmt(r.normal)}</td><td>${fmt(r.costo)}</td><td></td></tr></tfoot></table></div>`
+        : '<p class="hint">Elige una categoría y luego el producto y cuánto lleva. La carne de los combos va como Surtido; al vender, el cliente elige el corte al mismo precio.</p>'}
+      <p class="hint">Costo = el de <a href="#" onclick="irVista('costos');return false">Costos por producto</a>${costosAuto && costosAuto.semanas && costosAuto.semanas.length ? ` (automático con ${costosAuto.semanas.length} semanas de Insumos)` : ''}.</p>
+    </div>
+    <div class="cbside">
+      ${htmlMargen(r)}
+      <div class="cbbtns">
+        <button type="button" class="addbtn alt" onclick="guardarCombo('Borrador')">Guardar borrador</button>
+        <button type="button" class="addbtn" onclick="guardarCombo('Activo')">${est==='Vigente'||est==='Programado' ? 'Guardar cambios' : 'Guardar combo'}</button>
+      </div>
+      ${!cb.nuevo ? `<div class="cbbtns">
+        ${String(cb['Estado'])==='Activo' ? `<button type="button" class="addbtn alt" onclick="guardarCombo('Pausado')">Pausar</button>` : ''}
+        <button type="button" class="addbtn alt" onclick="duplicarCombo()">Duplicar</button></div>` : ''}
+      <p class="hint">Estado: <b>${esc(est)}</b>. Solo los combos guardados (no borradores ni pausados) salen en Ventas y Pedidos entre su inicio y su fin.</p>
+    </div>
+  </div>`;
+}
+function htmlMargen(r){
+  const mio = cb['Tipo de precio']==='Mío';
+  const vacio = !cb.lineas.length;
+  const w = Math.max(0, Math.min(100, r.margen));
+  return `
+    <p class="cblbl" style="margin-top:0">Precio del combo</p>
+    <label class="cbprecio ${!mio?'on':''}"><input type="radio" name="cbpr" ${!mio?'checked':''} onchange="cb['Tipo de precio']='Sugerido';renderEditorCombo()"><span>Sugerido<small>${CB_AHORRO}% de ahorro, redondeado</small></span><b>${vacio ? '—' : fmt(r.sugerido)}</b></label>
+    <label class="cbprecio ${mio?'on':''}"><input type="radio" name="cbpr" ${mio?'checked':''} onchange="cb['Tipo de precio']='Mío';renderEditorCombo();enfocar('cb_mio')"><span>Mi precio</span>
+      <input type="number" id="cb_mio" inputmode="decimal" min="0" placeholder="$ 0" value="${mio && num(cb.miPrecio || cb['Precio'])>0 ? num(cb.miPrecio || cb['Precio']) : ''}" aria-label="Mi precio" onfocus="if(cb['Tipo de precio']!=='Mío'){cb['Tipo de precio']='Mío';}" onchange="cb.miPrecio=num(this.value);cb['Tipo de precio']='Mío';renderEditorCombo()"></label>
+    ${vacio ? '<div class="msg" style="padding:14px">Agrega productos para ver el margen.</div>' : r.faltan.length ? `<div class="cbmargen bad"><small>Faltan costos</small><p>No hay costo de: <b>${esc([...new Set(r.faltan)].join(', '))}</b>. Ponlo en <a href="#" onclick="irVista('costos');return false">Costos por producto</a> para ver el margen real.</p></div>` : `
+    <div class="cbmargen ${claseMargen(r.margen)}">
+      <small>Margen del combo</small>
+      <b class="big">${pct1(r.margen)}</b>
+      <span>Te quedan <b>${fmt(r.ganancia)}</b> por combo</span>
+      <div class="bar" role="img" aria-label="Margen ${Math.round(r.margen)}%, mínimo ${MARGEN_MIN}%, objetivo ${MARGEN_OBJ}%"><i style="width:${w}%"></i><em style="left:${MARGEN_MIN}%"></em><em class="o" style="left:${MARGEN_OBJ}%"></em></div>
+      <div class="barlbl">Raya blanca: mínimo ${MARGEN_MIN}% · raya verde: objetivo ${MARGEN_OBJ}%</div>
+    </div>
+    <div class="cbkpis">
+      <div><small>Ahorro del cliente</small><b>${fmt(r.ahorro)} <span>${Math.round(r.ahorroPct)}%</span></b></div>
+      <div><small>Margen suelto</small><b>${pct1(r.margenSuelto)}</b></div>
+    </div>
+    ${r.margen<MARGEN_OBJ ? `<div class="cbnota"><b>Para llegar a ${MARGEN_OBJ}%:</b> cóbralo en ${fmt(r.para50)}${r.para50>r.normal ? ', más que suelto: cambia productos o usa «Buscar mejor margen»' : ''}.</div>` : ''}
+    ${r.ahorro<0 ? `<div class="cbnota">Ojo: el combo sale más caro que comprar suelto (${fmt(r.normal)}).</div>` : ''}
+    ${r.peor ? `<div class="cbnota"><b>Si piden ${esc(r.peor.corte)} o Costilla</b> (mismo precio): el margen baja a <b class="${claseMargen(r.peor.margen)}">${pct1(r.peor.margen)}</b>.</div>` : ''}
+    ${r.kgCarne>0 ? `<p class="hint">Carne por combo: <b>${String(Math.round(r.kgCarne*100)/100)} kg</b>. Cuenta en el pronóstico y en Planear la semana.</p>` : ''}`}`;
+}
+function cbElegirCat(c){
+  if(c==='Carne'){ cbAgregar = {cat: c, prod: 'Surtido'}; }
+  else cbAgregar = {cat: c, prod: prodsVisibles(c).length===1 ? prodsVisibles(c)[0] : null};
+  renderEditorCombo();
+}
+function opcionesCant(cat){
+  const t = tipoDe(cat);
+  if(t==='kilo') return [[0.25,'¼ kg'],[0.5,'½ kg'],[0.75,'¾ kg'],[1,'1 kg'],[1.5,'1½ kg'],[2,'2 kg']];
+  if(t==='gramos') return [[100,'100 g'],[250,'250 g'],[500,'500 g'],[1000,'1 kg']];
+  if(t==='pollo') return [[0.5,'Medio'],[1,'1'],[2,'2']];
+  return [1,2,3,4,5,6,8,10].map(n=>[n, String(n)]);
+}
+function htmlAgregar(){
+  if(!cbAgregar) return '';
+  const {cat, prod} = cbAgregar;
+  if(!prod) return `<div class="panel cbpanel"><h3>${esc(etqCat(cat))} · ¿qué producto?</h3><div class="qtybtns">${prodsVisibles(cat).map(p=>`<button type="button" onclick="cbAgregar.prod='${jsq(p)}';renderEditorCombo()">${esc(p)}<small>${fmt(precioDe(p))}</small></button>`).join('')}</div></div>`;
+  return `<div class="panel cbpanel"><h3>${esc(cat==='Carne' ? 'Carne · Surtido' : prodTxt({categoria:cat, producto:prod}))} · ¿cuánto lleva?</h3>
+    <div class="qtybtns">${opcionesCant(cat).map(([q,t])=>`<button type="button" onclick="cbAgregarLinea(${q})">${t}<small>${fmt(precioNormalLinea({categoria:cat, producto:prod, modo:modoLinea(cat), cantidad:q}))}</small></button>`).join('')}</div>
+    <button type="button" class="addbtn alt" onclick="cbAgregar=null;renderEditorCombo()">Cancelar</button></div>`;
+}
+function cbAgregarLinea(q){
+  const {cat, prod} = cbAgregar;
+  if(!precioDe(prod)){ toast('Este producto no tiene precio. Ve a Ajustes → Sincronizar precios.', true); return; }
+  const ya = cb.lineas.find(l=>l.producto===prod);
+  if(ya) ya.cantidad = Math.round((num(ya.cantidad)+q)*1000)/1000;
+  else cb.lineas.push({categoria: cat, producto: prod, modo: modoLinea(cat), cantidad: q});
+  cbAgregar = null;
+  renderEditorCombo();
+}
+function cbPaso(i, d){
+  const l = cb.lineas[i], p = pasoDe(l), q = Math.round((num(l.cantidad)+d*p)*1000)/1000;
+  if(q<=0) cb.lineas.splice(i,1); else l.cantidad = q;
+  renderEditorCombo();
+}
+function guardarCombo(estado){
+  const nombre = String(cb['Nombre']||'').trim();
+  if(!nombre){ toast('Ponle nombre al combo', true); enfocar('cb_nombre'); return; }
+  if(cb.lineas.length<1){ toast('Agrega al menos un producto', true); return; }
+  if(cb['Fin'] && cb['Inicio'] && cb['Fin']<cb['Inicio']){ toast('La fecha de fin es antes del inicio', true); return; }
+  const mio = cb['Tipo de precio']==='Mío', mp = num(cb.miPrecio || cb['Precio']);
+  if(mio && !(mp>0)){ toast('Escribe tu precio o usa el sugerido', true); enfocar('cb_mio'); return; }
+  if(combos.some(c=>c.ID!==cb.ID && String(c['Nombre']).trim().toLowerCase()===nombre.toLowerCase())){ toast('Ya tienes un combo con ese nombre', true); return; }
+  const r = calcCombo(cb.lineas, mio ? mp : null);
+  const c = {ID: cb.ID, 'Nombre': nombre, 'Inicio': cb['Inicio']||'', 'Fin': cb['Fin']||'', 'Precio': r.precio, 'Precio sugerido': r.sugerido,
+    'Tipo de precio': mio ? 'Mío' : 'Sugerido', 'Estado': estado, 'Costo': r.faltan.length ? '' : Math.round(r.costo*100)/100,
+    'Margen (%)': r.faltan.length ? '' : Math.round(r.margen*10)/10, 'Precio normal': Math.round(r.normal), 'Productos': cb.lineas.map(lineaTxt).join(' · '),
+    'Creado': cb['Creado'] || ahoraTexto(), 'Actualizado': ahoraTexto(), lineas: cb.lineas.map(l=>Object.assign({}, l))};
+  encolarCombo(c);
+  cb = JSON.parse(JSON.stringify(c));
+  toast(estado==='Activo' ? (comboVigente(c, hoy()) ? 'Combo guardado · ya sale en Ventas' : 'Combo guardado · sale en Ventas desde ' + fechaCorta(c['Inicio'])) : estado==='Pausado' ? 'Combo pausado' : 'Borrador guardado');
+  renderCombos(); renderVentaTabs();
+}
+function duplicarCombo(){
+  const c = JSON.parse(JSON.stringify(cb));
+  cb = Object.assign(c, {ID: nuevoId(), 'Nombre': c['Nombre'] + ' (copia)', 'Estado':'Borrador', 'Creado':'', nuevo: true});
+  cbModo = 'mano'; renderCombos(); enfocar('cb_nombre');
+}
+
+/* ---------- Buscar mejor margen ---------- */
+function cbIrMejor(){
+  cbModo = 'mejor';
+  if(!cbCand.length) cbCand = cb.lineas.length ? cb.lineas.map(l=>{ const p = pasoDe(l), q = num(l.cantidad); return {categoria: l.categoria, producto: l.producto, modo: l.modo, min: Math.max(0, q-p), max: q+p}; })
+    : [{categoria:'Carne', producto:'Surtido', modo:'Fracción', min:0.75, max:1}];
+  renderEditorCombo();
+}
+function rangoTxt2(c){ const a = cantTxt(Object.assign({}, c, {cantidad: c.min})), b = cantTxt(Object.assign({}, c, {cantidad: c.max})); return c.min===c.max ? a : `${a} a ${b}`; }
+function htmlMejor(){
+  const filas = cbCand.map((c,i)=>`<div class="cbcand"><b>${esc(c.categoria==='Carne' ? 'Carne · Surtido' : prodTxt(c))}</b>
+    <span class="step"><button type="button" aria-label="Menos mínimo" onclick="cbRango(${i},'min',-1)">−</button><b>${esc(cantTxt(Object.assign({}, c, {cantidad:c.min})))}</b><button type="button" aria-label="Más mínimo" onclick="cbRango(${i},'min',1)">+</button></span>
+    <span class="a">a</span>
+    <span class="step"><button type="button" aria-label="Menos máximo" onclick="cbRango(${i},'max',-1)">−</button><b>${esc(cantTxt(Object.assign({}, c, {cantidad:c.max})))}</b><button type="button" aria-label="Más máximo" onclick="cbRango(${i},'max',1)">+</button></span>
+    <button type="button" class="x" aria-label="Quitar ${esc(c.producto)}" onclick="cbCand.splice(${i},1);cbRes=null;renderEditorCombo()">✕</button></div>`).join('');
+  const n = cbCand.reduce((s,c)=>s*(Math.round((c.max-c.min)/pasoDe(c))+1),1);
+  return `
+  <div class="cbedit">
+    <div class="cbcol cbcands">
+      <p class="cblbl" style="margin-top:0">¿Qué puede llevar?</p>
+      <p class="hint" style="margin:0 0 8px">Elige productos y entre cuánto y cuánto. Mínimo 0 = puede no llevarlo. La app prueba todas las combinaciones.</p>
+      ${filas || '<p class="hint">Agrega productos abajo.</p>'}
+      <div class="chips cbchips">${catsVisibles().map(c=>`<button type="button" class="chip" onclick="cbAgregarCand('${jsq(c)}')">+ ${esc(etqCat(c))}</button>`).join('')}</div>
+      ${cbAgregar && cbAgregar.cand ? `<div class="panel cbpanel"><h3>${esc(etqCat(cbAgregar.cat))} · ¿qué producto?</h3><div class="qtybtns">${prodsVisibles(cbAgregar.cat).map(p=>`<button type="button" onclick="cbCandProd('${jsq(p)}')">${esc(p)}</button>`).join('')}</div></div>` : ''}
+      <p class="cblbl">Reglas</p>
+      <div class="cbreglas">
+        <label>Ahorro del cliente (%)<input type="number" inputmode="numeric" min="0" max="60" value="${cbReglas.ahorro}" onchange="cbReglas.ahorro=Math.max(0,num(this.value));cbRes=null"></label>
+        <label>Redondear precio a $<input type="number" inputmode="numeric" min="1" value="${cbReglas.redondeo}" onchange="cbReglas.redondeo=Math.max(1,num(this.value));cbRes=null"></label>
+        <label>Margen mínimo (%)<input type="number" inputmode="numeric" min="0" max="95" value="${cbReglas.min}" onchange="cbReglas.min=num(this.value);cbRes=null"></label>
+        <label>Precio máximo $ <small>(opcional)</small><input type="number" inputmode="numeric" min="0" placeholder="Sin límite" value="${cbReglas.max}" onchange="cbReglas.max=num(this.value)||'';cbRes=null"></label>
+      </div>
+      <button type="button" class="addbtn" onclick="cbBuscar()">Buscar combinaciones · ${n.toLocaleString('es-MX')} por probar</button>
+    </div>
+    <div class="cbside cbres">${htmlResultados()}</div>
+  </div>`;
+}
+function cbRango(i, k, d){
+  const c = cbCand[i], p = pasoDe(c);
+  c[k] = Math.max(0, Math.round((c[k]+d*p)*1000)/1000);
+  if(c.min>c.max){ if(k==='min') c.max = c.min; else c.min = c.max; }
+  if(c.max<=0) c.max = p;
+  cbRes = null; renderEditorCombo();
+}
+function cbAgregarCand(cat){
+  if(cat==='Carne'){ cbCandProd('Surtido', 'Carne'); return; }
+  const ps = prodsVisibles(cat);
+  if(ps.length===1){ cbCandProd(ps[0], cat); return; }
+  cbAgregar = {cat, cand: true}; renderEditorCombo();
+}
+function cbCandProd(p, cat){
+  cat = cat || cbAgregar.cat; cbAgregar = null;
+  if(cbCand.some(c=>c.producto===p)){ renderEditorCombo(); return; }
+  const t = tipoDe(cat), modo = modoLinea(cat);
+  const [min, max] = t==='kilo' ? [0.5, 1] : t==='gramos' ? [0, 250] : t==='pollo' ? [0, 1] : [0, 2];
+  cbCand.push({categoria: cat, producto: p, modo, min, max});
+  cbRes = null; renderEditorCombo();
+}
+function cbBuscar(){
+  if(cbCand.length<2){ toast('Agrega al menos 2 productos', true); return; }
+  const ops = cbCand.map(c=>{ const p = pasoDe(c), out = []; for(let q=c.min; q<=c.max+1e-9; q=Math.round((q+p)*1000)/1000) out.push(q); return out; });
+  const total = ops.reduce((s,o)=>s*o.length,1);
+  if(total>50000){ toast(`Son ${total.toLocaleString('es-MX')} combinaciones: acorta algunos rangos`, true); return; }
+  const sinCosto = cbCand.filter(c=>costoUnit(c.producto)==null).map(c=>c.producto);
+  if(sinCosto.length){ toast('Falta costo de: ' + sinCosto.join(', '), true); return; }
+  const res = [], idx = ops.map(()=>0);
+  for(let k=0; k<total; k++){
+    const lineas = []; cbCand.forEach((c,i)=>{ const q = ops[i][idx[i]]; if(q>0) lineas.push({categoria:c.categoria, producto:c.producto, modo:c.modo, cantidad:q}); });
+    if(lineas.length>=2){
+      const normal = lineas.reduce((s,l)=>s+precioNormalLinea(l),0), costo = lineas.reduce((s,l)=>s+costoLinea(l),0);
+      const precio = sugeridoDe(normal, cbReglas.ahorro, cbReglas.redondeo), margen = precio>0 ? (precio-costo)/precio*100 : 0;
+      if(margen>=cbReglas.min && (!cbReglas.max || precio<=cbReglas.max)) res.push({lineas, normal, costo, precio, margen, ganancia: precio-costo});
+    }
+    for(let i=idx.length-1; i>=0; i--){ idx[i]++; if(idx[i]<ops[i].length) break; idx[i] = 0; }
+  }
+  cbRes = {lista: res, probadas: total};
+  renderEditorCombo();
+}
+function firmaLineas(L){ return L.map(l=>l.producto+':'+num(l.cantidad)).sort().join('|'); }
+function htmlResultados(){
+  if(!cbRes) return `<div class="msg">Ajusta los rangos y toca <b>Buscar combinaciones</b>. Te marco la de mejor margen y la que deja más pesos por combo.</div>`;
+  const L = cbRes.lista;
+  if(!L.length) return `<div class="msg">Ninguna de las ${cbRes.probadas.toLocaleString('es-MX')} combinaciones llega a ${cbReglas.min}% de margen con ${cbReglas.ahorro}% de ahorro${cbReglas.max ? ` y precio hasta ${fmt(cbReglas.max)}` : ''}. Baja el ahorro, sube el precio máximo o cambia productos.</div>`;
+  const porPct = L.slice().sort((a,b)=>b.margen-a.margen || b.ganancia-a.ganancia), porPes = L.slice().sort((a,b)=>b.ganancia-a.ganancia || b.margen-a.margen);
+  const mejorPct = porPct[0], mejorPes = porPes[0];
+  const top = (cbOrden==='pct' ? porPct : porPes).slice(0, 8);
+  const mia = firmaLineas(cb.lineas);
+  return `
+    <div class="cbwin">
+      <div class="g"><small>Mejor margen %</small><b>${pct1(mejorPct.margen)} · ${fmt(mejorPct.precio)}</b><span>${esc(mejorPct.lineas.map(lineaTxt).join(' · '))}</span></div>
+      <div class="o"><small>Más ganancia por combo</small><b>${fmt(mejorPes.ganancia)} · ${fmt(mejorPes.precio)}</b><span>${esc(mejorPes.lineas.map(lineaTxt).join(' · '))}</span></div>
+    </div>
+    <div class="cbord"><span class="hint" style="margin:0">${L.length.toLocaleString('es-MX')} de ${cbRes.probadas.toLocaleString('es-MX')} pasan · ordenar por</span>
+      <div class="seg"><button type="button" class="${cbOrden==='pct'?'on':''}" onclick="cbOrden='pct';renderEditorCombo()">Margen %</button><button type="button" class="${cbOrden==='pes'?'on':''}" onclick="cbOrden='pes';renderEditorCombo()">Ganas $</button></div></div>
+    <div class="cbreslist">${top.map((x,i)=>`<div class="cbopc ${x===mejorPct?'win':''}">
+      <div class="t"><b>${i+1} · ${fmt(x.precio)}</b><b class="mg ${claseMargen(x.margen)}">${pct1(x.margen)}</b></div>
+      <p>${esc(x.lineas.map(lineaTxt).join(' · '))}${firmaLineas(x.lineas)===mia ? ' <em>(el que armaste)</em>' : ''}</p>
+      <div class="t"><span>Costo ${fmt(x.costo)} · ganas <b>${fmt(x.ganancia)}</b> · ahorra ${fmt(x.normal-x.precio)}</span><button type="button" onclick="cbUsar(${cbOrden==='pct' ? porPct.indexOf(x) : porPes.indexOf(x)}, '${cbOrden}')">Usar</button></div></div>`).join('')}</div>
+    <p class="hint">Precio = suma normal − ${cbReglas.ahorro}%, redondeado a $${cbReglas.redondeo}. La de más ganancia casi siempre es la más grande: usa «Precio máximo» para comparar combos del mismo tamaño. «Usar» lo pasa a Armar a mano para ponerle nombre y fechas.</p>`;
+}
+function cbUsar(i, orden){
+  const L = cbRes.lista.slice().sort(orden==='pct' ? (a,b)=>b.margen-a.margen || b.ganancia-a.ganancia : (a,b)=>b.ganancia-a.ganancia || b.margen-a.margen);
+  const x = L[i]; if(!x) return;
+  cb.lineas = x.lineas.map(l=>Object.assign({}, l));
+  if(cbReglas.ahorro===CB_AHORRO && cbReglas.redondeo===CB_REDONDEO) cb['Tipo de precio'] = 'Sugerido';
+  else { cb['Tipo de precio'] = 'Mío'; cb.miPrecio = x.precio; }
+  cbModo = 'mano'; renderEditorCombo();
+  toast('Combinación lista: ponle nombre y fechas');
+}
+
+/* ---------- Combos en Ventas y Pedidos ---------- */
+function renderVentaTabs(){
+  const el = document.getElementById('v_tabs'); if(!el) return;
+  const n = combosVigentes(hoy()).length;
+  el.classList.toggle('hidden', !combos.length);
+  if(!combos.length) ventaTab = 'normal';
+  el.innerHTML = `<button type="button" class="${ventaTab==='normal'?'on':''}" onclick="cambiarVentaTab('normal')">Venta normal</button><button type="button" class="${ventaTab==='combos'?'on':''}" onclick="cambiarVentaTab('combos')">Combos · ${n}</button>`;
+  ['chips','grid','qtypanel'].forEach(id=>document.getElementById(id).classList.toggle('hidden', ventaTab==='combos'));
+  document.querySelector('#view-ventas .lostbtn').classList.toggle('hidden', ventaTab==='combos');
+  const box = document.getElementById('v_combos');
+  box.classList.toggle('hidden', ventaTab!=='combos');
+  if(ventaTab==='combos') box.innerHTML = htmlTarjetasCombo(hoy(), ticket);
+}
+function cambiarVentaTab(t){ ventaTab = t; cerrarPanel(); renderVentaTabs(); }
+function renderPedTabs(){
+  const el = document.getElementById('pd_vtabs'); if(!el || !ped) return;
+  const f = fechaPed(ped) || hoy(), n = combosVigentes(f).length;
+  el.classList.toggle('hidden', !combos.length);
+  if(!combos.length) pdTab = 'prod';
+  el.innerHTML = `<button type="button" class="${pdTab==='prod'?'on':''}" onclick="pdTab='prod';renderPedTabs()">Productos</button><button type="button" class="${pdTab==='combos'?'on':''}" onclick="pdTab='combos';document.getElementById('pd_qty').innerHTML='';renderPedTabs()">Combos · ${n}</button>`;
+  ['pd_chips','pd_grid','pd_qty'].forEach(id=>document.getElementById(id).classList.toggle('hidden', pdTab==='combos'));
+  const box = document.getElementById('pd_combos');
+  box.classList.toggle('hidden', pdTab!=='combos');
+  if(pdTab==='combos') box.innerHTML = `<p class="hint" style="margin:0 0 8px">Salen los combos vigentes el día que pasa a recoger (${esc(fechaCorta(f))}).</p>` + htmlTarjetasCombo(f, pdLineas);
+}
+function htmlTarjetasCombo(fecha, items){
+  const L = combosVigentes(fecha);
+  if(!L.length) return `<div class="msg">No hay combos vigentes ${fecha===hoy() ? 'hoy' : 'el ' + esc(fechaCorta(fecha))}. Ármalos en <a href="#" onclick="irVista('combos');return false">Ajustes › Combos</a>.</div>`;
+  return `<div class="cbcards">${L.map(c=>{
+    const n = items.filter(i=>i.combo && i.comboId===c.ID).length, normal = (c.lineas||[]).reduce((s,l)=>s+precioNormalLinea(l),0);
+    return `<button type="button" class="cbcard ${n?'on':''}" onclick="elegirCombo('${jsq(c.ID)}')">
+      <span class="t"><b>${esc(c['Nombre'])}</b><b>${fmt(precioCombo(c))}</b></span>
+      <span class="d">${esc((c.lineas||[]).map(l=>l.categoria==='Carne' ? `${cantTxt(l)} carne` : lineaTxt(l)).join(' · '))}</span>
+      <span class="v">${c['Fin'] ? 'Hasta el ' + esc(fechaCorta(String(c['Fin']).slice(0,10))) : 'Sin fecha de fin'}${normal>precioCombo(c) ? ` · ahorra ${fmt(normal-precioCombo(c))}` : ''}${n ? ` · en el ${capturaPedido?'pedido':'ticket'}: ${n}` : ''}</span></button>`;
+  }).join('')}</div>`;
+}
+let cbCorte = 'Surtido';
+function cortesCombo(){ return CATS.Carne.productos.filter(p=>p!=='Cuerito' && prodVisible(p)); }
+function elegirCombo(id){
+  const c = combos.find(x=>x.ID===id); if(!c) return;
+  if(!(c.lineas||[]).some(l=>l.categoria==='Carne')){ agregarCombo(id, null); return; }
+  cbCorte = 'Surtido';
+  const pintar = ()=>{ document.getElementById('cb_cortes').innerHTML = cortesCombo().map(p=>`<button type="button" class="${p===cbCorte?'on':''}" onclick="cbCorte='${jsq(p)}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===this))">${esc(p)}</button>`).join(''); };
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <h2>${esc(c['Nombre'])} · ${fmt(precioCombo(c))}</h2>
+        <p class="hint" style="margin:-6px 0 10px">${esc((c.lineas||[]).map(lineaTxt).join(' · '))}</p>
+        <label>¿Qué corte? Surtido si no dice · todos al mismo precio</label>
+        <div class="cbcortes" id="cb_cortes"></div>
+        <button class="addbtn" onclick="agregarCombo('${jsq(id)}', cbCorte)">Agregar combo</button>
+      </div>
+    </div>`;
+  pintar();
+}
+function agregarCombo(id, corte){
+  const c = combos.find(x=>x.ID===id); if(!c) return;
+  const lineas = (c.lineas||[]).map(l=>{
+    const prod = l.categoria==='Carne' && corte ? corte : l.producto;
+    const x = {categoria: l.categoria, producto: prod, modo: l.modo, cantidad: num(l.cantidad), precioUnit: precioDe(prod)};
+    x.total = precioNormalLinea(x);
+    return x;
+  });
+  const precio = precioCombo(c), normal = lineas.reduce((s,l)=>s+l.total,0);
+  if(!(precio>0)){ toast('Este combo no tiene precio', true); return; }
+  itemsCaptura().push({combo: true, comboId: c.ID, nombre: c['Nombre'], categoria: 'Combo', producto: c['Nombre'], modo: 'Combo', cantidad: 1,
+    precioUnit: precio, total: precio, normal, corte: corte || '', lineas});
+  cerrarModal();
+  renderCaptura();
+  if(capturaPedido) renderPedTabs(); else renderVentaTabs();
+  toast(`${c['Nombre']} agregado`);
+}
+function contenidoCombo(it){ return (it.lineas||[]).map(lineaTxt).join(' · '); }
+/** Renglones de Ventas de un producto del ticket (un combo se vuelve varios renglones) */
+function filasVenta(fecha, ticketId, it, metodo){
+  if(!it.combo) return [lineaVenta(fecha, ticketId, it, metodo)];
+  const L = it.lineas || [], W = L.reduce((s,l)=>s+num(l.total),0);
+  let resto = Math.round(num(it.total)*100)/100;
+  return L.map((l,i)=>{
+    const parte = i===L.length-1 ? resto : Math.round(num(it.total)*(W>0 ? num(l.total)/W : 1/L.length)*100)/100;
+    resto = Math.round((resto-parte)*100)/100;
+    return [fecha, ticketId, l.categoria, l.producto, l.modo, l.cantidad, Math.round(num(l.precioUnit)), parte, metodo, '', it.nombre];
+  });
+}
+
+/* ---------- Aviso: lo suelto ya completa un combo ---------- */
+function sugerenciaCombo(){
+  const sueltos = ticket.filter(i=>!i.combo && !i.cortesia && (i.modo==='Fracción' || i.modo==='Piezas'));
+  if(!sueltos.length) return null;
+  for(const c of combosVigentes(hoy())){
+    if((c.lineas||[]).length<2) continue;
+    const disp = sueltos.map(i=>({i, q: num(i.cantidad)}));
+    let ok = true, valor = 0, corte = null;
+    for(const l of c.lineas){
+      let falta = num(l.cantidad);
+      const match = disp.filter(d=>l.categoria==='Carne' ? (d.i.categoria==='Carne' && d.i.producto!=='Cuerito') : d.i.producto===l.producto);
+      for(const d of match){ if(falta<=1e-9) break; const t = Math.min(falta, d.q); if(t>0){ d.q -= t; falta -= t; valor += d.i.precioUnit && d.i.cantidad ? d.i.total*t/num(d.i.cantidad) : 0; if(l.categoria==='Carne' && !corte) corte = d.i.producto; } }
+      if(falta>1e-9){ ok = false; break; }
+    }
+    if(ok && precioCombo(c) < valor - 0.5) return {c, ahorro: valor - precioCombo(c), corte: corte || 'Surtido'};
+  }
+  return null;
+}
+function aplicarSugerencia(id){
+  const s = sugerenciaCombo(); if(!s || s.c.ID!==id) return;
+  for(const l of s.c.lineas){
+    let falta = num(l.cantidad);
+    for(const it of ticket.filter(i=>!i.combo && !i.cortesia && (i.modo==='Fracción' || i.modo==='Piezas') && (l.categoria==='Carne' ? (i.categoria==='Carne' && i.producto!=='Cuerito') : i.producto===l.producto))){
+      if(falta<=1e-9) break;
+      const t = Math.min(falta, num(it.cantidad));
+      it.cantidad = Math.round((num(it.cantidad)-t)*1000)/1000; falta -= t;
+      it.total = tipoDe(it.categoria)==='kilo' || tipoDe(it.categoria)==='pollo' ? precioFraccion(it.producto, it.cantidad) : it.precioUnit*it.cantidad;
+    }
+  }
+  ticket = ticket.filter(i=>i.combo || i.cortesia || num(i.cantidad)>1e-9);
+  capturaPedido = false;
+  agregarCombo(id, s.corte);
+  abrirCobro();
+}
+
+/* =========================================================
    Arranque
    ========================================================= */
 window.addEventListener('online', enviarPendientes);
@@ -4215,7 +5029,8 @@ setInterval(()=>{ if(outbox.length) enviarPendientes(); }, 60000);
 window.addEventListener('load', ()=>{
   document.getElementById('verInicio').textContent = `v${APP_VERSION}`;
   renderChips(); renderGrid(); renderTicket(); updateBadge();
-  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); }
+  renderVentaTabs();
+  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); cargarCombos(true); }
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   revisarAlarmas();
 });
