@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.12.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.13.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -214,6 +214,7 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 
 | Versión | Cambios |
 |---|---|
+| **2.13.0** | **Sueldos**: ✎ *Modificar* y *Borrar pago* en Revisar semana y en "Capturados hoy" (corrige el mismo renglón de la hoja, sin duplicar) · al pagar, días y monto vienen con el último pago de cada quien y el monto se ajusta por día · servicio: acción `editarSueldo` (POST) |
 | **2.12.0** | **Combos por temporada**: armar a mano con margen en vivo, precio sugerido o propio, vigencia por fechas, borrador / pausar / duplicar · **Buscar mejor margen** entre combinaciones · pestaña *Combos* en Ventas y Pedidos, ticket mixto, corte a elegir al mismo precio y aviso para cobrar como combo · **Costos por producto** automáticos desde Insumos con ajuste manual · servicio: pestañas `Costos`, `Combos`, `ComboDetalle`, columna `Combo` en `Ventas`, acciones `combos` (GET), `guardarCombo` y `guardarCostos` (POST) |
 | **2.10.0** | **Insumos › Revisar semana**: qué se capturó y qué falta por día contra lo habitual, aviso *Toca* para Gas/Desechables/Renta, sueldos por persona, captura y pago ahí mismo, *No se compró* / *No trabajó*, semanas anteriores con huecos y aviso de renglones repetidos · descripción automática y opcional, kilos de masa/tortillas y tanques de gas · categoría **Frijoles charros** y división de la nota de verdura · nombres de Sueldos de una lista · servicio: pestaña `Revision`, `rango` la incluye |
 | **2.9.0** | Pedidos con captura tipo venta (categoría → producto → cantidad, piezas rápidas) · **Qué vendo**: Se vende / Pausada / Ya no por categoría y producto, guardado en `Precios` (`Estado`, `Estado desde`) · **Cortesías** en Ventas y Pedidos (renglón `Regalo` con lo que vale y motivo en la nueva columna `Nota` de `Ventas`), tarjeta de cortesías en el día · servicio: acción `guardarEstados` (POST), carne regalada cuenta en kg semanales |

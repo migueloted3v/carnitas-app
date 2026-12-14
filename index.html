@@ -1007,7 +1007,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.12.0';
+const APP_VERSION = '2.13.0';
 
 /* =========================================================
    Catálogo
@@ -1207,6 +1207,7 @@ async function enviarPendientes(){
         if(item.action==='cotizacion') cotEnviada(item, await apiPost({action:'guardarCotizacion', cot: item.cot}));
         else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
         else if(item.action==='estados') await apiPost({action:'guardarEstados', estados: item.estados});
+        else if(item.action==='sueldoEdit') await apiPost({action:'editarSueldo', id: item.id, orig: item.orig, nuevo: item.nuevo});
         else if(item.action==='combo') await apiPost({action:'guardarCombo', combo: item.combo});
         else if(item.action==='costos') await apiPost({action:'guardarCostos', costos: item.costos});
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
@@ -1217,6 +1218,19 @@ async function enviarPendientes(){
         if(item.action==='cotizacion' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.4 para guardar cotizaciones', true);
           break;
+        }
+        if(item.action==='sueldoEdit' && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.13 para corregir pagos en la hoja', true);
+          break;
+        }
+        if(item.action==='sueldoEdit' && /No encontré ese pago/.test(msg)){
+          const fallidos = leerJSON('carnitas_fallidos', []);
+          fallidos.push(Object.assign({error: msg}, item));
+          guardarJSON('carnitas_fallidos', fallidos);
+          outbox.shift();
+          guardarJSON('carnitas_outbox', outbox);
+          toast(`No encontré el pago de ${item.orig[1]} en la hoja; corrígelo ahí`, true);
+          continue;
         }
         if(item.action==='estados' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.9 para guardar Qué vendo en la hoja', true);
@@ -1677,7 +1691,7 @@ function renderLista(tipo){
   const el = document.getElementById(tipo==='insumos'?'ins_lista':tipo==='gastos'?'ga_lista':'su_lista');
   const items = capturasHoy[tipo];
   if(items.length===0){ el.innerHTML = 'Sin registros aún'; return; }
-  el.innerHTML = items.map(it=>`<div class="rowline"><span>${esc(it.label)}</span><span>${fmt(it.monto)}</span></div>`).join('');
+  el.innerHTML = items.map((it,k)=>`<div class="rowline"><span>${esc(it.label)}</span><span>${fmt(it.monto)}${tipo==='sueldos' && it.row ? ` <button class="rbtn alt" style="padding:4px 10px;margin-left:6px;color:var(--accent-light)" onclick="editarPagoHoy(${k})" aria-label="Modificar pago de ${esc(it.row[1])}">✎</button>` : ''}</span></div>`).join('');
 }
 
 /* =========================================================
@@ -1705,9 +1719,11 @@ function guardarSueldo(){
   const dias = val('su_dias');
   const monto = num(val('su_monto'));
   if(!nombre || monto<=0){ toast('Captura nombre y monto', true); return; }
-  encolar('Sueldos', [[fecha, nombre, puesto, dias, Math.round(monto)]]);
-  revAgregar('S', [[fecha, nombre, puesto, dias, Math.round(monto)]]);
-  capturasHoy.sueldos.unshift({label:`${nombre} (${puesto||'-'})`, monto});
+  const fila = [fecha, nombre, puesto, num(dias) || 1, Math.round(monto)];
+  encolar('Sueldos', [fila]);
+  revAgregar('S', [fila]);
+  recordarSueldo(fila);
+  capturasHoy.sueldos.unshift({label:`${nombre} (${puesto||'-'})`, monto, row: fila});
   renderLista('sueldos');
   ['su_nombre','su_puesto','su_dias','su_monto'].forEach(id=>document.getElementById(id).value='');
   toast('Pago guardado');
@@ -1829,7 +1845,12 @@ function renderChipsSueldo(){
 function elegirSueldo(n){
   document.getElementById('su_nombre').value = n;
   const ult = leerJSON('carnitas_ult_sueldo', {})[n.toLowerCase()];
-  if(ult){ document.getElementById('su_monto').placeholder = `Última vez: ${fmt(ult.monto)}`; if(!val('su_puesto')) document.getElementById('su_puesto').value = ult.puesto || ''; }
+  if(ult){
+    document.getElementById('su_monto').value = ult.monto;
+    if(ult.dias) document.getElementById('su_dias').value = ult.dias;
+    if(!val('su_puesto')) document.getElementById('su_puesto').value = ult.puesto || '';
+    toast(`Último pago de ${n}: ${ult.dias ? ult.dias + ' día' + (ult.dias==1?'':'s') + ' · ' : ''}${fmt(ult.monto)}`);
+  }
   marcarChipSueldo();
 }
 function marcarChipSueldo(){
@@ -1972,7 +1993,7 @@ function equipoDe(vie, guardar){
   // Recordar los nombres para elegirlos de una lista en Sueldos
   if(guardar){ guardarJSON('carnitas_equipo', lista.filter(p=>!p.errorDedo && p.pagos.length>=1).sort((a,b)=>b.nSem-a.nSem || b.pagos.length-a.pagos.length).map(p=>p.n));
     const ultSueldo = leerJSON('carnitas_ult_sueldo', {});
-  lista.forEach(p=>{ if(p.ult) ultSueldo[p.n.toLowerCase()] = {monto: p.ult.monto, puesto: p.ult.puesto}; });
+  lista.forEach(p=>{ const u = p.semana.length ? p.semana[p.semana.length-1] : p.ult; if(u) ultSueldo[p.n.toLowerCase()] = {monto: u.monto, puesto: String(u.puesto||'').length>1 ? u.puesto : 'General', dias: u.dias, d: u.d}; });
   guardarJSON('carnitas_ult_sueldo', ultSueldo); }
   return {
     habituales: lista.filter(p=>p.nSem>=2 || (p.semana.length && p.nSem>=1)).sort((a,b)=>b.nSem-a.nSem),
@@ -2052,12 +2073,13 @@ function renderRevision(){
   };
   const filaPer = (p) => {
     let st;
-    if(p.semana.length) st = `<span class="rok">✓ ${fmt(p.total)}</span>`;
+    if(p.semana.length) st = `<span class="rok">✓ ${fmt(p.total)}</span>` + p.semana.map(x=>`<button class="rbtn alt" style="color:var(--accent-light);border-color:var(--accent-dark)" onclick="editarPagoRev('${esc(x.d)}','${esc(p.n)}',${x.dias},${x.monto})">✎ ${p.semana.length>1 ? REV_DIAS[diasEntre(vie,x.d)]+' '+fmt(x.monto) : 'Modificar'}</button>`).join('');
     else if(p.marca) st = `<span class="rmut">${esc(p.marca)}</span><button class="rbtn lnk" onclick="revMarcar('${esc('Sueldo: '+p.n)}','Pendiente')">Deshacer</button>`;
     else st = `<button class="rbtn alt" onclick="revMarcar('${esc('Sueldo: '+p.n)}','No trabajó')">No trabajó</button><button class="rbtn" onclick="revPagar(['${esc(p.n)}'])">+ Pagar</button>`;
     const hab = p.habitual ? `${fmt(p.habitual)}${p.diasHab?` · ${p.diasHab} día${p.diasHab==1?'':'s'}`:''}` : '—';
     const dias = REV_DIAS.map((d,k)=>{ const m = p.semana.filter(x=>x.d===sumarDias(vie,k)).reduce((s,x)=>s+x.monto,0); return `<div class="rd${ventasDia[k]?' vta':''}">${m?`<b>${fmt(m)}</b>`:'·'}</div>`; }).join('');
-    return `<div class="revrow"><div class="rn">${esc(p.n)}<span class="rsum">${p.semana.length ? 'Pagado '+fmt(p.total) : 'Habitual '+hab}</span></div>${dias}<div class="rh">${hab}</div><div class="re">${st}</div></div>`;
+    const pagadoTxt = p.semana.map(x=>`${REV_DIAS[diasEntre(vie,x.d)]} · ${x.dias} día${x.dias==1?'':'s'}`).join(', ');
+    return `<div class="revrow"><div class="rn">${esc(p.n)}<span class="rsum">${p.semana.length ? pagadoTxt : 'Habitual '+hab}</span></div>${dias}<div class="rh">${hab}</div><div class="re">${st}</div></div>`;
   };
   const head = `<div class="revrow head"><div>Concepto</div>${REV_DIAS.map((d,k)=>`<div class="rd${ventasDia[k]?' vta':''}">${d} ${Number(sumarDias(vie,k).slice(8))}</div>`).join('')}<div>Habitual</div><div style="text-align:right">Estado</div></div>`;
   const headCad = `<div class="revrow cad head"><div>Concepto</div><div>Última compra</div><div>Habitual</div><div style="text-align:right">Estado</div></div>`;
@@ -2195,9 +2217,9 @@ function revPagar(nombres){
   const filas = lista.map((p,k)=>`<div class="perrow">
       <input type="checkbox" id="rp_ck${k}" data-n="${esc(p.n)}" data-puesto="${esc(String(p.puesto||'').length>1 ? p.puesto : 'General')}" ${marcar.includes(p.n)?'checked':''} aria-label="Pagar a ${esc(p.n)}">
       <span class="pn">${esc(p.n)}</span>
-      <div class="pchips" style="margin:0" id="rp_d${k}">${[1,2].map(d=>`<button type="button" class="dchip${Math.round(p.diasHab||1)===d?' on':''}" data-d="${d}" onclick="revDia(this)">${d} día${d>1?'s':''}</button>`).join('')}</div>
-      <input type="number" id="rp_m${k}" placeholder="${p.ult?'Últ. '+fmt(p.ult.monto):'Monto'}" inputmode="decimal" step="any" aria-label="Monto de ${esc(p.n)}">
-    </div>`).join('');
+      <div class="pchips" style="margin:0" id="rp_d${k}">${[1,2].map(d=>`<button type="button" class="dchip${Math.round((p.ult&&p.ult.dias)||p.diasHab||1)===d?' on':''}" data-d="${d}" onclick="revDiasPago(this,${k})">${d} día${d>1?'s':''}</button>`).join('')}</div>
+      <input type="number" id="rp_m${k}" value="${p.ult?p.ult.monto:''}" data-xdia="${p.ult && p.ult.dias ? p.ult.monto/p.ult.dias : ''}" placeholder="Monto" inputmode="decimal" step="any" aria-label="Monto de ${esc(p.n)}">
+    </div>${p.ult ? `<p class="hint" style="margin:-4px 0 4px 30px">Último pago: ${REV_DIAS[diasEntre(semanaDe(p.ult.d),p.ult.d)]} ${fechaCorta(p.ult.d)} · ${p.ult.dias} día${p.ult.dias==1?'':'s'} · ${fmt(p.ult.monto)}</p>` : ''}`).join('');
   document.getElementById('modalRoot').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
       <div class="sheet">
@@ -2231,10 +2253,118 @@ function revGuardarSueldos(n){
   if(otro){ if(om<=0){ toast(`Captura el monto de ${otro}`, true); return; } rows.push([fecha, otro, 'General', 1, Math.round(om)]); }
   if(!rows.length){ toast('Marca al menos a una persona', true); return; }
   encolar('Sueldos', rows);
-  rows.forEach(r=>capturasHoy.sueldos.unshift({label:`${r[1]} (${r[2]||'-'})`, monto: r[4]}));
+  rows.forEach(r=>{ capturasHoy.sueldos.unshift({label:`${r[1]} (${r[2]||'-'})`, monto: r[4], row: r}); recordarSueldo(r); });
   cerrarModal();
   revAgregar('S', rows);
   toast(rows.length>1 ? `Guardados ${rows.length} pagos` : 'Pago guardado');
+}
+
+/* ---------- Sueldos: recordar el último pago y modificar un pago (v2.13) ---------- */
+function recordarSueldo(r){
+  const u = leerJSON('carnitas_ult_sueldo', {});
+  u[String(r[1]).trim().toLowerCase()] = {monto: num(r[4]), puesto: String(r[2]||'').length>1 ? r[2] : 'General', dias: num(r[3]) || 1, d: String(r[0]).slice(0,10)};
+  guardarJSON('carnitas_ult_sueldo', u);
+}
+/** Al cambiar los días, el monto se ajusta con lo que se le paga por día (se puede corregir) */
+function revDiasPago(b, k){
+  revDia(b);
+  const inp = document.getElementById('rp_m'+k), xdia = num(inp.dataset.xdia);
+  if(xdia>0) inp.value = Math.round(xdia * Number(b.dataset.d));
+}
+
+let pagoEdit = null;   // {orig:[fecha,nombre,puesto,dias,monto], origen:'rev'|'hoy', k}
+function editarPagoRev(fecha, nombre, dias, monto){
+  const r = revRaw.S.find(x=>String(x[0]).slice(0,10)===fecha && normNombre(x[1])===nombre && num(x[3])===num(dias) && num(x[4])===num(monto));
+  if(!r){ toast('No encontré ese pago', true); return; }
+  abrirEditarPago(r, 'rev');
+}
+function editarPagoHoy(k){
+  const it = capturasHoy.sueldos[k];
+  if(it && it.row) abrirEditarPago(it.row, 'hoy');
+}
+function abrirEditarPago(r, origen){
+  const orig = [String(r[0]).slice(0,10), String(r[1]).trim(), r[2], num(r[3]) || 1, num(r[4])];
+  pagoEdit = {orig, ref: r, origen, borrar: false};
+  const vie = semanaDe(orig[0]), h = hoy();
+  const dias = REV_DIAS.map((d,k)=>{ const iso = sumarDias(vie,k); return iso>h && iso!==orig[0] ? '' : `<button type="button" class="dchip${iso===orig[0]?' on':''}" data-f="${iso}" onclick="revDia(this)">${d} ${Number(iso.slice(8))}</button>`; }).join('');
+  const xdia = orig[3] ? orig[4]/orig[3] : 0;
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Modificar pago · ${esc(orig[1])}</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="dcard" style="margin-top:10px;font-size:13px;color:var(--muted)">Así está en la hoja: <b style="color:var(--text)">${REV_DIAS[diasEntre(vie,orig[0])]} ${fechaCorta(orig[0])} · ${orig[3]} día${orig[3]==1?'':'s'} · ${fmt(orig[4])}</b></div>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <label>Día del pago</label>
+          <div class="pchips" id="ri_dias">${dias}</div>
+          <label>Días trabajados</label>
+          <div class="pchips" id="pe_dias">${[1,2,3].map(d=>`<button type="button" class="dchip${orig[3]===d?' on':''}" data-d="${d}" onclick="peDias(this)">${d} día${d>1?'s':''}</button>`).join('')}</div>
+          <label for="pe_monto">Monto total pagado</label>
+          <input type="number" id="pe_monto" value="${orig[4]}" data-xdia="${xdia}" inputmode="decimal" step="any" oninput="peCambio()">
+          <p class="hint" id="pe_cambio"></p>
+        </div>
+        <button class="addbtn" onclick="guardarEdicionPago()">Guardar cambios</button>
+        <div style="display:flex;gap:8px">
+          <button class="addbtn alt" style="flex:1" onclick="cerrarModal()">Cancelar</button>
+          <button class="addbtn alt danger" id="pe_borrar" style="flex:1" onclick="borrarPago()">Borrar pago</button>
+        </div>
+      </div>
+    </div>`;
+  peCambio();
+}
+function peDias(b){
+  b.parentNode.querySelectorAll('.dchip').forEach(x=>x.classList.toggle('on', x===b));
+  const inp = document.getElementById('pe_monto'), xdia = num(inp.dataset.xdia);
+  if(xdia>0) inp.value = Math.round(xdia * Number(b.dataset.d));
+  peCambio();
+}
+function peNuevo(){
+  const o = pagoEdit.orig;
+  const d = document.querySelector('#pe_dias .dchip.on');
+  return [revDiaElegido() || o[0], o[1], o[2], d ? Number(d.dataset.d) : o[3], Math.round(num(val('pe_monto')))];
+}
+function peCambio(){
+  const el = document.getElementById('pe_cambio'); if(!el || !pagoEdit) return;
+  const o = pagoEdit.orig, n = peNuevo(), dif = n[4] - o[4];
+  const partes = [];
+  if(n[0]!==o[0]) partes.push(`día ${fechaCorta(o[0])} → ${fechaCorta(n[0])}`);
+  if(n[3]!==o[3]) partes.push(`${o[3]} → ${n[3]} días`);
+  if(n[4]!==o[4]) partes.push(`${fmt(o[4])} → ${fmt(n[4])} (${dif>0?'+':'−'}${fmt(Math.abs(dif))})`);
+  el.innerHTML = partes.length ? `<span style="color:var(--accent-light)">Cambio: ${partes.join(' · ')}</span>` : 'Sin cambios todavía';
+}
+/** Aplica el cambio en la vista (Revisar semana y Capturados hoy) y lo manda a la hoja */
+function aplicarEdicionPago(nuevo){
+  const o = pagoEdit.orig;
+  outbox.push({id: nuevoId(), action:'sueldoEdit', orig: o, nuevo, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox);
+  updateBadge();
+  enviarPendientes();
+  if(revRaw){
+    const i = revRaw.S.indexOf(pagoEdit.ref) >= 0 ? revRaw.S.indexOf(pagoEdit.ref)
+            : revRaw.S.findIndex(x=>String(x[0]).slice(0,10)===o[0] && normNombre(x[1])===o[1] && num(x[4])===o[4]);
+    if(i>=0){ if(nuevo) revRaw.S[i] = nuevo; else revRaw.S.splice(i,1); }
+  }
+  const k = capturasHoy.sueldos.findIndex(it=>it.row===pagoEdit.ref || (it.row && String(it.row[0]).slice(0,10)===o[0] && String(it.row[1]).trim()===o[1] && num(it.row[4])===o[4]));
+  if(k>=0){ if(nuevo){ capturasHoy.sueldos[k].row = nuevo; capturasHoy.sueldos[k].monto = nuevo[4]; } else capturasHoy.sueldos.splice(k,1); }
+  if(nuevo) recordarSueldo(nuevo);
+  cerrarModal();
+  pagoEdit = null;
+  if(vistaActual==='sueldos') renderLista('sueldos');
+  if(vistaActual==='insumos' && insModo==='rev' && revRaw) renderRevision();
+}
+function guardarEdicionPago(){
+  const n = peNuevo(), o = pagoEdit.orig;
+  if(n[4]<=0){ toast('Captura el monto', true); return; }
+  if(n[0]===o[0] && n[3]===o[3] && n[4]===o[4]){ cerrarModal(); return; }
+  aplicarEdicionPago(n);
+  toast('Pago corregido');
+}
+function borrarPago(){
+  const b = document.getElementById('pe_borrar');
+  // Se pide un segundo toque para no borrar por accidente
+  if(!pagoEdit.borrar){ pagoEdit.borrar = true; b.textContent = 'Toca otra vez para borrar'; return; }
+  aplicarEdicionPago(null);
+  toast('Pago borrado');
 }
 
 /* =========================================================
