@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.10.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.12.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -43,6 +43,10 @@ Carnitas App reemplazó una hoja de cálculo manual y una app de terceros como s
 **Cortesías** (v2.9): en Ventas y Pedidos cualquier producto se puede marcar *Cortesía* con motivo opcional. Sale en el ticket en $0 con lo que vale, se registra en `Ventas` con Categoría `Regalo`, Total = lo que vale y el motivo en la columna `Nota`; no suma a la venta, pero la carne regalada sí cuenta para el pedido de carne. El reporte del día muestra cuántas cortesías, cuánto valen y los kg de carne regalada.
 
 **Insumos › Revisar semana** (v2.10): en la pestaña Insumos, junto a *Capturar*, muestra la semana de negocio (vie–jue) día por día: qué insumos y sueldos se capturaron y cuáles faltan contra lo **habitual** (mediana de las últimas 8 semanas con captura). Semanales: Carne, Verdura/Salsa, Frijoles charros, Masa, Tortillas. Por cadencia, con aviso *Toca*: Gas y Desechables (21 días), Renta (30). Sueldos por persona del equipo de las últimas 6 semanas. Lo que falta se captura ahí mismo (o *Pagar a los N*); *No se compró* / *No trabajó* quita el pendiente sin inventar un monto (pestaña `Revision`). También lista las semanas anteriores con huecos y avisa de renglones de Insumos repetidos.
+
+**Combos por temporada** (v2.12): en ⚙ Ajustes › *Combos* armas un paquete con nombre, fecha de inicio y de fin (vacía = siempre) y sus productos; la carne va como Surtido. Mientras lo armas ves el **margen de contribución** en % y en pesos, el ahorro del cliente, el margen de los productos sueltos, el precio para llegar a 50% y cuánto baja si piden Aldilla o Costilla al mismo precio. El precio es el **sugerido** (15% de ahorro, redondeado a $10) o **el tuyo**. *Buscar mejor margen* prueba todas las combinaciones dentro de los rangos que le des y marca la de mejor margen % y la que deja más pesos (con precio máximo opcional). En **Ventas** y **Pedidos** hay pestañas *Venta normal / Combos* (en Pedidos salen los vigentes el día que pasan a recoger); un ticket puede mezclar combos y productos sueltos, el corte se elige al vender (Surtido si no dice, mismo precio) y, si lo suelto ya completa un combo, la app ofrece cobrarlo como combo. En `Ventas` el combo se guarda como sus productos con el precio repartido según su precio normal y la columna nueva `Combo`.
+
+**Costos por producto** (v2.12): costo por kg, pieza o litro de cada producto. *Auto* sale de las últimas 4 semanas completas de Insumos y Ventas (carne, pellet, manteca y cuero ÷ kg que salieron; factor por corte según su precio de compra; masa ÷ 16 gorditas por kilo; tortilla a precio de compra; charros como % de lo que venden). Lo que escribas a mano se usa y no se pisa. Gas, renta, verdura, desechables y sueldos no se reparten.
 
 **Captura de insumos** (v2.10): fuera de Carne la descripción es opcional y se llena sola con la categoría. Masa y Tortillas aceptan kilos (opcional) y Gas los tanques de 20/30 kg (se guarda en kg de gas). Categoría nueva **Frijoles charros**; en Verdura/Salsa se puede decir cuánto de la nota fue para charros y se guardan 2 renglones. En Sueldos el nombre se elige de una lista (los errores de dedo de un solo pago, como "Pefro", no salen).
 
@@ -165,7 +169,7 @@ carnitas-app/
 
 | Pestaña | Columnas |
 |---|---|
-| Ventas | Fecha · Ticket · Categoría · Producto · Modo · Cantidad · Precio unitario · Total · Método de pago |
+| Ventas | Fecha · Ticket · Categoría · Producto · Modo · Cantidad · Precio unitario · Total · Método de pago · Nota · Combo |
 | Insumos | Fecha · Categoría · Producto · Cantidad · Tipo · Precio unitario · Costo total · Proveedor |
 | Gastos | Fecha · Categoría · Descripción · Monto · Proveedor |
 | Sueldos | Fecha · Nombre · Puesto · Días trabajados · Monto pagado |
@@ -176,6 +180,9 @@ carnitas-app/
 | Asuetos | Fecha inicio · Fecha fin · Nombre · Tipo · Impacto estimado (%) · Considerar · Notas · ID · Actualizado · Efecto · Repetir · Fuente · Real (%) · Revisado |
 | Cierres | Fecha · Carne sobrante (kg) · Notas |
 | Revision | Semana · Concepto · Estado (No se compró · No trabajó · Pendiente) · Nota · Fecha |
+| Costos | Producto · Categoría · Unidad · Costo · Fuente · Costo auto · Semanas · Actualizado · Notas |
+| Combos | ID · Nombre · Inicio · Fin · Precio · Precio sugerido · Tipo de precio · Estado · Costo · Margen (%) · Precio normal · Productos · Creado · Actualizado |
+| ComboDetalle | ID combo · Combo · Categoría · Producto · Modo · Cantidad · Precio normal · Costo |
 | Pedidos | Folio · ID · Creado · Actualizado · Estado · Cliente · Teléfono · Fecha recoger · Hora · Tomó · Productos · Detalle · Kg carne · Total · Forma de pago · Abono · Método abono · Fecha abono · Saldo · Método saldo · Fecha entrega · Ticket venta · Notas · Motivo |
 
 ---
@@ -207,6 +214,7 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 
 | Versión | Cambios |
 |---|---|
+| **2.12.0** | **Combos por temporada**: armar a mano con margen en vivo, precio sugerido o propio, vigencia por fechas, borrador / pausar / duplicar · **Buscar mejor margen** entre combinaciones · pestaña *Combos* en Ventas y Pedidos, ticket mixto, corte a elegir al mismo precio y aviso para cobrar como combo · **Costos por producto** automáticos desde Insumos con ajuste manual · servicio: pestañas `Costos`, `Combos`, `ComboDetalle`, columna `Combo` en `Ventas`, acciones `combos` (GET), `guardarCombo` y `guardarCostos` (POST) |
 | **2.10.0** | **Insumos › Revisar semana**: qué se capturó y qué falta por día contra lo habitual, aviso *Toca* para Gas/Desechables/Renta, sueldos por persona, captura y pago ahí mismo, *No se compró* / *No trabajó*, semanas anteriores con huecos y aviso de renglones repetidos · descripción automática y opcional, kilos de masa/tortillas y tanques de gas · categoría **Frijoles charros** y división de la nota de verdura · nombres de Sueldos de una lista · servicio: pestaña `Revision`, `rango` la incluye |
 | **2.9.0** | Pedidos con captura tipo venta (categoría → producto → cantidad, piezas rápidas) · **Qué vendo**: Se vende / Pausada / Ya no por categoría y producto, guardado en `Precios` (`Estado`, `Estado desde`) · **Cortesías** en Ventas y Pedidos (renglón `Regalo` con lo que vale y motivo en la nueva columna `Nota` de `Ventas`), tarjeta de cortesías en el día · servicio: acción `guardarEstados` (POST), carne regalada cuenta en kg semanales |
 | **2.8.0** | **Pedidos** para recoger: captura con catálogo y precios de Ventas, quién lo tomó, pago completo / abono / al recoger con saldo, estados Pendiente → Entregado / No pasó / Cancelado, **aviso 15 min antes** (sonido, vibración, notificación y barra fija), entrega con peso real que se registra en `Ventas` con ticket `PED-####` · corte de caja ajustado por abonos · kilos apartados en Planear la semana · KPIs de % que no pasan, ticket promedio y quién toma más pedidos · `sw.js` mínimo (sin caché) para las notificaciones · servicio: pestaña `Pedidos`, acciones `pedidos` (GET, incluye nombres de Sueldos) y `guardarPedido` (POST, folio con candado, una sola venta por pedido) |

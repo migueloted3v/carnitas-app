@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.10.0
+ * Versión: 2.12.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.10.0';
+const SCRIPT_VERSION = '2.12.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -36,7 +36,9 @@ function tzHoja() {
 // (nunca se mueven ni se borran columnas existentes).
 const HOJAS = {
   // Categoría 'Regalo' = cortesía: Total es lo que vale, no lo que se cobró (no cuenta como venta). Nota = motivo.
-  Ventas:         ['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago','Nota'],
+  // Combo = nombre del combo cuando el renglón es parte de uno: el precio del combo se reparte entre sus
+  // productos según su precio normal (Precio unitario sigue siendo el normal; Total es lo que tocó del combo).
+  Ventas:         ['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago','Nota','Combo'],
   Insumos:        ['Fecha','Categoría','Producto','Cantidad','Tipo','Precio unitario','Costo total','Proveedor'],
   Gastos:         ['Fecha','Categoría','Descripción','Monto','Proveedor'],
   Sueldos:        ['Fecha','Nombre','Puesto','Días trabajados','Monto pagado'],
@@ -61,6 +63,15 @@ const HOJAS = {
   // para que deje de salir como pendiente sin inventar un monto. Semana = viernes de la semana de negocio.
   // Estado: 'No se compró' · 'No trabajó' · 'Pendiente' (deshace). Gana el último renglón de cada semana y concepto.
   Revision:       ['Semana','Concepto','Estado','Nota','Fecha'],
+  // Costo por unidad de cada producto (kg, pieza, litro). Fuente: 'Auto' (calculado de Insumos y Ventas de
+  // las últimas semanas completas) o 'Manual' (lo fijó el dueño y no se pisa). La app reescribe la tabla completa.
+  Costos:         ['Producto','Categoría','Unidad','Costo','Fuente','Costo auto','Semanas','Actualizado','Notas'],
+  // Combos por temporada: un renglón por combo. Vigente si hoy está entre Inicio y Fin (Fin vacío = siempre)
+  // y Estado = 'Activo'. Costo y Margen son los del momento en que se guardó.
+  Combos:         ['ID','Nombre','Inicio','Fin','Precio','Precio sugerido','Tipo de precio','Estado','Costo','Margen (%)',
+                   'Precio normal','Productos','Creado','Actualizado'],
+  // Productos de cada combo (formato largo: un renglón por producto)
+  ComboDetalle:   ['ID combo','Combo','Categoría','Producto','Modo','Cantidad','Precio normal','Costo'],
   Pedidos:        ['Folio','ID','Creado','Actualizado','Estado','Cliente','Teléfono','Fecha recoger','Hora','Tomó',
                    'Productos','Detalle','Kg carne','Total','Forma de pago','Abono','Método abono','Fecha abono',
                    'Saldo','Método saldo','Fecha entrega','Ticket venta','Notas','Motivo']
@@ -113,6 +124,7 @@ function doGet(e) {
       case 'rango':    return responder({ ok: true, datos: porRango(p.desde, p.hasta) });
       case 'ventas':   return responder({ ok: true, filas: ventasPorFechas(p.fechas), perdidas: ventasPorFechas(p.fechas, 'VentasPerdidas') });
       case 'perdidas': return responder({ ok: true, filas: perdidasDesde_(p.desde) });
+      case 'combos':   return responder({ ok: true, combos: leerObjetos_('Combos'), detalle: leerObjetos_('ComboDetalle'), costos: leerObjetos_('Costos') });
       case 'todo':     return responder({ ok: true, version: SCRIPT_VERSION, tz: tzHoja(), datos: leerTodo() });
       default:         return responder({ ok: false, error: 'Acción no reconocida' });
     }
@@ -132,6 +144,8 @@ function doPost(e) {
     if (body.action === 'guardarCotizacion') return responder(guardarCotizacion(body.cot));
     if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
     if (body.action === 'guardarEstados')    return responder(guardarEstados(body.estados));
+    if (body.action === 'guardarCombo')      return responder(guardarCombo(body.combo));
+    if (body.action === 'guardarCostos')     return responder(guardarCostos(body.costos));
     if (body.action === 'guardarAsuetos')    return responder(guardarAsuetos(body.asuetos, body.borrar));
     return responder({ ok: false, error: 'Acción no reconocida' });
   } catch (err) {
@@ -337,6 +351,72 @@ const PED_TEXTO = ['Hora','Teléfono','Detalle'];
  *   a Ventas con el folio como ticket y el pedido queda Entregado. Solo una vez por pedido.
  * ped = { 'ID': ..., 'Cliente': ..., ..., ventas: [[fecha, '', cat, prod, modo, cant, precio, total, método], ...] }
  */
+/* ---------- Combos y costos (v2.12) ---------- */
+
+/** Lee una pestaña como objetos {encabezado: valor}. Fechas como aaaa-mm-dd. */
+function leerObjetos_(nombre) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(nombre);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const enc = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(h => String(h).trim());
+  return sh.getRange(2, 1, sh.getLastRow() - 1, enc.length).getValues()
+    .filter(r => r.some(v => v !== ''))
+    .map(r => {
+      const o = {};
+      enc.forEach((h, i) => { if (h) o[h] = r[i] instanceof Date ? Utilities.formatDate(r[i], tzHoja(), 'yyyy-MM-dd') : r[i]; });
+      return o;
+    });
+}
+
+/**
+ * Guarda un combo (alta o cambio, por ID) y reemplaza sus renglones en ComboDetalle.
+ * combo = {ID, Nombre, Inicio, Fin, Precio, ..., lineas: [{Categoría, Producto, Modo, Cantidad, Precio normal, Costo}]}
+ */
+function guardarCombo(combo) {
+  if (!combo || !combo['ID']) throw new Error('Combo sin ID');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const enc = HOJAS.Combos, sh = asegurarHoja('Combos');
+    const n = Math.max(sh.getLastRow() - 1, 0);
+    const ids = n ? sh.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const fila = ids.indexOf(String(combo['ID']));
+    const datos = Object.assign({}, combo, { 'Actualizado': ahoraTexto_() });
+    const renglon = enc.map(h => datos[h] == null ? '' : datos[h]);
+    const destino = fila >= 0 ? fila + 2 : sh.getLastRow() + 1;
+    ['Inicio', 'Fin'].forEach(h => sh.getRange(destino, enc.indexOf(h) + 1).setNumberFormat('@'));
+    sh.getRange(destino, 1, 1, enc.length).setValues([renglon]);
+
+    // Detalle: se borran los renglones anteriores del combo y se escriben los nuevos
+    const det = asegurarHoja('ComboDetalle'), encD = HOJAS.ComboDetalle;
+    const nd = Math.max(det.getLastRow() - 1, 0);
+    if (nd) {
+      const idsD = det.getRange(2, 1, nd, 1).getValues().map(r => String(r[0]));
+      for (let i = idsD.length - 1; i >= 0; i--) if (idsD[i] === String(combo['ID'])) det.deleteRow(i + 2);
+    }
+    const lineas = (combo.lineas || []).map(l => encD.map(h => h === 'ID combo' ? combo['ID'] : h === 'Combo' ? combo['Nombre'] : (l[h] == null ? '' : l[h])));
+    if (lineas.length) det.getRange(det.getLastRow() + 1, 1, lineas.length, encD.length).setValues(lineas);
+    return { ok: true, id: combo['ID'] };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Reescribe la pestaña Costos completa. costos = [{Producto, Categoría, Unidad, Costo, Fuente, ...}] */
+function guardarCostos(costos) {
+  if (!Array.isArray(costos)) throw new Error('Costos inválidos');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const enc = HOJAS.Costos, sh = asegurarHoja('Costos');
+    if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(sh.getLastColumn(), enc.length)).clearContent();
+    const filas = costos.map(c => enc.map(h => c[h] == null ? '' : c[h]));
+    if (filas.length) sh.getRange(2, 1, filas.length, enc.length).setValues(filas);
+    return { ok: true, filas: filas.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function guardarPedido(ped) {
   if (!ped || !ped['ID']) throw new Error('Pedido sin ID');
   const enc = HOJAS.Pedidos;
