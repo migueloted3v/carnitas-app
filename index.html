@@ -671,6 +671,40 @@
     .cbmini{display:flex}.cbside,.cbres{flex:none;width:100%;position:static}
     .cbreglas{grid-template-columns:1fr 1fr}
   }
+
+  /* ---------- Menú de inicio adaptable (v2.14) ----------
+     Ventas siempre es la principal. Vertical: Ventas a lo ancho y las demás de 2 en 2.
+     Horizontal: 2 renglones, Ventas ocupa los 2 y las demás se reparten en columnas (--cols).
+     acomodarMenu() calcula --cols y la altura disponible para que todo quepa sin desplazarse. */
+  .navgrid{max-width:none;margin:clamp(12px,2vw,24px) 0 0}
+  .navcard{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+  .navcard.main{grid-column:1/-1;flex-direction:row;gap:clamp(14px,2.4vw,26px);border:2px solid var(--accent);font-size:clamp(20px,2.6vw,28px)}
+  .navcard.main .icon-badge{margin:0}
+  .navcard .nvtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .navcard .nvtxt small{font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-weight:500;font-size:clamp(12px,1.3vw,15px);color:var(--muted);letter-spacing:0}
+  .navcard.solo{grid-column:1/-1}
+  @media (orientation:portrait) and (min-height:700px){
+    #view-inicio.ajusta:not(.hidden){display:flex;flex-direction:column;height:var(--menuH)}
+    #view-inicio.ajusta .navgrid{flex:1;min-height:0;grid-template-rows:.8fr;grid-auto-rows:1fr}
+    #view-inicio.ajusta .navcard{padding:10px}
+    .navcard.main .icon-badge{width:clamp(88px,12vw,110px);height:auto}
+  }
+  @media (orientation:landscape){
+    .brandhero{display:none}
+    .navgrid{grid-template-columns:1.15fr repeat(var(--cols,3),minmax(0,1fr));max-width:none;margin-top:0}
+    .navcard.main{grid-column:auto;grid-row:span 2;flex-direction:column}
+    .navcard.main .nvtxt{align-items:center}
+    .navcard.main .icon-badge{width:clamp(96px,11vw,132px);height:auto}
+    .navcard.solo{grid-column:auto}
+  }
+  @media (orientation:landscape) and (min-height:480px){
+    #view-inicio.ajusta:not(.hidden){display:flex;flex-direction:column;height:var(--menuH)}
+    #view-inicio.ajusta .navgrid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+    #view-inicio.ajusta .navcard{padding:10px}
+  }
+  #view-inicio .ver{margin:8px 0 0}
+  .sinred{background:rgba(227,100,20,.14);border:1px solid var(--accent-dark);border-radius:10px;padding:10px 12px;color:var(--accent-light);font-size:14px;line-height:1.4;margin-bottom:12px}
+  .sinred small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -695,15 +729,14 @@
 
   <div id="view-inicio">
     <div class="brandhero"><svg viewBox="50 10 615 668" role="img" aria-label="Carnitas Estilo Clay"><use href="#crest-g"/></svg></div>
-    <div class="navgrid">
-      <button type="button" class="navcard" onclick="irVista('ventas')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas" x="16" y="18" width="48" height="48"/></svg>Ventas</button>
-      <button type="button" class="navcard" onclick="irVista('cotizaciones')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-cotizaciones" x="16" y="18" width="48" height="48"/></svg>Cotizaciones</button>
+    <div class="navgrid" id="navgrid">
+      <button type="button" class="navcard main" onclick="irVista('ventas')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas" x="16" y="18" width="48" height="48"/></svg><span class="nvtxt">Ventas<small>Lo de todos los días</small></span></button>
+      <button type="button" class="navcard" onclick="irVista('pedidos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-pedidos" x="16" y="18" width="48" height="48"/></svg>Pedidos</button>
+      <button type="button" class="navcard" onclick="irVista('dia')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas-semana" x="16" y="18" width="48" height="48"/></svg>Ventas · día y semana</button>
       <button type="button" class="navcard" onclick="irVista('insumos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-insumos" x="16" y="18" width="48" height="48"/></svg>Insumos</button>
       <button type="button" class="navcard" onclick="irVista('gastos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-gastos" x="16" y="18" width="48" height="48"/></svg>Gastos</button>
-      <button type="button" class="navcard" onclick="irVista('sueldos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-sueldos" x="16" y="18" width="48" height="48"/></svg>Sueldos</button>
-      <button type="button" class="navcard" onclick="irVista('dia')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas-semana" x="16" y="18" width="48" height="48"/></svg>Ventas · día y semana</button>
-      <button type="button" class="navcard wide" onclick="irVista('pedidos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-pedidos" x="16" y="18" width="48" height="48"/></svg>Pedidos</button>
-      <button type="button" class="navcard wide" onclick="irVista('asuetos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-asuetos" x="16" y="18" width="48" height="48"/></svg>Planear compra · fechas</button>
+      <button type="button" class="navcard" onclick="irVista('cotizaciones')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-cotizaciones" x="16" y="18" width="48" height="48"/></svg>Cotizaciones</button>
+      <button type="button" class="navcard" onclick="irVista('asuetos')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-asuetos" x="16" y="18" width="48" height="48"/></svg>Planear compra · fechas</button>
     </div>
     <p class="ver" id="verInicio"></p>
   </div>
@@ -1007,7 +1040,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.13.0';
+const APP_VERSION = '2.14.0';
 
 /* =========================================================
    Catálogo
@@ -1305,6 +1338,7 @@ function irVista(v){
   if(v==='combos'){ irCombos(); }
   if(v==='costos'){ renderCostos(); if(servicioListo() && (!costosAuto || Date.now()-num(costosAuto.t) > 6*3600e3)) calcularCostosAuto(true); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
+  if(v==='inicio') acomodarMenu();
   window.scrollTo(0,0);
 }
 /* =========================================================
@@ -1686,6 +1720,22 @@ function convertirCotYa(){
 }
 
 function irInicio(){ irVista('inicio'); }
+/* ---------- Menú de inicio adaptable (v2.14) ---------- */
+function acomodarMenu(){
+  const g = document.getElementById('navgrid'); if(!g) return;
+  const otras = [...g.querySelectorAll('.navcard:not(.main)')];
+  g.style.setProperty('--cols', Math.max(1, Math.ceil(otras.length/2)));
+  // Vertical: si las demás son nones, la última va a lo ancho para no dejar hueco
+  otras.forEach((b,k)=>b.classList.toggle('solo', otras.length%2===1 && k===otras.length-1));
+  const app = document.getElementById('app'), cs = getComputedStyle(app);
+  const disp = window.innerHeight - document.querySelector('header').offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const vi = document.getElementById('view-inicio');
+  vi.style.setProperty('--menuH', Math.floor(disp) + 'px');
+  vi.classList.add('ajusta');
+}
+window.addEventListener('resize', acomodarMenu);
+window.addEventListener('orientationchange', ()=>setTimeout(acomodarMenu, 250));
+
 
 function renderLista(tipo){
   const el = document.getElementById(tipo==='insumos'?'ins_lista':tipo==='gastos'?'ga_lista':'su_lista');
@@ -1912,12 +1962,13 @@ async function irRevision(vie, recargar){
     renderRevision();
   }catch(e){
     if(mia !== revPeticion) return;
-    body.innerHTML = `<div class="msg">No se pudo cargar la semana (${esc(e.message)}).<br><button class="addbtn" style="max-width:220px" onclick="irRevision('${vie}', true)">Reintentar</button></div>`;
+    body.innerHTML = `<div class="sinred" role="status"><b>Sin conexión.</b> No puedo mostrar la semana, pero sí puedes pagar sueldos: se guardan en la tablet y se envían solos al volver la señal.<small>${esc(e.message)}</small></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="addbtn" style="max-width:280px" onclick="revPagarSinRed()">Pagar sueldos sin conexión</button><button class="addbtn alt" style="max-width:200px" onclick="irRevision('${vie}', true)">Reintentar</button></div>`;
   }
 }
 
 /** Lo que se acaba de capturar se suma a la vista sin volver a bajar todo */
-function revAgregar(k, rows){ if(revRaw) revRaw[k] = revRaw[k].concat(rows); if(insModo==='rev' && revSemana && vistaActual==='insumos') renderRevision(); }
+function revAgregar(k, rows){ if(!revRaw) return; revRaw[k] = revRaw[k].concat(rows); if(insModo==='rev' && revSemana && vistaActual==='insumos') renderRevision(); }
 
 /** Compras de un concepto: Insumos y también Gastos (al principio se capturaban ahí) */
 function comprasDe(c){
@@ -2111,7 +2162,7 @@ function renderRevision(){
         <div class="revtab">${head}${semanales.map(filaSem).join('')}</div>
         <div class="revsec">Cada 3–4 semanas · avisa cuando toca</div>
         <div class="revtab">${headCad}${cadencia.map(filaCad).join('')}</div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><div class="revsec" style="flex:1;margin:0 0 6px">Sueldos · equipo de las últimas ${REV_EQUIPO} semanas</div>${eqFaltan.length>1?`<button class="rbtn" style="margin-bottom:6px" onclick="revPagar(null)">Pagar a los ${eqFaltan.length}</button>`:''}</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><div class="revsec" style="flex:1;margin:0 0 6px;display:flex;align-items:center;gap:6px"><svg class="icon icon--sm" aria-hidden="true"><use href="icons/icons.svg#icon-sueldos"/></svg>Sueldos · equipo de las últimas ${REV_EQUIPO} semanas</div>${eqFaltan.length>1?`<button class="rbtn" style="margin-bottom:6px" onclick="revPagar(null)">Pagar a los ${eqFaltan.length}</button>`:''}</div>
         <div class="revtab">${head.replace('Concepto','Persona')}${eqLista.concat(eq.otrosPagados).map(filaPer).join('') || '<div class="revrow"><div class="rn rmut">Sin pagos en las últimas semanas</div></div>'}
           <div class="revrow cad"><div class="rn"><button class="rbtn lnk" onclick="revPagar([])">+ Otra persona</button></div><div class="rl"></div><div class="rh"></div><div class="re">${eq.ocasionales.length?`<span class="rmut" style="font-size:12px">Ocasionales: ${esc(eq.ocasionales.map(p=>p.n).join(', '))}</span>`:''}</div></div>
         </div>
@@ -2230,7 +2281,7 @@ function revPagar(nombres){
           <div class="pchips" id="ri_dias">${diasCaptura(def)}</div>
           <label>Quién y cuánto <span class="opc">(quita a quien no trabajó)</span></label>
           <div id="rp_lista">${filas}</div>
-          <div class="perrow"><span style="width:22px"></span><input type="text" id="rp_otro" placeholder="Otra persona" style="flex:1;min-width:0"><input type="number" id="rp_otro_m" placeholder="Monto" inputmode="decimal" step="any" style="flex:1;min-width:0"></div>
+          <div class="perrow"><span style="width:22px"></span><input type="text" id="rp_otro" placeholder="Otra persona" aria-label="Otra persona" style="flex:1;min-width:0"><div class="pchips" style="margin:0" id="rp_otro_d"><button type="button" class="dchip on" data-d="1" onclick="revDia(this)">1 día</button><button type="button" class="dchip" data-d="2" onclick="revDia(this)">2 días</button></div><input type="number" id="rp_otro_m" placeholder="Monto" aria-label="Monto de otra persona" inputmode="decimal" step="any" style="flex:1;min-width:0"></div>
         </div>
         <button class="addbtn" onclick="revGuardarSueldos(${lista.length})">Guardar pagos</button>
       </div>
@@ -2250,13 +2301,53 @@ function revGuardarSueldos(n){
     rows.push([fecha, ck.dataset.n, ck.dataset.puesto, d ? Number(d.dataset.d) : 1, Math.round(monto)]);
   }
   const otro = normNombre(val('rp_otro')), om = num(val('rp_otro_m'));
-  if(otro){ if(om<=0){ toast(`Captura el monto de ${otro}`, true); return; } rows.push([fecha, otro, 'General', 1, Math.round(om)]); }
+  const od = document.querySelector('#rp_otro_d .dchip.on');
+  if(otro){ if(om<=0){ toast(`Captura el monto de ${otro}`, true); return; } rows.push([fecha, otro, 'General', od ? Number(od.dataset.d) : 1, Math.round(om)]); }
   if(!rows.length){ toast('Marca al menos a una persona', true); return; }
   encolar('Sueldos', rows);
   rows.forEach(r=>{ capturasHoy.sueldos.unshift({label:`${r[1]} (${r[2]||'-'})`, monto: r[4], row: r}); recordarSueldo(r); });
   cerrarModal();
   revAgregar('S', rows);
   toast(rows.length>1 ? `Guardados ${rows.length} pagos` : 'Pago guardado');
+}
+
+/* ---------- Pagar sueldos sin conexión (v2.14) ----------
+   Usa el equipo y el último pago guardados en la tablet (se guardan cada vez que se revisa la semana
+   o se paga). Los pagos se encolan como siempre y se mandan al volver la señal. */
+function revPagarSinRed(){
+  const ult = leerJSON('carnitas_ult_sueldo', {});
+  const limite = sumarDias(revSemana, -7*REV_EQUIPO);
+  const vistos = new Set(), lista = [];
+  leerJSON('carnitas_equipo', []).concat(Object.keys(ult)).forEach(n=>{
+    const k = String(n).trim().toLowerCase(), u = ult[k];
+    if(!k || vistos.has(k) || !u || !u.d || u.d < limite) return;
+    vistos.add(k);
+    lista.push({n: normNombre(n), puesto: u.puesto, ult: u});
+  });
+  lista.forEach(p=>{ if(p.n===p.n.toLowerCase()) p.n = p.n.replace(/(^|\s)\S/g, c=>c.toUpperCase()); });
+  const def = revDiaDefault('dom');
+  const filas = lista.map((p,k)=>`<div class="perrow">
+      <input type="checkbox" id="rp_ck${k}" data-n="${esc(p.n)}" data-puesto="${esc(p.puesto||'General')}" checked aria-label="Pagar a ${esc(p.n)}">
+      <span class="pn">${esc(p.n)}</span>
+      <div class="pchips" style="margin:0" id="rp_d${k}">${[1,2].map(d=>`<button type="button" class="dchip${Math.round(p.ult.dias||1)===d?' on':''}" data-d="${d}" onclick="revDiasPago(this,${k})">${d} día${d>1?'s':''}</button>`).join('')}</div>
+      <input type="number" id="rp_m${k}" value="${p.ult.monto||''}" data-xdia="${p.ult.dias ? p.ult.monto/p.ult.dias : ''}" placeholder="Monto" inputmode="decimal" step="any" aria-label="Monto de ${esc(p.n)}">
+    </div><p class="hint" style="margin:-4px 0 4px 30px">Último pago: ${fechaCorta(p.ult.d)} · ${p.ult.dias} día${p.ult.dias==1?'':'s'} · ${fmt(p.ult.monto)}</p>`).join('');
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Pagar sueldos sin conexión</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="sinred" style="margin-top:10px">Se guardan en la tablet y se envían solos al volver la señal.</div>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <label>¿Qué día se pagó?</label>
+          <div class="pchips" id="ri_dias">${diasCaptura(def)}</div>
+          <label>Quién y cuánto <span class="opc">(quita a quien no trabajó)</span></label>
+          <div id="rp_lista">${filas || '<p class="hint">No hay equipo guardado en esta tablet todavía; captura a cada persona abajo.</p>'}</div>
+          <div class="perrow"><span style="width:22px"></span><input type="text" id="rp_otro" placeholder="Otra persona" aria-label="Otra persona" style="flex:1;min-width:0"><div class="pchips" style="margin:0" id="rp_otro_d"><button type="button" class="dchip on" data-d="1" onclick="revDia(this)">1 día</button><button type="button" class="dchip" data-d="2" onclick="revDia(this)">2 días</button></div><input type="number" id="rp_otro_m" placeholder="Monto" aria-label="Monto de otra persona" inputmode="decimal" step="any" style="flex:1;min-width:0"></div>
+        </div>
+        <button class="addbtn" onclick="revGuardarSueldos(${lista.length})">Guardar pagos</button>
+      </div>
+    </div>`;
 }
 
 /* ---------- Sueldos: recordar el último pago y modificar un pago (v2.13) ---------- */
@@ -5158,6 +5249,7 @@ setInterval(()=>{ if(outbox.length) enviarPendientes(); }, 60000);
 
 window.addEventListener('load', ()=>{
   document.getElementById('verInicio').textContent = `v${APP_VERSION}`;
+  acomodarMenu();
   renderChips(); renderGrid(); renderTicket(); updateBadge();
   renderVentaTabs();
   if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); cargarCombos(true); }
