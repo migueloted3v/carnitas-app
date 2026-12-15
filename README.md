@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.14.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.15.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -178,7 +178,8 @@ carnitas-app/
 | Cuenta | Campo · Valor (CLABE, beneficiario, institución, celular) |
 | Cotizaciones | Un renglón por cotización (folio, cliente, evento, importes, pagos y estado) |
 | Asuetos | Fecha inicio · Fecha fin · Nombre · Tipo · Impacto estimado (%) · Considerar · Notas · ID · Actualizado · Efecto · Repetir · Fuente · Real (%) · Revisado |
-| Cierres | Fecha · Carne sobrante (kg) · Notas |
+| Cierres | Fecha · Carne sobrante (kg) · Notas (el cierre del domingo escribe aquí las carnitas que se guardan) |
+| CierreDia | Fecha · Producto · Unidad · Preparado · Vendido · Se usa o se guarda · Equipo · Se regaló · Merma · Notas · ID · Actualizado |
 | Revision | Semana · Concepto · Estado (No se compró · No trabajó · Pendiente) · Nota · Fecha |
 | Costos | Producto · Categoría · Unidad · Costo · Fuente · Costo auto · Semanas · Actualizado · Notas |
 | Combos | ID · Nombre · Inicio · Fin · Precio · Precio sugerido · Tipo de precio · Estado · Costo · Margen (%) · Precio normal · Productos · Creado · Actualizado |
@@ -215,6 +216,8 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 | Versión | Cambios |
 |---|---|
 | **2.13.0** | **Sueldos**: ✎ *Modificar* y *Borrar pago* en Revisar semana y en "Capturados hoy" (corrige el mismo renglón de la hoja, sin duplicar) · al pagar, días y monto vienen con el último pago de cada quien y el monto se ajusta por día · servicio: acción `editarSueldo` (POST) |
+| **2.14.1** | Costos por producto: la **tortilla** ya no se calcula dividiendo la compra entre los kilos vendidos (casi toda se da con la carne y salía en ~$117/kg); ahora usa el precio de compra por kilo cuando capturas los kilos, o tu costo manual · **charros** solo con semanas donde se capturó la categoría Frijoles charros (mín. 2) · se recalculan los costos guardados en la tablet |
+| **2.15.0** | **Cierre del día** (Ventas · día y semana › *Cerrar el día*, y aviso en Inicio sáb/dom desde las 5 pm): por charros, gordas, durito botanero y crakelyn, tortilla, tortilla para taco y carnitas solo pregunta lo que sobró y a dónde fue (*se usa mañana* / *se guarda* el domingo, *comida del equipo*, *se tiró*; las gordas *se regalan*). Lo preparado sale de los litros, la masa (16 gordas/kg) o los kilos comprados; lo vendido, de Ventas (vaso de charros = 234 ml). Si no cuadra lo marca *sin registrar* · **Tacos de cortesía**: 1 por cada venta de más de $50, con su costo (tortilla + ½ carne de un taco) · **Costos**: columna *Merma* y el costo automático de charros, gordas, durito y tortilla la incluye · **Planear compra**: cuánto preparar sábado y domingo (mediana de los últimos 4 + 10%) · servicio: pestaña `CierreDia`, acciones `cierres` (GET) y `guardarCierreDia` (POST) |
 | **2.14.0** | **Menú de inicio adaptable**: Ventas siempre como opción principal (en horizontal ocupa 2 renglones, en vertical va a lo ancho), las demás se reacomodan solas según cuántas haya y todo cabe sin desplazarse · se quita **Sueldos** del menú (se paga en Insumos › Revisar semana) · Revisar semana sin conexión: botón *Pagar sueldos sin conexión* con el equipo y último pago guardados en la tablet (se encolan) · "+ Otra persona" con 1 o 2 días |
 | **2.12.0** | **Combos por temporada**: armar a mano con margen en vivo, precio sugerido o propio, vigencia por fechas, borrador / pausar / duplicar · **Buscar mejor margen** entre combinaciones · pestaña *Combos* en Ventas y Pedidos, ticket mixto, corte a elegir al mismo precio y aviso para cobrar como combo · **Costos por producto** automáticos desde Insumos con ajuste manual · servicio: pestañas `Costos`, `Combos`, `ComboDetalle`, columna `Combo` en `Ventas`, acciones `combos` (GET), `guardarCombo` y `guardarCostos` (POST) |
 | **2.10.0** | **Insumos › Revisar semana**: qué se capturó y qué falta por día contra lo habitual, aviso *Toca* para Gas/Desechables/Renta, sueldos por persona, captura y pago ahí mismo, *No se compró* / *No trabajó*, semanas anteriores con huecos y aviso de renglones repetidos · descripción automática y opcional, kilos de masa/tortillas y tanques de gas · categoría **Frijoles charros** y división de la nota de verdura · nombres de Sueldos de una lista · servicio: pestaña `Revision`, `rango` la incluye |

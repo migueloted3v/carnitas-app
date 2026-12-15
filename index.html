@@ -705,6 +705,67 @@
   #view-inicio .ver{margin:8px 0 0}
   .sinred{background:rgba(227,100,20,.14);border:1px solid var(--accent-dark);border-radius:10px;padding:10px 12px;color:var(--accent-light);font-size:14px;line-height:1.4;margin-bottom:12px}
   .sinred small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+  /* ---------- Cierre del día (v2.15) ---------- */
+  .cdias{max-width:640px;margin:0 auto 12px;align-items:center;gap:4px}
+  .cdias button{font-size:14px;padding:10px 8px}
+  .cdias .cotra{margin:0;padding:0 8px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .cdias .cotra input{width:132px;padding:6px;font-size:12px}
+  .cwrap{display:flex;gap:18px;align-items:flex-start}
+  .cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .cside{width:330px;flex:none;display:flex;flex-direction:column;gap:12px;position:sticky;top:76px}
+  .cinfo{background:#1E3550;border:1px solid #3F6E8C;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:#D6E6F2}
+  .crow{display:grid;grid-template-columns:minmax(0,1fr) 108px 108px 108px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px}
+  .crow.chead{background:none;border:0;padding:0 14px;font-size:12px;color:var(--muted);font-weight:600}
+  .crow.chead .l1{color:#7FBCE0}.crow.chead .lm{color:#F08A7E}
+  .cinf{min-width:0;display:flex;flex-direction:column;gap:6px}
+  .ct{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .ct b{font-size:17px;font-weight:600;white-space:nowrap}
+  .ct small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg)}
+  .cbar i{display:block;height:100%}
+  .cbarw:empty{display:none}
+  .cline{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cline .cv{color:var(--accent-light)}
+  .cq.ok{color:var(--good)}.cq.warn{color:var(--accent-light);font-weight:700}
+  .cent{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;color:var(--text)}
+  .cent input{width:64px;padding:5px 6px;text-align:right;font-size:14px}
+  .cin{margin:0;display:flex;flex-direction:column;gap:3px}
+  .cin span{display:none;font-size:12px;color:var(--muted)}
+  .cin input{width:100%;height:46px;padding:0 10px;text-align:right;font-size:17px;font-weight:600;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text)}
+  .cin.usa input{border-color:#3F6E8C}.cin.usa span{color:#7FBCE0}
+  .cin.reg input{border-color:var(--accent-dark)}.cin.reg span{color:var(--accent-light);font-weight:700}
+  .cin.mer input{border-color:#8C3F38}.cin.mer span{color:#F08A7E}
+  .crow .cin.reg::before{content:'Se regaló';font-size:11px;color:var(--accent-light);font-weight:700}
+  .cley{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);padding:2px 14px}
+  .cley span{display:flex;align-items:center;gap:6px}.cley i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .cnot{margin:4px 0 0}
+  .cbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.45;color:var(--muted)}
+  .cbox p{margin:0}.cbox b{color:var(--text)}
+  .cbox.mer{background:#3A2A1E;border-color:var(--accent-dark);color:#E8D9C8}
+  .cbox .ck{font-size:12px;color:var(--accent-light);font-weight:700;letter-spacing:.04em}
+  .cbox .ck.usa{color:#7FBCE0}
+  .cbox .cvv{font-size:34px;font-weight:700;color:var(--text);margin:2px 0}
+  .cpasa{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:8px 0;font-size:14px;color:var(--text)}
+  .cgu{height:56px;font-size:18px;font-weight:700;border-radius:14px;margin-top:0}
+  .cdia{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--accent-dark);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .cdia span{flex:1;min-width:0}.cdia small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .cdia .addbtn{width:auto;margin:0;padding:10px 18px;white-space:nowrap}
+  .cbtns{display:flex;gap:8px;margin:8px 0 10px}
+  .ptab{width:100%;border-collapse:collapse;font-size:13px}
+  .ptab th,.ptab td{padding:6px 4px;border-bottom:1px solid var(--border);text-align:left}
+  .ptab .num{text-align:right}.ptab small{display:block;color:var(--muted);font-size:11px}
+  #cierreAviso{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;margin:0 0 10px}
+  #cierreAviso.hidden{display:none}
+  @media (max-width:980px), (orientation:portrait){
+    .cwrap{flex-direction:column;align-items:stretch}
+    .cside{width:auto;position:static}
+    .crow{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .crow .cinf{grid-column:1/-1}
+    .crow.chead{display:none}
+    .cin span{display:block}
+    .crow .cin.reg::before{content:none}
+  }
 </style>
 </head>
 <body>
@@ -728,6 +789,7 @@
   <div id="pdAviso" class="pdaviso hidden" role="alert"></div>
 
   <div id="view-inicio">
+    <button type="button" id="cierreAviso" class="sinred hidden" onclick="abrirCierre(hoy())"><b>Falta el cierre de hoy.</b> Toca aquí para capturar lo que sobró de charros, gordas, durito, tortillas y carnitas.</button>
     <div class="brandhero"><svg viewBox="50 10 615 668" role="img" aria-label="Carnitas Estilo Clay"><use href="#crest-g"/></svg></div>
     <div class="navgrid" id="navgrid">
       <button type="button" class="navcard main" onclick="irVista('ventas')"><svg class="icon-badge" viewBox="0 0 80 88" aria-hidden="true"><use href="icons/icons.svg#icon-badge"/><use href="icons/icons.svg#icon-ventas" x="16" y="18" width="48" height="48"/></svg><span class="nvtxt">Ventas<small>Lo de todos los días</small></span></button>
@@ -1035,12 +1097,14 @@
 
   <div id="view-asuetos" class="hidden"><div id="asuBody"></div></div>
 
+  <div id="view-cierre" class="hidden"><div id="cierreBody"></div></div>
+
 </div>
 
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.14.0';
+const APP_VERSION = '2.15.0';
 
 /* =========================================================
    Catálogo
@@ -1101,12 +1165,13 @@ const TITULOS = {
   pedidos:['Pedidos','Apartados para recoger · se cobran al entregar'],
   catalogo:['Qué vendo','Ajustes · categorías y productos que salen en Ventas y Pedidos'],
   combos:['Combos','Ajustes · arma paquetes por temporada y ve su margen'],
-  costos:['Costos por producto','Ajustes · lo que te cuesta cada producto, para el margen']
+  costos:['Costos por producto','Ajustes · lo que te cuesta cada producto, para el margen'],
+  cierre:['Cierre del día','Lo que sobró y a dónde fue']
 };
 
 /* Ícono de cada módulo (símbolos de icons/icons.svg) */
 const SPRITE = 'icons/icons.svg';
-const ICONOS = {ventas:'icon-ventas', cotizaciones:'icon-cotizaciones', insumos:'icon-insumos', gastos:'icon-gastos', sueldos:'icon-sueldos', dia:'icon-ventas-semana', asuetos:'icon-asuetos', pedidos:'icon-pedidos'};
+const ICONOS = {ventas:'icon-ventas', cotizaciones:'icon-cotizaciones', insumos:'icon-insumos', gastos:'icon-gastos', sueldos:'icon-sueldos', dia:'icon-ventas-semana', asuetos:'icon-asuetos', pedidos:'icon-pedidos', cierre:'icon-ventas-semana'};
 
 const TIMEOUT_MS = 15000;
 
@@ -1243,6 +1308,7 @@ async function enviarPendientes(){
         else if(item.action==='sueldoEdit') await apiPost({action:'editarSueldo', id: item.id, orig: item.orig, nuevo: item.nuevo});
         else if(item.action==='combo') await apiPost({action:'guardarCombo', combo: item.combo});
         else if(item.action==='costos') await apiPost({action:'guardarCostos', costos: item.costos});
+        else if(item.action==='cierreDia') await apiPost({action:'guardarCierreDia', fecha: item.fecha, filas: item.filas, carne: item.carne});
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
         outbox.shift();
         guardarJSON('carnitas_outbox', outbox);
@@ -1273,11 +1339,15 @@ async function enviarPendientes(){
           toast('Actualiza el servicio de Apps Script a la versión 2.12 para guardar combos y costos en la hoja', true);
           break;
         }
+        if(item.action==='cierreDia' && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.15 para guardar el cierre del día en la hoja', true);
+          break;
+        }
         if(item.action==='pedido' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.8 para guardar pedidos en la hoja', true);
           break;
         }
-        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID|Combo sin ID|Costos inválidos/.test(msg)){
+        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID|Combo sin ID|Costos inválidos|Cierre sin/.test(msg)){
           // Error permanente: se aparta para no bloquear lo demás
           const fallidos = leerJSON('carnitas_fallidos', []);
           fallidos.push(Object.assign({error: msg}, item));
@@ -1318,7 +1388,7 @@ async function enviarAhora(){
 function irVista(v){
   vistaActual = v;
   capturaPedido = false;
-  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos','catalogo','combos','costos'].forEach(id=>{
+  ['inicio','ventas','cotizaciones','insumos','gastos','sueldos','dia','asuetos','pedidos','catalogo','combos','costos','cierre'].forEach(id=>{
     document.getElementById('view-'+id).classList.toggle('hidden', id!==v);
   });
   document.getElementById('backbtn').classList.toggle('hidden', v==='inicio');
@@ -1338,7 +1408,8 @@ function irVista(v){
   if(v==='combos'){ irCombos(); }
   if(v==='costos'){ renderCostos(); if(servicioListo() && (!costosAuto || Date.now()-num(costosAuto.t) > 6*3600e3)) calcularCostosAuto(true); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
-  if(v==='inicio') acomodarMenu();
+  if(v==='cierre'){ irCierre(); }
+  if(v==='inicio'){ avisoCierre(); acomodarMenu(); }
   window.scrollTo(0,0);
 }
 /* =========================================================
@@ -3318,7 +3389,7 @@ function renderDia(filasDia, filasAnt, nPend, perd){
   const payBar = pagos.map(([p,v])=>`<span style="width:${(v/r.total*100).toFixed(1)}%;background:${colores[p]||'#AEB8C9'}" title="${esc(p)}"></span>`).join('');
   const payList = pagos.map(([p,v])=>`<div class="brow"><span style="width:10px;height:10px;border-radius:3px;background:${colores[p]||'#AEB8C9'}"></span><span style="flex:1">${esc(p)}</span><span>${fmt(v)} · ${Math.round(v/r.total*100)}%</span></div>`).join('');
 
-  body.innerHTML = `
+  body.innerHTML = `${htmlCierreDia(diaActual)}
     <div class="kpis">
       <div class="kpi main"><p class="l">Venta total</p><p class="v">${fmt(r.total)}</p>${delta}</div>
       <div class="kpi"><p class="l">Tickets</p><p class="v">${r.tickets}</p></div>
@@ -3651,10 +3722,8 @@ function renderPlan(){
   const tabs = `<div class="seg plantabs">${[['plan','Planear semana'],['cal','Calendario'],['hist','Histórico']].map(([k,t])=>`<button class="${planTab===k?'on':''}" onclick="cambiarPlanTab('${k}')">${t}</button>`).join('')}</div>`;
   const aviso = !servicioListo() && !semanal ? `<div class="msg">Configura el servicio en <b>Ajustes</b> para planear la semana.</div>` : '';
   body.innerHTML = tabs + (aviso || (planTab==='cal' ? htmlCalendario(M) : planTab==='hist' ? htmlHistorico(M) : htmlPlan(M)));
-  if(planTab==='plan') document.getElementById('cierre_fecha') && (document.getElementById('cierre_fecha').value = domingoCierre());
 }
 
-function domingoCierre(){ const h = hoy(), w = diaSem(h); return w===0 ? h : sumarDias(h, -w); }
 
 function htmlRevisar(M){
   if(!M.revisar.length) return '';
@@ -3671,7 +3740,8 @@ function htmlPlan(M){
   const as = S.asuetos;
   const etiqueta = as.length ? as.map(a=>chipEfecto(a, a.nombre)).join(' ') : '<span class="mut">Fin de semana normal</span>';
   const yoy = S.yoy;
-  const pend = outbox.filter(i=>i.sheet==='Cierres').flatMap(i=>i.rows).filter(r=>semanaDe(String(r[0]).slice(0,10))===vie).reduce((t,r)=>t+num(r[1]),0);
+  const pend = outbox.filter(i=>i.sheet==='Cierres').flatMap(i=>i.rows).filter(r=>semanaDe(String(r[0]).slice(0,10))===vie).reduce((t,r)=>t+num(r[1]),0)
+    + outbox.filter(i=>i.action==='cierreDia' && i.carne && semanaDe(i.fecha)===vie).reduce((t,i)=>t+num(i.carne.kg),0);
   const sobr = (S.real && S.real.sobranteKg || 0) + pend;
   const pedSem = kgPedidosSemana(vie);
   const proximas = M.futuras.map(f=>`<tr class="${f.asuetos.length?'asu':''} ${f.semana===vie?'sel':''}" onclick="planSem='${f.semana}';renderPlan()">
@@ -3711,12 +3781,7 @@ function htmlPlan(M){
     </div>
     <div class="asugrid">
       <div class="dcard"><h4>Cómo se calcula</h4>${pasos}${otras ? `<h4 style="margin-top:14px">Impacto de la fecha</h4><div class="why">${otras}</div>` : ''}</div>
-      <div class="dcard"><h4>Cierre del fin de semana</h4>
-        <label>Domingo</label><input type="date" id="cierre_fecha">
-        <label>Carne cocida que sobró (kg)</label><input type="number" id="cierre_kg" inputmode="decimal" step="any" placeholder="Ej. 4.5">
-        <label>Notas</label><input type="text" id="cierre_notas" placeholder="Ej. Sobró maciza, faltó costilla">
-        <button class="addbtn" onclick="guardarCierre()">Guardar cierre</button>
-        <p class="hint">${sobr>0 ? `Esta semana llevas ${sobr.toFixed(1)} kg sobrantes registrados.` : 'Las ventas perdidas por falta de carne ya se capturan en Ventas.'} Con este dato el pedido se corrige solo y el próximo año sabrás cómo te fue.</p></div>
+      ${htmlPrepSemana(sobr)}
     </div>
     <div class="dcard" style="margin-top:10px"><h4>Próximas semanas</h4>
       <div class="tablawrap"><table class="ptabla"><thead><tr><th>Semana</th><th>Fecha que la mueve</th><th class="num">Venta</th><th class="num cv">Carne vendida</th><th class="num">Pedido crudo</th><th class="num yy">Compraste hace un año</th></tr></thead><tbody>${proximas}</tbody></table></div>
@@ -3777,17 +3842,6 @@ async function revisarAsueto(id, eleccion, realPct){
     toast(eleccion==='Real' ? (cambios.length>1 ? 'Listo: la próxima vez se usa ' + pctNum(realPct) : 'Guardado: se usará al precargar el próximo año') : 'Se mantiene tu número');
     renderPlan();
   }catch(e){ toast('No se guardó: ' + msgError(e), true); }
-}
-
-function guardarCierre(){
-  const f = val('cierre_fecha'), kg = val('cierre_kg');
-  if(!f){ toast('Elige el domingo del cierre', true); return; }
-  if(kg===''){ toast('Escribe cuántos kilos sobraron (0 si no sobró)', true); return; }
-  if(num(kg) < 0 || num(kg) > 200){ toast('Revisa los kilos', true); return; }
-  encolar('Cierres', [[`${f} 20:00:00`, num(kg), val('cierre_notas').trim()]]);
-  if(semanal){ const s = semanal.semanas.find(x=>x.semana===semanaDe(f)); if(s){ s.sobranteKg = (s.sobranteKg||0) + num(kg); s.cierres = (s.cierres||0)+1; guardarJSON('carnitas_semanal', semanal); } }
-  toast('Cierre guardado');
-  renderPlan();
 }
 
 let efectoSel = 'Baja', repetirSel = 'No';
@@ -4580,7 +4634,9 @@ const CB_REDONDEO = 10;            // el precio sugerido se redondea a múltiplo
 const MARGEN_MIN = 35, MARGEN_OBJ = 50;   // metas de margen (las mismas de cotizaciones)
 const COSTO_SEMANAS = 4;           // semanas completas para el costo automático
 const COSTO_HIST = 12;             // semanas hacia atrás donde se buscan
+const TORTILLA_VENTA_KG = 24; // precio por kilo de la tortilla que se vende (la de taco cuesta 28 y se regala)
 const GORDITAS_POR_KG_MASA = 16;
+const LITROS_CHARROS_SEMANA = 15;  // 9 L el sábado + ~6 L el domingo (Miguel, dic 2026)
 // Insumos de Carne que cuentan para el costo del kilo vendido (sin chicharrón)
 const CARNE_INSUMOS_COSTO = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete','Pellet','Manteca','Cuero'];
 const CARNE_CORTES_COMPRA = ['Pierna','Nuca','Aldilla','Costilla','Buche','Maciza','Chamorro','Codillo','Cachete'];
@@ -4589,7 +4645,7 @@ const CORTE_COMPRA = {Pierna:'Pierna', Maciza:'Pierna', Nuca:'Nuca', Aldilla:'Al
 
 let combos = leerJSON('carnitas_combos', []);
 let costosCfg = leerJSON('carnitas_costos', {});          // {Producto: {costo, fuente:'Manual'}}
-let costosAuto = leerJSON('carnitas_costos_auto', null);  // {t, semanas:[vie], prod:{P:{costo, nota}}, factor:{P:f}}
+let costosAuto = leerJSON('carnitas_costos_auto2', null);  // {t, semanas:[vie], prod:{P:{costo, nota}}, factor:{P:f}}
 let cb = null;                     // combo abierto en el editor
 let cbModo = 'mano', cbVer = 'lista', cbAgregar = null;   // cbAgregar = {cat, prod} mientras eliges cantidad
 let cbCand = [], cbReglas = {ahorro: CB_AHORRO, redondeo: CB_REDONDEO, min: MARGEN_MIN, max: ''}, cbRes = null, cbOrden = 'pct';
@@ -4772,14 +4828,39 @@ async function calcularCostosAuto(silencio){
     if(T.masaKg>0){ gord = T.masaKgCosto/T.masaKg/GORDITAS_POR_KG_MASA; gNota = `Masa a ${fmt(T.masaKgCosto/T.masaKg)}/kg ÷ ${GORDITAS_POR_KG_MASA} gorditas`; }
     else if(T.gord>0 && T.masa>0){ gord = T.masa/T.gord; gNota = `Masa ÷ gorditas vendidas (${sTxt})`; }
     if(gord!=null){ prod['Gorda normal'] = {costo: gord, nota: gNota}; prod['Gorda rellena'] = {costo: gord, nota: 'Solo la masa: súmale el relleno a mano'}; }
-    if(T.tortKg>0) prod['Tortilla'] = {costo: T.tortKgCosto/T.tortKg, nota: 'Precio de compra por kilo'};
-    else if(T.tortVend>0 && T.tort>0) prod['Tortilla'] = {costo: T.tort/T.tortVend, nota: `Compra ÷ kg vendidos (${sTxt})`};
-    if(T.charVenta>0 && T.char>0){
-      const ratio = T.char/T.charVenta;
-      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: precioDe(p)*ratio, nota: `Insumos de charros = ${Math.round(ratio*100)}% de lo que venden`});
+    // Tortilla: solo con compras que traen kilos. Dividir la compra entre los kilos VENDIDOS no sirve:
+    // casi toda la tortilla se da con la carne y solo se venden 1–3 kg por semana (daba ~$117/kg).
+    // Las compras con kilos mezclan tortilla de venta ($24/kg) y la de taco con aluminio ($28/kg, para el taco de bienvenida),
+    // así que el promedio sale alto. Para el producto Tortilla se usa el precio de la de venta que dio Miguel (dic 2026).
+    prod['Tortilla'] = {costo: TORTILLA_VENTA_KG, nota: `Precio de compra de la tortilla de venta (${fmt(TORTILLA_VENTA_KG)}/kg). Si sube, ponlo a mano`};
+    // Charros: solo semanas donde se capturó la categoría Frijoles charros (antes iba dentro de Verdura y no se puede separar)
+    // Charros: gasto de la categoría Frijoles charros ÷ litros que se hacen por semana (9 L sábado + ~6 L domingo).
+    // Solo semanas con la categoría capturada (antes iba dentro de Verdura y no se puede separar).
+    const conChar = Object.keys(sem).filter(v=>sem[v].char>0);
+    if(conChar.length>=1){
+      const gasto = conChar.reduce((a,v)=>a+sem[v].char, 0)/conChar.length, porL = gasto/LITROS_CHARROS_SEMANA, pL = precioDe('Litro');
+      CATS['Frijoles charros'].productos.forEach(p=>prod[p] = {costo: porL*(pL>0 ? precioDe(p)/pL : 1), nota: `Gasto de charros ${fmt(gasto)}/semana ÷ ${LITROS_CHARROS_SEMANA} L (${conChar.length} semana${conChar.length>1?'s':''} capturada${conChar.length>1?'s':''})${p!=='Litro'?'; proporcional al precio del litro':''}`});
     }
-    costosAuto = {t: Date.now(), semanas, prod, factor};
-    guardarJSON('carnitas_costos_auto', costosAuto);
+    // Taco de cortesía: su tortilla + la mitad de la carne de un taco normal (lleva menos carne). Necesita el costo del Taco.
+    const mTaco = costosCfg['Taco'] && costosCfg['Taco'].fuente==='Manual' ? num(costosCfg['Taco'].costo) : 0;
+    const tortT = TORTILLA_POR_TACO_G/1000*TORTILLA_TACO_KG;
+    if(mTaco>0) prod['Taco de cortesía'] = {costo: tortT + Math.max(0, mTaco - tortT)/2, nota: `${TORTILLA_POR_TACO_G} g de tortilla para taco + la mitad de la carne de un taco normal`};
+    // Merma medida en los cierres del día: el costo se reparte entre lo que sí se vendió
+    const merma = {};
+    await cargarCierres();
+    const C = todosCierres().filter(r=>{ const d = String(r['Fecha']).slice(0,10); return d>=desde && d<=hasta; });
+    Object.keys(CIERRE_A_COSTOS).forEach(k=>{
+      const rs = C.filter(r=>r['Producto']===k && num(r['Preparado'])>0);
+      if(rs.length<2) return;
+      const prep = rs.reduce((a,r)=>a+num(r['Preparado']),0), perd = rs.reduce((a,r)=>a+num(r['Equipo'])+num(r['Se regaló'])+num(r['Merma']),0);
+      const pct = Math.min(0.6, perd/prep);
+      CIERRE_A_COSTOS[k].forEach(pp=>{
+        merma[pp] = pct;
+        if(prod[pp] && pct>0){ prod[pp] = {costo: prod[pp].costo/(1-pct), nota: `${prod[pp].nota} · + merma ${pct1(pct*100)} (${rs.length} cierres)`}; }
+      });
+    });
+    costosAuto = {t: Date.now(), semanas, prod, factor, merma};
+    guardarJSON('carnitas_costos_auto2', costosAuto);
     if(vistaActual==='costos') renderCostos();
     if(vistaActual==='combos') renderCombos();
     if(!silencio) toast(`Costos calculados con ${sTxt}`);
@@ -4788,7 +4869,7 @@ async function calcularCostosAuto(silencio){
 }
 
 /* ---------- Pantalla Costos por producto ---------- */
-function productosCosteables(){ return Object.keys(CATS).flatMap(c=>CATS[c].productos.filter(p=>estadoDe(p)!=='Ya no').map(p=>({c, p}))); }
+function productosCosteables(){ return Object.keys(CATS).flatMap(c=>CATS[c].productos.filter(p=>estadoDe(p)!=='Ya no').map(p=>({c, p}))).concat([{c:'Cortesías', p:'Taco de cortesía'}]); }
 function renderCostos(){
   const el = document.getElementById('cs_body');
   const A = costosAuto;
@@ -4797,9 +4878,10 @@ function renderCostos(){
   productosCosteables().forEach(({c,p})=>{
     const a = A && A.prod && A.prod[p], m = costosCfg[p] && costosCfg[p].fuente==='Manual' ? costosCfg[p].costo : '';
     const usa = costoUnit(p), pr = precioDe(p), mg = usa!=null && pr>0 ? (pr-usa)/pr*100 : null;
-    if(c!==catAnt){ filas += `<tr class="cscat"><th colspan="6" scope="colgroup">${esc(c)}</th></tr>`; catAnt = c; }
-    filas += `<tr><th scope="row">${esc(p)}<small>${a ? esc(a.nota) : 'Sin cálculo automático: ponlo a mano'}</small></th>
-      <td>${unidadDe(p)}</td><td>${a ? fmt2(a.costo) : '—'}</td>
+    if(c!==catAnt){ filas += `<tr class="cscat"><th colspan="7" scope="colgroup">${esc(c)}</th></tr>`; catAnt = c; }
+    const mp = A && A.merma ? A.merma[p] : null;
+    filas += `<tr><th scope="row">${esc(p)}<small>${a ? esc(a.nota) : p==='Taco de cortesía' ? 'Pon el costo del Taco y se calcula solo (tortilla + la mitad de la carne), o pon aquí el tuyo' : p==='Tortilla' ? 'Captura los kilos cuando compres tortilla (Insumos › Tortillas) o pon aquí lo que te cuesta el kilo' : CATS['Frijoles charros'].productos.includes(p) ? 'Faltan semanas con Frijoles charros capturado en Insumos: ponlo a mano' : 'Sin cálculo automático: ponlo a mano'}</small></th>
+      <td>${unidadDe(p)}</td><td>${a ? fmt2(a.costo) : '—'}</td><td>${mp!=null ? pct1(mp*100) : '—'}</td>
       <td><input type="number" inputmode="decimal" step="any" min="0" class="csin" data-p="${esc(p)}" value="${m===''?'':m}" placeholder="${a ? 'Auto' : 'Ej. 15'}" aria-label="Costo manual de ${esc(p)}" oninput="csVista()"></td>
       <td class="csusa" data-p="${esc(p)}">${usa!=null ? fmt2(usa) : '<span class="falta">Falta</span>'}</td>
       <td>${mg==null ? '—' : `<span class="mg ${claseMargen(mg)}">${Math.round(mg)}%</span>`}</td></tr>`;
@@ -4809,8 +4891,8 @@ function renderCostos(){
       <div><b>Costo por unidad de cada producto</b><p class="hint">${esc(sem)}. Si escribes tu costo, ese se usa y no se pisa al recalcular. Vacío = automático.</p></div>
       <button class="addbtn alt" onclick="calcularCostosAuto()">Recalcular con Insumos</button>
     </div>
-    <div class="cstabla"><table><thead><tr><th scope="col">Producto</th><th scope="col">Unidad</th><th scope="col">Auto</th><th scope="col">Mi costo</th><th scope="col">Se usa</th><th scope="col">Margen suelto</th></tr></thead><tbody>${filas}</tbody></table></div>
-    <p class="hint">Margen de contribución: solo lo que se gasta por producto. Gas, renta, verdura de la salsa, desechables y sueldos no se reparten; se ven en la utilidad de la semana. La carne automática incluye lo que se fue en tacos, gorditas rellenas y sobrante, así que es un costo conservador.</p>
+    <div class="cstabla"><table><thead><tr><th scope="col">Producto</th><th scope="col">Unidad</th><th scope="col">Auto</th><th scope="col">Merma</th><th scope="col">Mi costo</th><th scope="col">Se usa</th><th scope="col">Margen suelto</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="hint">Margen de contribución: solo lo que se gasta por producto. Gas, renta, verdura de la salsa, desechables y sueldos no se reparten; se ven en la utilidad de la semana. La carne automática incluye lo que se fue en tacos, gorditas rellenas y sobrante, así que es un costo conservador. Merma = lo que se tiró, se regaló o se comió el equipo según los cierres del día; el costo automático ya la incluye.</p>
     <button class="addbtn" onclick="guardarCostos()">Guardar costos</button>`;
 }
 function fmt2(n){ return n>=100 ? fmt(n) : '$' + (Math.round(n*100)/100).toFixed(2); }
@@ -4837,6 +4919,338 @@ function guardarCostos(){
   guardarJSON('carnitas_outbox', outbox); updateBadge(); enviarPendientes();
   toast('Costos guardados');
   renderCostos();
+}
+
+/* =========================================================
+   Cierre del día (v2.15): lo que sobró de cada producto y a dónde fue.
+   Solo se pregunta lo que sobró: lo preparado sale de la olla, la masa
+   o los kilos comprados, y lo vendido sale de Ventas (incluye cortesías).
+   Si no cuadra, se marca "sin registrar" en vez de inventar un número.
+   ========================================================= */
+const VASO_CHARROS_L = 0.234;        // un vaso de charros (Miguel, dic 2026)
+const TORTILLA_TACO_KG = 28;         // tortilla para taco con aluminio
+const TORTILLA_POR_TACO_G = 25;      // gramos de tortilla por taco (vendido o de cortesía)
+const CORTESIA_DESDE = 50;           // 1 taco de cortesía por cada venta de más de $50 (promedio)
+const CIERRE_AVISO_HORA = 17;        // el Inicio avisa sáb y dom desde esta hora si falta el cierre
+const CIERRE_PRODS = [
+  {k:'Frijoles charros', u:'L',   prep:'L',     lbl:'Hiciste', sub:`litros · vaso = ${Math.round(VASO_CHARROS_L*1000)} ml`, def:{6:9, 0:6}},
+  {k:'Gordas',           u:'pza', prep:'masa',  lbl:'Masa',    sub:`piezas · ${GORDITAS_POR_KG_MASA} por kg de masa · lo que sobra se regala`, regala:true, def:{6:5, 0:4.5}},
+  {k:'Durito botanero',  u:'kg',  prep:'kg',    lbl:'Tenías',  sub:'kilos · opcional lo que tenías', opcional:true},
+  {k:'Durito crakelyn',  u:'kg',  prep:'kg',    lbl:'Tenías',  sub:'kilos · opcional lo que tenías', opcional:true},
+  {k:'Tortilla',         u:'kg',  prep:'kg',    lbl:'Compraste', sub:`${fmt(TORTILLA_VENTA_KG)}/kg · para vender`, def:{6:2, 0:2}},
+  {k:'Tortilla para taco', u:'kg', prep:'kg',   lbl:'Compraste', sub:`${fmt(TORTILLA_TACO_KG)}/kg · aluminio · tacos y cortesías`, def:{6:3, 0:3}},
+  {k:'Carnitas',         u:'kg',  prep:null,    sub:'kilos · el cocido no se pesa, solo lo que sobró'}
+];
+// Producto de Costos con el que se valúa cada renglón del cierre
+const CIERRE_COSTO = {'Frijoles charros':'Litro', 'Gordas':'Gorda normal', 'Durito botanero':'Durito botanero', 'Durito crakelyn':'Chicharron crakelyn', 'Tortilla':'Tortilla', 'Carnitas':'Surtido'};
+// Productos de Costos a los que se les suma la merma medida en los cierres
+const CIERRE_A_COSTOS = {'Frijoles charros': CATS['Frijoles charros'].productos, 'Gordas':['Gorda normal','Gorda rellena'], 'Durito botanero':['Durito botanero'], 'Durito crakelyn':['Chicharron crakelyn'], 'Tortilla':['Tortilla']};
+
+let cierres = leerJSON('carnitas_cierres', []);   // renglones de CierreDia como objetos
+let cierreFecha = null, cierreVentas = null, cierreForm = null, cierrePeticion = 0;
+
+function costoCierre(k){
+  if(k==='Tortilla para taco') return TORTILLA_TACO_KG;
+  if(k==='Tortilla'){ const c = costoUnit('Tortilla'); return c==null ? TORTILLA_VENTA_KG : c; }
+  const p = CIERRE_COSTO[k]; return p ? costoUnit(p) : null;
+}
+function costoTacoCortesia(){
+  const tort = TORTILLA_POR_TACO_G/1000*TORTILLA_TACO_KG;
+  const c = costoUnit('Taco de cortesía');
+  if(c!=null) return c;
+  const taco = costoUnit('Taco');
+  return taco==null ? null : tort + Math.max(0, taco - tort)/2;
+}
+
+/* ---------- Datos ---------- */
+function cierresPendientes(){ return outbox.filter(i=>i.action==='cierreDia'); }
+function cierreDe(fecha){
+  const p = cierresPendientes().filter(i=>i.fecha===fecha).pop();
+  const filas = p ? p.filas : cierres.filter(r=>String(r['Fecha']).slice(0,10)===fecha);
+  if(!filas.length) return null;
+  const o = {}; filas.forEach(r=>o[r['Producto']] = r); return o;
+}
+function todosCierres(){
+  const pend = cierresPendientes(), fechasP = new Set(pend.map(i=>i.fecha));
+  const base = cierres.filter(r=>!fechasP.has(String(r['Fecha']).slice(0,10)));
+  const ult = {}; pend.forEach(i=>ult[i.fecha] = i);
+  return base.concat(Object.values(ult).flatMap(i=>i.filas.map(r=>Object.assign({'Fecha': i.fecha}, r))));
+}
+async function cargarCierres(){
+  if(!servicioListo()) return false;
+  try{
+    const d = await apiGet('cierres', {desde: sumarDias(hoy(), -7*COSTO_HIST)});
+    cierres = (d.filas||[]).map(r=>Object.assign({}, r, {'Fecha': String(r['Fecha']).slice(0,10)}));
+    guardarJSON('carnitas_cierres', cierres);
+    avisoCierre();
+    return true;
+  }catch(e){ return false; }
+}
+
+/** Lo que salió de cada producto ese día según Ventas (incluye cortesías) y cuántos tacos de cortesía tocan */
+function vendidoCierre(filas){
+  const v = {'Frijoles charros':0, 'Gordas':0, 'Durito botanero':0, 'Durito crakelyn':0, 'Tortilla':0, 'Tortilla para taco':0, 'Carnitas':0};
+  let tacos = 0;
+  const litros = {Litro:1, Medio:0.5, Vaso:VASO_CHARROS_L};
+  filas.forEach(r=>{
+    const prod = String(r[3]||''), q = num(r[5]);
+    if(litros[prod]!=null && (r[2]==='Frijoles charros' || r[2]==='Regalo')) v['Frijoles charros'] += litros[prod]*q;
+    else if(CATS.Gorditas.productos.includes(prod)) v['Gordas'] += q;
+    else if(prod==='Durito botanero') v['Durito botanero'] += kgFila(r);
+    else if(prod==='Chicharron crakelyn') v['Durito crakelyn'] += kgFila(r);
+    else if(prod==='Tortilla') v['Tortilla'] += kgFila(r);
+    else if(prod==='Taco') tacos += q;
+    else if(esCarneProd(prod) && prod!=='Cuerito') v['Carnitas'] += r[2]==='Regalo' ? kgRegalo(r) : kgCarne(r);
+  });
+  // Tacos de cortesía: 1 por cada venta (ticket de mostrador) de más de $50
+  const tk = {};
+  filas.filter(r=>r[2]!=='Regalo' && r[1] && !/^PED-/.test(String(r[1]))).forEach(r=>tk[r[1]] = (tk[r[1]]||0) + num(r[7]));
+  const cortesia = Object.values(tk).filter(t=>t>CORTESIA_DESDE).length;
+  v['Tortilla para taco'] = tacos*TORTILLA_POR_TACO_G/1000;
+  return {v, tacos, cortesia, tickets: Object.keys(tk).length};
+}
+
+/* ---------- Pantalla ---------- */
+function abrirCierre(fecha){
+  cierreFecha = fecha || diaActual || hoy();
+  cierreVentas = null; cierreForm = null;
+  irVista('cierre');
+}
+async function irCierre(){
+  const fecha = cierreFecha || hoy();
+  const body = document.getElementById('cierreBody');
+  const miPet = ++cierrePeticion;
+  if(!cierreForm) cierreForm = formCierre(fecha);
+  renderCierre();
+  const locales = outbox.filter(i=>i.sheet==='Ventas').flatMap(i=>i.rows).concat(ventasPedPendientes()).filter(r=>String(r[0]).slice(0,10)===fecha);
+  if(!servicioListo()){ cierreVentas = locales; renderCierre(); return; }
+  try{
+    const [data] = await Promise.all([apiGet('ventas', {fechas: fecha}), cargarCierres()]);
+    if(miPet!==cierrePeticion) return;
+    cierreVentas = (data.filas||[]).filter(r=>String(r[0]).slice(0,10)===fecha).concat(locales);
+    if(!cierreForm.editado) cierreForm = formCierre(fecha);
+    renderCierre();
+  }catch(e){
+    if(miPet!==cierrePeticion) return;
+    cierreVentas = locales; cierreForm.error = e.message; renderCierre();
+  }
+}
+function diaAnteriorConCierre(fecha){ return diaSem(fecha)===0 ? sumarDias(fecha, -1) : null; }
+/** Valores iniciales: lo ya guardado ese día o, si es nuevo, lo de la última vez de ese día de la semana */
+function formCierre(fecha){
+  const dow = diaSem(fecha), ya = cierreDe(fecha), ant = diaAnteriorConCierre(fecha), cAnt = ant ? cierreDe(ant) : null;
+  const previos = todosCierres().filter(r=>{ const d = String(r['Fecha']).slice(0,10); return diaSem(d)===dow && d<fecha; })
+    .sort((a,b)=>String(a['Fecha']).localeCompare(String(b['Fecha'])));
+  const f = {fecha, p:{}, notas:'', guardado: !!ya};
+  CIERRE_PRODS.forEach(P=>{
+    const r = ya && ya[P.k];
+    const carry = !P.regala && cAnt && cAnt[P.k] ? num(cAnt[P.k]['Se usa o se guarda']) : 0;
+    let entrada = '';
+    if(r && num(r['Preparado'])>0) entrada = P.prep==='masa' ? +(num(r['Preparado'])/GORDITAS_POR_KG_MASA).toFixed(2) : +Math.max(0, num(r['Preparado'])-carry).toFixed(2);
+    else if(!r && P.prep==='masa'){ const u = previos.filter(x=>x['Producto']===P.k && num(x['Preparado'])>0).pop(); entrada = u ? +(num(u['Preparado'])/GORDITAS_POR_KG_MASA).toFixed(2) : (P.def ? P.def[dow] : ''); }
+    else if(!r && P.def && P.def[dow]!=null) entrada = P.def[dow];
+    f.p[P.k] = {entrada: entrada==null || entrada==='' || entrada===0 ? '' : String(entrada), carry,
+      c1: r ? String(num(P.regala ? r['Se regaló'] : r['Se usa o se guarda']) || '') : '',
+      eq: r ? String(num(r['Equipo']) || '') : '', mer: r ? String(num(r['Merma']) || '') : ''};
+    if(r && P.k==='Carnitas') f.notas = String(r['Notas']||'');
+  });
+  return f;
+}
+function cierreCampo(k, campo, v){ cierreForm.p[k][campo] = v; cierreForm.editado = true; actualizarCierre(); }
+function cierreNotas(v){ cierreForm.notas = v; cierreForm.editado = true; }
+function cambiarDiaCierre(f){ cierreFecha = f; cierreVentas = null; cierreForm = null; irCierre(); window.scrollTo(0,0); }
+
+/** Números de cada renglón con lo capturado */
+function calcCierre(){
+  const f = cierreForm, V = cierreVentas ? vendidoCierre(cierreVentas) : null;
+  const filas = CIERRE_PRODS.map(P=>{
+    const x = f.p[P.k], e = num(x.entrada);
+    const prep = P.prep==null ? null : P.prep==='masa' ? (e>0 ? e*GORDITAS_POR_KG_MASA : 0) + x.carry : (x.entrada==='' && P.opcional ? null : e + x.carry);
+    const vend = V ? V.v[P.k] : null;
+    const c1 = num(x.c1), eq = num(x.eq), mer = num(x.mer);
+    const sobra = c1 + eq + mer;
+    let resto = null, cortesiaKg = 0;
+    if(prep!=null && prep>0 && vend!=null) resto = prep - vend - sobra;
+    if(P.k==='Tortilla para taco' && resto!=null){ cortesiaKg = Math.max(0, resto); }
+    return {P, x, prep, vend, c1, eq, mer, sobra, resto, cortesiaKg};
+  });
+  return {filas, V};
+}
+function cuadreTxt(F, V){
+  const tol = F.P.u==='pza' ? 1 : F.P.u==='L' ? 0.25 : 0.1;
+  if(F.P.prep==null) return {t: 'solo se pregunta lo que sobró', c:'mut'};
+  if(F.prep==null || !(F.prep>0)) return {t: F.P.opcional ? 'pon lo que tenías para ver si cuadra' : 'pon lo que preparaste', c:'mut'};
+  if(F.vend==null) return {t:'cargando ventas…', c:'mut'};
+  if(F.P.k==='Tortilla para taco'){
+    const esp = V ? V.cortesia*TORTILLA_POR_TACO_G/1000 : 0;
+    if(F.resto < -tol) return {t:`sobró más de lo que había (${cantU(-F.resto,'kg')}): revisa`, c:'warn'};
+    const dif = F.cortesiaKg - esp;
+    return {t:`${cantU(F.cortesiaKg,'kg')} en ${V.cortesia} tacos de cortesía${Math.abs(dif)>Math.max(0.3, esp*0.25) ? ` · esperado ${cantU(esp,'kg')}` : ''}`, c: Math.abs(dif)>Math.max(0.3, esp*0.25) ? 'warn' : 'mut'};
+  }
+  if(Math.abs(F.resto)<=Math.max(tol, F.prep*0.03)) return {t:'cuadra', c:'ok'};
+  if(F.resto>0) return {t:`${cantU(F.resto, F.P.u)} sin registrar`, c:'warn'};
+  return {t:`sobró más de lo que había (${cantU(-F.resto, F.P.u)}): revisa`, c:'warn'};
+}
+function cantU(n, u){
+  if(n==null) return '—';
+  if(u==='pza') return `${Math.round(n)}`;
+  const t = (Math.round(n*10)/10).toString();
+  return `${t} ${u}`;
+}
+function prepTxt(F){
+  const P = F.P, x = F.x;
+  if(P.prep==null) return 'el cocido no se pesa';
+  const carry = x.carry ? ` + ${cantU(x.carry, P.u==='pza'?'pza':P.u)} de ayer` : '';
+  if(P.prep==='masa') return F.prep ? `${x.entrada||0} kg masa ≈ ${Math.round(F.prep - x.carry)}${x.carry?carry:''}` : 'pon la masa';
+  return '';
+}
+function barraCierre(F){
+  const tot = Math.max(F.prep||0, (F.vend||0) + F.sobra + (F.cortesiaKg||0));
+  if(!(tot>0)) return '';
+  const w = v => (Math.max(0,v)/tot*100).toFixed(1);
+  const vend = (F.vend||0) + (F.cortesiaKg||0);
+  return `<div class="cbar" role="img" aria-label="${esc(F.P.k)}: salió ${cantU(vend,F.P.u)}, ${F.P.regala?'se regaló':'se usa'} ${cantU(F.c1,F.P.u)}, equipo ${cantU(F.eq,F.P.u)}, merma ${cantU(F.mer,F.P.u)}">
+    <i style="width:${w(vend)}%;background:var(--accent)"></i><i style="width:${w(F.c1)}%;background:${F.P.regala?'var(--accent-light)':'#5FA8D3'}"></i><i style="width:${w(F.eq)}%;background:#8A97AD"></i><i style="width:${w(F.mer)}%;background:#E0584A"></i></div>`;
+}
+function etiquetaC1(P, dow){ return P.regala ? 'Se regaló' : dow===6 ? 'Sobró y se usa mañana' : 'Se guarda'; }
+
+function renderCierre(){
+  const body = document.getElementById('cierreBody'); if(!body || !cierreForm) return;
+  const f = cierreForm, fecha = f.fecha, dow = diaSem(fecha);
+  const sab = dow===6 ? fecha : dow===0 ? sumarDias(fecha,-1) : null;
+  const dias = sab ? [sab, sumarDias(sab,1)] : [fecha];
+  const tabs = `<div class="seg cdias">${dias.map(d=>`<button class="${d===fecha?'on':''}" onclick="cambiarDiaCierre('${d}')">${DIA3[diaSem(d)].replace(/^./,c=>c.toUpperCase())} ${fechaCorta(d)}${d!==fecha && cierreDe(d) ? ' · guardado ✓' : ''}</button>`).join('')}
+    <label class="cotra">Otro día<input type="date" value="${fecha}" onchange="if(this.value) cambiarDiaCierre(this.value)"></label></div>`;
+  const aviso = dow===0 ? `<div class="cinfo">Es domingo: lo que sobra ya no pasa a mañana. La primera casilla es <b>Se guarda</b> (congelado o para el próximo fin de semana). Lo que traías del sábado ya viene sumado. Las gordas que sobran se regalan.</div>` : '';
+  const err = f.error ? `<div class="sinred">No se pudieron cargar las ventas (${esc(f.error)}). Puedes capturar lo que sobró y guardarlo; lo vendido se verá cuando haya señal.</div>` : '';
+  const head = `<div class="crow chead"><span>Lo que preparaste y lo que se vendió</span><span class="l1">${dow===6?'Sobró y se usa mañana':'Se guarda'}</span><span>Comida del equipo</span><span class="lm">Se tiró (merma)</span></div>`;
+  const filas = CIERRE_PRODS.map(P=>{
+    const x = f.p[P.k], k = jsq(P.k);
+    const entrada = P.prep==null ? '' : `<label class="cent">${P.lbl}<input type="number" inputmode="decimal" step="any" min="0" value="${esc(x.entrada)}" placeholder="${P.opcional?'—':'0'}" oninput="cierreCampo('${k}','entrada',this.value)" aria-label="${esc(P.k)}: ${P.lbl.toLowerCase()} (${P.prep==='masa'?'kg de masa':P.u})">${P.prep==='masa'?'kg':P.u}</label>`;
+    const inp = (campo, lab, cls) => `<label class="cin ${cls}"><span>${lab}</span><input type="number" inputmode="decimal" step="any" min="0" value="${esc(x[campo])}" placeholder="0" oninput="cierreCampo('${k}','${campo}',this.value)" aria-label="${esc(P.k)}: ${lab.toLowerCase()} (${P.u})"></label>`;
+    return `<div class="crow" data-k="${esc(P.k)}">
+      <div class="cinf"><div class="ct"><b>${esc(P.k)}</b><small>${esc(P.sub)}</small></div>
+        <div class="cbarw" data-bar></div>
+        <div class="cline">${entrada}<span data-line></span></div></div>
+      ${inp('c1', etiquetaC1(P, dow), P.regala ? 'reg' : 'usa')}${inp('eq', 'Comida del equipo', '')}${inp('mer', 'Se tiró (merma)', 'mer')}</div>`;
+  }).join('');
+  const leyenda = `<div class="cley"><span><i style="background:var(--accent)"></i>Vendido</span><span><i style="background:#5FA8D3"></i>${dow===6?'Se usa mañana':'Se guarda'}</span><span><i style="background:var(--accent-light)"></i>Se regaló</span><span><i style="background:#8A97AD"></i>Equipo</span><span><i style="background:#E0584A"></i>Merma</span><span>Litros, piezas o kilos según el producto</span></div>`;
+  body.innerHTML = `${tabs}${err}<div class="cwrap"><div class="cmain">${aviso}${head}${filas}${leyenda}
+      <label class="cnot">Notas del día<input type="text" value="${esc(f.notas)}" placeholder="Ej. Llovió, sobró maciza" oninput="cierreNotas(this.value)"></label></div>
+    <div class="cside" id="cierreSide"></div></div>`;
+  actualizarCierre();
+}
+/** Refresca barras, cuadres y el resumen sin volver a dibujar los campos (para no perder el foco) */
+function actualizarCierre(){
+  const body = document.getElementById('cierreBody'); if(!body || !cierreForm) return;
+  const {filas, V} = calcCierre(), fecha = cierreForm.fecha, dow = diaSem(fecha);
+  filas.forEach(F=>{
+    const row = body.querySelector(`.crow[data-k="${CSS.escape(F.P.k)}"]`); if(!row) return;
+    const c = cuadreTxt(F, V);
+    row.querySelector('[data-bar]').innerHTML = barraCierre(F);
+    const pre = prepTxt(F);
+    row.querySelector('[data-line]').innerHTML = `${pre ? esc(pre)+' · ' : F.x.carry && F.P.prep!=='masa' && F.P.prep ? `+ ${cantU(F.x.carry,F.P.u)} de ayer · ` : ''}<span class="cv">vendido ${F.vend==null?'…':cantU(F.vend, F.P.u)}${F.P.k==='Tortilla para taco' && V ? ` (${V.tacos} tacos)` : ''}</span> · <span class="cq ${c.c}">${esc(c.t)}</span>`;
+  });
+  // Resumen
+  let mermaV = 0, prepV = 0, regV = 0; const sinCosto = [];
+  filas.forEach(F=>{
+    const c = costoCierre(F.P.k);
+    if(c==null){ if(F.mer>0 || (F.P.regala && F.c1>0)) sinCosto.push(F.P.k); return; }
+    mermaV += F.mer*c; if(F.P.regala) regV += F.c1*c;
+    prepV += (F.prep!=null && F.prep>0 ? F.prep : (F.vend||0) + F.sobra)*c;
+  });
+  const mayor = filas.map(F=>({F, v: F.mer*(costoCierre(F.P.k)||0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0];
+  const pasa = filas.filter(F=>!F.P.regala && F.c1>0);
+  const gord = filas.find(F=>F.P.k==='Gordas');
+  const ct = costoTacoCortesia();
+  const tortT = filas.find(F=>F.P.k==='Tortilla para taco');
+  const sugMan = dow===6 ? sugerenciaPrep(0) : null;
+  const charSug = sugMan && sugMan['Frijoles charros'];
+  const charPasa = filas.find(F=>F.P.k==='Frijoles charros').c1;
+  const side = document.getElementById('cierreSide');
+  side.innerHTML = `
+    <div class="cbox mer"><p class="ck">MERMA DEL DÍA (A COSTO)</p><p class="cvv">${fmt(mermaV)}</p>
+      <p>${prepV>0 ? `${(mermaV/prepV*100).toFixed(1)}% de lo que preparaste.` : ''}${mayor ? ` La mayor: ${esc(mayor.F.P.k.toLowerCase())} (${cantU(mayor.F.mer, mayor.F.P.u)}${mayor.F.P.u==='pza'?' pzas':''}, ${fmt(mayor.v)}).` : ''}${gord && gord.c1>0 ? ` Además se regalaron ${Math.round(gord.c1)} gordas${regV?` (${fmt(regV)})`:''}.` : ''}${sinCosto.length ? `<br><small>Sin costo en Costos: ${esc(sinCosto.join(', '))}.</small>` : ''}</p></div>
+    <div class="cbox"><p class="ck usa">${dow===6 ? 'PASA A MAÑANA' : 'SE GUARDA'}</p>
+      ${pasa.length ? `<div class="cpasa">${pasa.map(F=>`<span>${esc(F.P.k)}</span><b>${cantU(F.c1, F.P.u)}${F.P.u==='pza'?' pzas':''}</b>`).join('')}</div>` : '<p>Nada todavía.</p>'}
+      ${dow===6 ? `<p>${charSug ? `Mañana: ${charPasa ? `con ${cantU(charPasa,'L')} que pasan, ` : ''}haz ≈ ${cantU(Math.max(0, charSug.cant - charPasa),'L')} de charros (${esc(charSug.base)}).` : `Mañana: ${charPasa ? `con ${cantU(charPasa,'L')} que pasan, ` : ''}los 6 L de complemento de siempre.`}${gord && gord.c1>0 ? ` Gordas: se regalaron ${Math.round(gord.c1)} hoy; revisa si alcanza con menos masa.` : ''}</p>` : ''}</div>
+    <div class="cbox"><p><b>Tacos de cortesía: ${V ? V.cortesia : '…'}</b>, 1 por cada venta de más de ${fmt(CORTESIA_DESDE)}${V ? ` (de ${V.tickets} ventas)` : ''}.
+      ${V ? `Con ${TORTILLA_POR_TACO_G} g de tortilla cada uno dan ${cantU(V.cortesia*TORTILLA_POR_TACO_G/1000,'kg')}${tortT && tortT.resto!=null ? `, y en el cierre salieron ${cantU(tortT.cortesiaKg,'kg')} de tortilla para taco` : ''}.` : ''}
+      ${V && ct!=null ? ` Te costaron ≈ ${fmt(V.cortesia*ct)} (${fmt2(ct)} c/u).` : V ? ' Pon el costo del Taco en Costos para saber cuánto te costaron.' : ''}</p></div>
+    <button class="addbtn cgu" onclick="guardarCierreDia()">${cierreForm.guardado ? 'Corregir' : 'Guardar'} cierre del ${DIAS[dow].toLowerCase()}</button>
+    <p class="hint" style="text-align:center">Si no hay internet se guarda en la tablet y se envía después</p>`;
+}
+
+function guardarCierreDia(){
+  const {filas, V} = calcCierre(), fecha = cierreForm.fecha, dow = diaSem(fecha);
+  const r2 = n => n==null ? '' : Math.round(n*1000)/1000;
+  const out = filas.map(F=>({'Producto': F.P.k, 'Unidad': F.P.u, 'Preparado': F.prep==null ? '' : r2(F.prep), 'Vendido': F.vend==null ? '' : r2(F.vend),
+    'Se usa o se guarda': F.P.regala ? '' : r2(F.c1) || '', 'Equipo': r2(F.eq) || '', 'Se regaló': F.P.regala ? (r2(F.c1) || '') : '', 'Merma': r2(F.mer) || '',
+    'Notas': [F.P.prep==='masa' && num(F.x.entrada) ? `Masa ${F.x.entrada} kg` : '', F.x.carry && F.P.prep ? `${cantU(F.x.carry,F.P.u)} de ayer` : '', F.P.k==='Tortilla para taco' && F.cortesiaKg ? `${cantU(F.cortesiaKg,'kg')} en cortesías` : '', F.P.k==='Carnitas' ? cierreForm.notas : ''].filter(Boolean).join(' · ')}));
+  if(V) out.push({'Producto':'Tacos de cortesía', 'Unidad':'pza', 'Preparado':'', 'Vendido': V.cortesia, 'Notas': `1 por venta de más de ${fmt(CORTESIA_DESDE)} · ${V.tacos} tacos vendidos`});
+  const carn = filas.find(F=>F.P.k==='Carnitas');
+  const carne = dow===0 && carn.c1>0 ? {kg: carn.c1, notas: cierreForm.notas || ''} : null;
+  outbox = outbox.filter(x=>!(x.action==='cierreDia' && x.fecha===fecha));
+  outbox.push({id: nuevoId(), action:'cierreDia', fecha, filas: out, carne, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox); updateBadge(); enviarPendientes().then(cargarCierres);
+  cierreForm.guardado = true; cierreForm.editado = false;
+  toast(`Cierre del ${DIAS[dow].toLowerCase()} guardado`);
+  avisoCierre();
+  actualizarCierre();
+  const b = document.querySelector('#cierreSide .cgu'); if(b) b.textContent = `Corregir cierre del ${DIAS[dow].toLowerCase()}`;
+}
+
+/* ---------- Sugerencia de preparación (Planear compra) ---------- */
+function mediana(a){ const s = a.slice().sort((x,y)=>x-y), n = s.length; return n ? (n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2) : null; }
+/** Cuánto preparar un sábado (6) o domingo (0): mediana de lo que salió las últimas 4 veces + 10% de colchón */
+function sugerenciaPrep(dow){
+  const T = todosCierres(), out = {};
+  CIERRE_PRODS.filter(P=>P.prep).forEach(P=>{
+    const rs = T.filter(r=>r['Producto']===P.k && diaSem(String(r['Fecha']).slice(0,10))===dow)
+      .sort((a,b)=>String(a['Fecha']).localeCompare(String(b['Fecha']))).slice(-4);
+    const usado = rs.map(r=>{
+      const prep = num(r['Preparado']), sob = num(r['Se usa o se guarda']) + num(r['Equipo']) + num(r['Se regaló']) + num(r['Merma']);
+      return prep>0 ? prep - sob : num(r['Vendido']);
+    }).filter(x=>x>0);
+    if(usado.length<2) return;
+    let cant = mediana(usado)*1.1, txt;
+    const paso = P.u==='pza' ? 1 : 0.5;
+    if(P.prep==='masa'){ cant = Math.ceil(cant/GORDITAS_POR_KG_MASA/0.5)*0.5; txt = `${cant} kg masa`; }
+    else { cant = Math.ceil(cant/paso)*paso; txt = cantU(cant, P.u); }
+    out[P.k] = {cant, txt, n: usado.length, base: `mediana de ${usado.length} ${dow===6?'sábados':'domingos'} + 10%`};
+  });
+  return out;
+}
+function htmlPrepSemana(sobr){
+  const S = sugerenciaPrep(6), D = sugerenciaPrep(0);
+  const filas = CIERRE_PRODS.filter(P=>P.prep && (S[P.k] || D[P.k]));
+  const sab = sumarDias(planSem || semanaDe(hoy()), 1), dom = sumarDias(sab, 1);
+  const btn = d => `<button class="mini${cierreDe(d)?' on':''}" onclick="abrirCierre('${d}')">${cierreDe(d) ? '✓ ' : ''}${DIA3[diaSem(d)]} ${fechaCorta(d)}</button>`;
+  return `<div class="dcard"><h4>Cierre del día y cuánto preparar</h4>
+    <p class="hint" style="margin-top:0">Lo que sobró se captura en <b>Cerrar el día</b>. Las carnitas que se guardan el domingo se descuentan solas del pedido${sobr>0 ? `: esta semana llevas ${sobr.toFixed(1)} kg` : ''}.</p>
+    <div class="cbtns">${btn(sab)}${btn(dom)}</div>
+    ${filas.length ? `<table class="ptab"><thead><tr><th scope="col">Producto</th><th scope="col" class="num">Sábado</th><th scope="col" class="num">Domingo</th></tr></thead><tbody>
+      ${filas.map(P=>`<tr><th scope="row">${esc(P.k)}</th><td class="num">${S[P.k] ? esc(S[P.k].txt) : '—'}</td><td class="num">${D[P.k] ? `${esc(D[P.k].txt)}${P.regala?'':'<small>− lo que pase del sábado</small>'}` : '—'}</td></tr>`).join('')}
+    </tbody></table><p class="hint">Mediana de lo que salió las últimas 4 veces (mismo día) + 10% de colchón.</p>` : `<p class="hint">Con 2 cierres del mismo día aquí aparece cuánto preparar de charros, masa, tortilla y durito.</p>`}</div>`;
+}
+
+/* ---------- Aviso en Inicio y en Ventas del día ---------- */
+function avisoCierre(){
+  const el = document.getElementById('cierreAviso'); if(!el) return;
+  const h = hoy(), d = diaSem(h), hora = new Date().getHours();
+  const falta = (d===6 || d===0) && hora>=CIERRE_AVISO_HORA && !cierreDe(h);
+  el.classList.toggle('hidden', !falta);
+  if(vistaActual==='inicio') acomodarMenu();
+}
+function htmlCierreDia(fecha){
+  const c = cierreDe(fecha);
+  return `<div class="cdia"><span>${c ? `<b>Cierre del día guardado ✓</b><small>${esc(resumenCierre(c))}</small>` : `<b>Cierre del día</b><small>Lo que sobró de charros, gordas, durito, tortillas y carnitas</small>`}</span>
+    <button class="addbtn" onclick="abrirCierre('${fecha}')">${c ? 'Ver o corregir' : 'Cerrar el día'}</button></div>`;
+}
+function resumenCierre(c){
+  let mer = 0; Object.values(c).forEach(r=>{ const k = r['Producto'], cu = costoCierre(k); if(cu!=null) mer += num(r['Merma'])*cu; });
+  const t = c['Tacos de cortesía'];
+  return `Merma ${fmt(mer)}${t ? ` · ${num(t['Vendido'])} tacos de cortesía` : ''}`;
 }
 
 /* ---------- Pantalla Combos ---------- */
@@ -5252,12 +5666,14 @@ window.addEventListener('load', ()=>{
   acomodarMenu();
   renderChips(); renderGrid(); renderTicket(); updateBadge();
   renderVentaTabs();
-  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); cargarCombos(true); }
+  if(servicioListo()){ cargarPrecios(); cargarCuenta(); enviarPendientes(); cargarAsuetos(true); cargarPedidos(true); cargarCombos(true); cargarCierres(); }
+  avisoCierre();
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   revisarAlarmas();
 });
 // Pedidos: revisa cada 20 s si toca avisar y cada 5 min trae los pedidos de la hoja
 setInterval(revisarAlarmas, 20000);
+setInterval(avisoCierre, 600000);
 setInterval(()=>{ if(servicioListo() && document.visibilityState==='visible') cargarPedidos(true); }, 300000);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') revisarAlarmas(); });
 </script>
