@@ -1510,7 +1510,7 @@ const COT_CFG = {
   // Costo por persona tomado de tu Cotizador de Drive (sep 2026). Se ajusta cuando haya recetas en la hoja.
   base: {nombre:'Carnitas, cuerito, salsa y limones', costo:36.80},
   // Ensalada (2026-12-21): una bolsita por persona, costo $0.50 por persona (supuesto: ajustar si es por evento).
-  extras: [['Gorditas',6.48],['Frijoles charros',5.52],['Durito botanero',2.78],['Ensalada',0.50],['Tortillas',2.60],['Desechables y contenedores',3.90]],
+  extras: [['Gorditas botaneras',6.48],['Frijoles charros',5.52],['Durito botanero',2.78],['Ensalada',0.50],['Tortillas',2.60],['Desechables y contenedores',3.90]],
   telNegocio: '444 325 8999',
   ocasiones: ['Cumpleaños','Bautizo','Boda','XV años','Familiar','Empresa','Otro']
 };
@@ -1529,7 +1529,7 @@ function estadoVisible(c){
   return c['Estado'] || 'Borrador';
 }
 // Nombres viejos de extras en cotizaciones guardadas antes de v2.15.1
-const COT_ALIAS = {'Chicharrón':'Durito botanero'};
+const COT_ALIAS = {'Chicharrón':'Durito botanero', 'Gorditas':'Gorditas botaneras'};
 function fechaCorta(iso){
   if(!iso) return '—';
   const [y,m,d] = String(iso).slice(0,10).split('-').map(Number);
@@ -1867,7 +1867,7 @@ async function librasPdf(){
 function incluyeCot(c){
   const sel = String(c['Extras']||'').split(',').map(s=>COT_ALIAS[s.trim()] || s.trim());
   const r = [['Carnitas surtidas','pierna, nuca, aldilla, costilla, buche y cuerito']];
-  ['Gorditas','Frijoles charros','Durito botanero','Ensalada','Tortillas'].forEach(n=>{ if(sel.includes(n)) r.push([n,'']); });
+  ['Gorditas botaneras','Frijoles charros','Durito botanero','Ensalada','Tortillas'].forEach(n=>{ if(sel.includes(n)) r.push([n,'']); });
   r.push(['Salsa y limones','']);
   if(sel.includes('Desechables y contenedores')){ r.push(['Desechables','platos, vasos y cubiertos']); r.push(['Contenedores de carne para cada mesa','']); }
   return r;
