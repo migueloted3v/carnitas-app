@@ -240,13 +240,15 @@
   .ckpi small,.ckpi span{display:block;font-size:12px;color:var(--muted)}
   .ckpi b{font-family:"Kanit",sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,26px)}
   .cotlist{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-  .crow{display:grid;grid-template-columns:110px 1.4fr 70px 50px 90px 110px 1.3fr;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}
-  .crow:last-child{border-bottom:0}
-  .crow:active{background:var(--card2)}
-  .crow.h{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--card2);cursor:default}
-  .crow .fo{font-family:"Kanit",sans-serif;font-weight:600;letter-spacing:.03em}
-  .crow .nx{color:var(--muted);font-size:13px}
-  .crow .nx.warn{color:var(--accent-light);font-weight:600}
+  #cq_lista .crow{display:grid;grid-template-columns:110px 1.4fr 70px 50px 90px 110px 1.3fr 130px;background:none;border:0;border-radius:0;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}
+  #cq_lista .crow:last-child{border-bottom:0}
+  #cq_lista .crow:active{background:var(--card2)}
+  #cq_lista .crow.h{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--card2);cursor:default}
+  #cq_lista .crow .fo{font-family:"Kanit",sans-serif;font-weight:600;letter-spacing:.03em}
+  #cq_lista .crow .nx{color:var(--muted);font-size:13px}
+  #cq_lista .crow .nx.warn{color:var(--accent-light);font-weight:600}
+  #cq_lista .crow .cacc button{width:100%;min-height:44px;border-radius:10px;font-weight:700;font-size:14px;background:var(--card2);border:2px solid var(--accent-light);color:var(--text)}
+  #cq_lista .crow .cacc button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .cotvacio{padding:24px;text-align:center;color:var(--muted);font-size:14px}
   .cest{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--border);color:var(--text);white-space:nowrap;text-align:center;width:fit-content}
   .cest.e-Enviada{background:var(--accent-light);color:var(--on-accent)}
@@ -303,16 +305,23 @@
     .cotbar .sum small{display:block;color:var(--muted);font-size:12px}
     .cotbar .sum b{font-size:19px;font-weight:600}
     .cotbar .pri{background:var(--accent);border:none;color:var(--on-accent);border-radius:8px;padding:12px 20px;font-family:"Kanit",sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+    .cotbar .sec{background:var(--card2);border:2px solid var(--accent-light);color:var(--text);border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px}
+    .cotbar.dos{flex-wrap:wrap}
+    .cotbar.dos .sum{flex-basis:100%}
+    .cotbar.dos .sec,.cotbar.dos .pri{flex:1;min-height:50px}
     #cot-nueva{padding-bottom:84px}
+    #cot-nueva.dos{padding-bottom:130px}
   }
   @media (max-width:760px){
     .cotmain{grid-template-columns:1fr}
     .ckpis{grid-template-columns:1fr 1fr}
-    .crow{grid-template-columns:1fr auto;row-gap:2px}
-    .crow.h{display:none}
-    .crow>*:nth-child(3),.crow>*:nth-child(4),.crow>*:nth-child(5){display:none}
-    .crow .cest{grid-column:2;grid-row:1;justify-self:end}
-    .crow .nx{text-align:right}
+    #cq_lista .crow{grid-template-columns:1fr auto;row-gap:2px}
+    #cq_lista .crow.h{display:none}
+    #cq_lista .crow>*:nth-child(3),#cq_lista .crow>*:nth-child(4),#cq_lista .crow>*:nth-child(5){display:none}
+    #cq_lista .crow .cest{grid-column:2;grid-row:1;justify-self:end}
+    #cq_lista .crow .nx{text-align:right}
+    #cq_lista .crow .cacc{grid-column:1/-1}
+    #cq_lista .crow .cacc:empty{display:none}
   }
 
   /* ---------- Íconos propios (icons/icons.svg + icons/icons.css) ----------
@@ -757,6 +766,9 @@
   .cpdf .sep{height:1px;background:var(--border);margin:4px 0}
   .cpdf .msgbox{white-space:pre-line}
   .cpdf .hint{margin:0}
+  .cpdf .wapasos{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:-4px 0 2px}
+  .cpdf .wapasos b{color:var(--text)}
+  .cpdf .addbtn.alt.bigshare{min-height:52px;font-size:16px}
   .cpdf-cel{display:none}
   .cpdf-inc{display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
   .cpdf .solo-c{display:none}
@@ -1008,7 +1020,7 @@
           </div>
           <p class="cotinfo" id="cq_info"></p>
           <div class="cotbtns" id="cq_btns"></div>
-          <div class="cotbar"><button class="sum" onclick="document.getElementById('cq_side').classList.toggle('abierto')"><small id="cq_barsub">Toca para ver el resumen</small><b id="cq_bartot">$0</b></button><button class="pri" id="cq_barbtn" onclick="accionPrincipalCot()">Guardar</button></div>
+          <div class="cotbar"><button class="sum" onclick="document.getElementById('cq_side').classList.toggle('abierto')"><small id="cq_barsub">Toca para ver el resumen</small><b id="cq_bartot">$0</b></button><button class="sec hidden" id="cq_barbtn2" onclick="compartirCot()">Reenviar PDF</button><button class="pri" id="cq_barbtn" onclick="accionPrincipalCot()">Guardar</button></div>
         </div>
       </div>
     </div>
@@ -1229,7 +1241,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.15.2';
+const APP_VERSION = '2.15.3';
 
 /* =========================================================
    Catálogo
@@ -1632,10 +1644,10 @@ function renderListaCot(){
   if(!lista.length){
     el.innerHTML = `<div class="cotvacio">Aún no hay cotizaciones. Toca <b>Nueva cotización</b> para hacer la primera.</div>`;
   } else {
-    el.innerHTML = `<div class="crow h"><span>Folio</span><span>Cliente</span><span>Evento</span><span>Pers.</span><span>Total</span><span>Estado</span><span>Siguiente paso</span></div>` +
+    el.innerHTML = `<div class="crow h"><span>Folio</span><span>Cliente</span><span>Evento</span><span>Pers.</span><span>Total</span><span>Estado</span><span>Siguiente paso</span><span></span></div>` +
       lista.map(c=>{
         const est = estadoVisible(c), sig = siguientePaso(c, est);
-        return `<div class="crow" onclick="abrirCot('${jsq(c['ID'])}')"><span class="fo">${esc(c['Folio'] || 'Sin folio')}</span><span>${esc(c['Cliente'])}</span><span>${esc(fechaCorta(c['Fecha evento']))}</span><span>${esc(c['Personas'])}</span><span>${fmt(c['Total'])}</span><span class="cest e-${est.split(' ')[0]}">${est}</span><span class="nx${sig.warn?' warn':''}">${esc(sig.txt)}</span></div>`;
+        return `<div class="crow" onclick="abrirCot('${jsq(c['ID'])}')"><span class="fo">${esc(c['Folio'] || 'Sin folio')}</span><span>${esc(c['Cliente'])}</span><span>${esc(fechaCorta(c['Fecha evento']))}</span><span>${esc(c['Personas'])}</span><span>${fmt(c['Total'])}</span><span class="cest e-${est.split(' ')[0]}">${est}</span><span class="nx${sig.warn?' warn':''}">${esc(sig.txt)}</span><span class="cacc">${est==='Borrador' ? `<button class="pri" onclick="event.stopPropagation();abrirCot('${jsq(c['ID'])}');compartirCot()">Compartir</button>` : (est==='Enviada'||est==='Vencida') ? `<button onclick="event.stopPropagation();abrirCot('${jsq(c['ID'])}');compartirCot()">Reenviar PDF</button>` : ''}</span></div>`;
       }).join('');
   }
   const pend = outbox.filter(i=>i.action==='cotizacion').length;
@@ -1767,6 +1779,10 @@ function renderBotonesCot(est){
   document.getElementById('cq_btns').innerHTML = b.map(([t,f,pri])=>`<button class="${pri?'pri':''}" onclick="${f}">${t}</button>`).join('');
   document.getElementById('cq_btns').style.gridTemplateColumns = b.length===3 ? '1fr 1fr 1.7fr' : b.length===1 ? '1fr' : '1fr 1.4fr';
   info.textContent = (cot['Folio'] ? '' : 'El folio se asigna al llegar a la hoja. ') + txt;
+  const reenv = est==='Enviada' || est==='Vencida';
+  document.getElementById('cq_barbtn2').classList.toggle('hidden', !reenv);
+  document.querySelector('#cq_side .cotbar').classList.toggle('dos', reenv);
+  document.getElementById('cot-nueva').classList.toggle('dos', reenv);
   const prin = b.find(x=>x[2]);
   const bb = document.getElementById('cq_barbtn');
   bb.textContent = prin ? prin[0] : 'Cerrar';
@@ -1858,8 +1874,7 @@ async function compartirCot(){
           </div>
           <div class="cpdf-acc">
             <div class="ttl">2 · Mandarlo</div>
-            <button class="addbtn bigshare" id="cq_pdfshare" onclick="compartirPdfCot()" disabled>${shareIco}Compartir PDF por WhatsApp</button>
-            <p class="hint">Se abre el menú de compartir: eliges WhatsApp y al cliente. El PDF va adjunto con el mensaje de abajo.</p>
+            ${esCelular() ? btnCel(true) + btnWeb(false) : btnWeb(true) + btnCel(false)}
             <div class="dos">
               <button class="addbtn alt" id="cq_pdfdown" onclick="descargarPdfCot()" disabled>Descargar PDF</button>
               <button class="addbtn alt" id="cq_pdfver" onclick="verPdfCot()" disabled>Ver PDF completo</button>
@@ -1872,7 +1887,7 @@ async function compartirCot(){
               <button class="addbtn alt" onclick="copiarMsgCot()">Copiar mensaje</button>
               <a class="addbtn alt" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box" href="${wa}" target="_blank" rel="noopener"><span class="solo-l">Solo texto a ${esc(telVis)}</span><span class="solo-c">Solo texto</span></a>
             </div>
-            <p class="hint">¿La tablet no tiene WhatsApp? Toca <b>Descargar PDF</b> y mándalo desde tu celular. Costo y margen nunca salen en el documento.</p>
+            <p class="hint">Costo y margen nunca salen en el documento.</p>
           </div>
         </div>
       </div>
@@ -1885,7 +1900,7 @@ async function compartirCot(){
     cotPdf = r;
     document.getElementById('cq_pdfprev').innerHTML = `<img src="${r.img}" alt="Vista previa del PDF">`;
     document.getElementById('cq_pdfname').textContent = `${r.nombre} · 1 hoja · ${Math.max(1, Math.round(r.blob.size/1024))} KB`;
-    ['cq_pdfshare','cq_pdfdown','cq_pdfver'].forEach(id=>document.getElementById(id).disabled = false);
+    ['cq_pdfshare','cq_pdfweb','cq_pdfdown','cq_pdfver'].forEach(id=>{ const b = document.getElementById(id); if(b) b.disabled = false; });
   }catch(e){
     const pv = document.getElementById('cq_pdfprev');
     if(pv) pv.innerHTML = '<span>No se pudo armar el PDF</span>';
@@ -2035,6 +2050,29 @@ function mensajeCortoCot(){
     `${ocasionMsg(c)} del ${fechaLarga(c['Fecha evento'])}, ${c['Personas']} personas.\n` +
     `Total: ${fmt(c['Total'])} · Anticipo: ${fmt(c['Anticipo'])}.\n` +
     `En el PDF van los detalles y los datos para su anticipo.`;
+}
+
+
+/* Dos formas de mandar el PDF (v2.15.3): en el celular con la app de WhatsApp (menú de compartir)
+   y en la tablet sin WhatsApp, por WhatsApp Web en Chrome (el PDF se descarga y se adjunta con el clip). */
+function esCelular(){ return /Android.+Mobile|iPhone|iPod/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 600; }
+const waIco = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg>`;
+function btnWeb(pri){
+  return `<button class="addbtn ${pri?'':'alt '}bigshare" id="cq_pdfweb" onclick="enviarWaWebCot()" disabled>${waIco}WhatsApp Web · tablet</button>
+    <div class="wapasos"><b>En la tablet:</b> se guarda el PDF en <b>Descargas</b> y se abre WhatsApp Web en Chrome con el chat del cliente y el mensaje ya escrito. Tú tocas el clip 📎 › Documento › eliges el PDF › Enviar. Si pide iniciar sesión, escaneas el código con tu celular.</div>`;
+}
+function btnCel(pri){
+  return `<button class="addbtn ${pri?'':'alt '}bigshare" id="cq_pdfshare" onclick="compartirPdfCot()" disabled>${waIco}WhatsApp · celular</button>
+    <div class="wapasos"><b>En el celular:</b> se abre el menú de compartir, eliges WhatsApp y al cliente; el PDF va adjunto con el mensaje.</div>`;
+}
+function enviarWaWebCot(){
+  if(!cotPdf) return;
+  const tel = '52' + String(cot['WhatsApp']).slice(-10);
+  const texto = document.getElementById('cq_msg').textContent;
+  window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodeURIComponent(texto)}`, '_blank');
+  descargarPdfCot();
+  try{ navigator.clipboard.writeText(texto).catch(()=>{}); }catch(e){}
+  toast('PDF en Descargas: en WhatsApp Web toca el clip › Documento');
 }
 
 async function compartirPdfCot(){
