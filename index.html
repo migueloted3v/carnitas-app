@@ -1193,7 +1193,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.15.1';
+const APP_VERSION = '2.15.2';
 
 /* =========================================================
    Catálogo
@@ -1708,12 +1708,12 @@ function renderBotonesCot(est){
   const info = document.getElementById('cq_info');
   let b = [], txt = '';
   if(est==='Borrador'){ b = [['Guardar','guardarCot()'],['Compartir','compartirCot()',1]]; if(cot['Zona']==='Fuera') txt = 'Fuera del área metropolitana: al compartir confirmas que revisaste el caso.'; }
-  else if(est==='Enviada' || est==='Vencida'){ b = [['Rechazada','rechazarCot()'],['Registrar anticipo','pagoCot(\'anticipo\')',1]]; txt = 'Si cambias algo, toca Guardar y vuelve a compartir.'; }
+  else if(est==='Enviada' || est==='Vencida'){ b = [['Rechazada','rechazarCot()'],['Registrar anticipo','pagoCot(\'anticipo\')',1]]; txt = 'Si cambias algo, toca Guardar y luego Reenviar PDF.'; }
   else if(est==='Confirmada'){ b = [['Rechazada','rechazarCot()'],['Registrar saldo','pagoCot(\'saldo\')',1]]; txt = `Anticipo de ${fmt(cot['Anticipo pagado'])} recibido el ${fechaCorta(cot['Fecha anticipo'])}.`; }
   else if(est==='Liquidada'){ b = [['Compartir','compartirCot()'],['Convertir en venta','convertirCot()',1]]; txt = 'El día del evento, convierte la cotización en venta.'; }
   else if(est==='Convertida'){ txt = `Registrada en Ventas con el ticket ${cot['Ticket venta'] || cot['Folio']}.`; }
   else if(est==='Rechazada'){ txt = cot['Motivo rechazo'] ? `Rechazada. Motivo: ${cot['Motivo rechazo']}.` : 'Rechazada.'; }
-  if(est==='Enviada' || est==='Vencida') b.unshift(['Guardar','guardarCot()']);
+  if(est==='Enviada' || est==='Vencida') b = [['Guardar','guardarCot()'],['Reenviar PDF','compartirCot()'],b[0],b[1]];
   document.getElementById('cq_btns').innerHTML = b.map(([t,f,pri])=>`<button class="${pri?'pri':''}" onclick="${f}">${t}</button>`).join('');
   document.getElementById('cq_btns').style.gridTemplateColumns = b.length===3 ? '1fr 1fr 1.7fr' : b.length===1 ? '1fr' : '1fr 1.4fr';
   info.textContent = (cot['Folio'] ? '' : 'El folio se asigna al llegar a la hoja. ') + txt;
