@@ -706,6 +706,41 @@
   .sinred{background:rgba(227,100,20,.14);border:1px solid var(--accent-dark);border-radius:10px;padding:10px 12px;color:var(--accent-light);font-size:14px;line-height:1.4;margin-bottom:12px}
   .sinred small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 
+  /* ---------- Pagos de cotización (v2.15.2) ---------- */
+  .cpago .ttl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+  .cp-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .cp-res>div,.cp-tot>div{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:0}
+  .cp-res small,.cp-tot small{display:block;font-size:12px;color:var(--muted)}
+  .cp-res b{font-size:20px}
+  .cp-parte{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .cp-monto{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--accent);border-radius:12px;padding:0 12px;min-height:52px;min-width:0}
+  .cp-monto span{color:var(--muted);font-size:18px}
+  .cp-monto input{flex:1;min-width:0;background:none;border:none;color:var(--text);font-size:22px;font-weight:700;padding:0;outline:none}
+  .cp-met{display:flex;gap:6px}
+  .cp-met button{min-height:52px;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:14px;font-weight:600}
+  .cp-met button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+  .cp-quitar{min-width:44px;min-height:44px;border:none;background:none;color:var(--muted);font-size:18px}
+  .cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .cp-chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:14px}
+  .cp-chips .cp-mas{margin-left:auto;border-style:dashed;border-color:var(--accent-light);color:var(--accent-light)}
+  .cp-tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
+  .cp-tot b{display:block;font-family:"Kanit",sans-serif;font-size:28px;line-height:1.2}
+  .cp-tot span{font-size:13px;color:var(--muted)}
+  .cp-tot .cp-falta{border:2px solid var(--accent-light)}
+  .cp-tot .cp-falta small,.cp-tot .cp-falta b{color:var(--accent-light)}
+  .cp-pie{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
+  .cp-pie .cp-fecha{flex:1}
+  .cp-pie .addbtn{width:auto;margin:0;padding-left:22px;padding-right:22px}
+  .cpbar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;margin:2px 0}
+  .cpbar i{display:block;height:100%;background:var(--good)}
+  @media (max-width:640px){
+    .cp-res{grid-template-columns:1fr 1fr}.cp-res .cp-ev{display:none}
+    .cp-parte{flex-wrap:wrap}.cp-met{width:100%}.cp-met button{flex:1}
+    .cp-chips .cp-mas{margin-left:0;width:100%}
+    .cp-tot b{font-size:22px}
+    .cp-pie{flex-direction:column;align-items:stretch}.cp-pie .addbtn{width:100%}
+    .cp-pie .addbtn.alt{order:2}
+  }
   /* ---------- Cotización en PDF (v2.15.1) ---------- */
   .cpdf{display:flex;gap:22px;margin-top:12px}
   .cpdf-prev{width:340px;flex:none;display:flex;flex-direction:column;gap:8px}
@@ -961,8 +996,9 @@
           <div class="crl"><span id="cq_lin">0 personas × $0</span><b id="cq_sub">$0</b></div>
           <div class="crl hidden" id="cq_ivarow"><span>IVA 16%</span><b id="cq_iva">$0</b></div>
           <div class="crl big"><span>Total</span><b id="cq_tot">$0</b></div>
-          <div class="crl"><span>Anticipo 50% para confirmar</span><b id="cq_ant">$0</b></div>
-          <div class="crl"><span>Saldo antes del evento</span><b id="cq_sal">$0</b></div>
+          <div class="crl"><span id="cq_antl">Anticipo 50% para confirmar</span><b id="cq_ant">$0</b></div>
+          <div class="cpbar hidden" id="cq_pbar"><i style="width:0"></i></div>
+          <div class="crl" id="cq_salrow"><span id="cq_sall">Saldo antes del evento</span><b id="cq_sal">$0</b></div>
           <div class="crl"><span>Válida hasta</span><b id="cq_vig">—</b></div>
           <div class="priv">
             <small>Solo para ti · no sale para el cliente</small>
@@ -1614,7 +1650,7 @@ function siguientePaso(c, est){
     return {txt: v<=0 ? 'Vence hoy' : `Vence en ${v} día${v===1?'':'s'}`, warn: v<=2};
   }
   if(est==='Vencida') return {txt:'Dar seguimiento o rechazar'};
-  if(est==='Confirmada') return {txt:`Saldo ${fmt(c['Saldo'])} antes del ${fechaCorta(c['Fecha evento'])}`, warn: dias!=null && dias<=3};
+  if(est==='Confirmada') return {txt:`Falta ${fmt(faltaCot(c))} antes del ${fechaCorta(c['Fecha evento'])}`, warn: dias!=null && dias<=3};
   if(est==='Liquidada') return {txt: dias!=null && dias<=0 ? 'Convertir en venta' : `Evento ${fechaCorta(c['Fecha evento'])}`, warn: dias!=null && dias<=0};
   if(est==='Convertida') return {txt:`Ticket ${c['Ticket venta'] || c['Folio']}`};
   if(est==='Rechazada') return {txt: c['Motivo rechazo'] ? 'Motivo: ' + c['Motivo rechazo'] : 'Rechazada'};
@@ -1688,6 +1724,20 @@ function calcCot(){
   T('cq_sub').textContent = fmt(sub); T('cq_iva').textContent = fmt(iva);
   T('cq_ivarow').classList.toggle('hidden', !iva);
   T('cq_tot').textContent = fmt(tot); T('cq_ant').textContent = fmt(ant); T('cq_sal').textContent = fmt(tot-ant);
+  const pag = pagadoCot(cot);
+  T('cq_antl').textContent = `Anticipo ${Math.round(COT_CFG.anticipo*100)}% para confirmar`;
+  T('cq_sall').textContent = 'Saldo antes del evento';
+  T('cq_salrow').style.color = '';
+  T('cq_pbar').classList.toggle('hidden', !(pag>0));
+  if(pag>0){
+    const mets = [cot['Método anticipo'], num(cot['Saldo pagado'])>0 ? cot['Método saldo'] : ''].filter(Boolean);
+    T('cq_antl').textContent = `Pagado (${[...new Set(mets)].join(' + ')})`;
+    T('cq_ant').textContent = fmt(pag);
+    T('cq_sall').textContent = 'Falta por cobrar';
+    T('cq_sal').textContent = fmt(faltaCot(cot));
+    T('cq_salrow').style.color = faltaCot(cot)>0 ? 'var(--accent-light)' : '';
+    T('cq_pbar').firstElementChild.style.width = Math.min(100, Math.round(pag/(tot||1)*100)) + '%';
+  }
   T('cq_vig').textContent = cot['Válida hasta'] ? fechaCorta(cot['Válida hasta']) : `${COT_CFG.vigenciaDias} días al enviar`;
   T('cq_mar').textContent = mar==null ? '—' : mar + '%';
   T('cq_cos').textContent = fmt(cos);
@@ -1709,7 +1759,7 @@ function renderBotonesCot(est){
   let b = [], txt = '';
   if(est==='Borrador'){ b = [['Guardar','guardarCot()'],['Compartir','compartirCot()',1]]; if(cot['Zona']==='Fuera') txt = 'Fuera del área metropolitana: al compartir confirmas que revisaste el caso.'; }
   else if(est==='Enviada' || est==='Vencida'){ b = [['Rechazada','rechazarCot()'],['Registrar anticipo','pagoCot(\'anticipo\')',1]]; txt = 'Si cambias algo, toca Guardar y luego Reenviar PDF.'; }
-  else if(est==='Confirmada'){ b = [['Rechazada','rechazarCot()'],['Registrar saldo','pagoCot(\'saldo\')',1]]; txt = `Anticipo de ${fmt(cot['Anticipo pagado'])} recibido el ${fechaCorta(cot['Fecha anticipo'])}.`; }
+  else if(est==='Confirmada'){ b = [['Rechazada','rechazarCot()'],[`Registrar saldo ${fmt(faltaCot(cot))}`,'pagoCot(\'saldo\')',1]]; txt = `Anticipo de ${fmt(cot['Anticipo pagado'])} (${cot['Método anticipo']||''}) recibido el ${fechaCorta(cot['Fecha anticipo'])}.` + (num(cot['Saldo pagado'])>0 ? ` Abono de ${fmt(cot['Saldo pagado'])} el ${fechaCorta(cot['Fecha saldo'])}.` : ''); }
   else if(est==='Liquidada'){ b = [['Compartir','compartirCot()'],['Convertir en venta','convertirCot()',1]]; txt = 'El día del evento, convierte la cotización en venta.'; }
   else if(est==='Convertida'){ txt = `Registrada en Ventas con el ticket ${cot['Ticket venta'] || cot['Folio']}.`; }
   else if(est==='Rechazada'){ txt = cot['Motivo rechazo'] ? `Rechazada. Motivo: ${cot['Motivo rechazo']}.` : 'Rechazada.'; }
@@ -2019,36 +2069,107 @@ async function copiarMsgCot(){
   catch(e){ const r = document.createRange(); r.selectNodeContents(document.getElementById('cq_msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selecciona y copia el mensaje', true); }
 }
 
+/* ---------- Pagos de la cotización (v2.15.2): anticipo parcial, efectivo y pago en dos métodos ---------- */
+function pagadoCot(c){ return num(c['Anticipo pagado']) + num(c['Saldo pagado']); }
+function faltaCot(c){ return Math.max(0, num(c['Total']) - pagadoCot(c)); }
+let pagoCotSt = null;   // {tipo, partes:[{monto, metodo}]}
+
 function pagoCot(tipo){
-  const esperado = tipo==='anticipo' ? cot['Anticipo'] : Math.max(0, num(cot['Total']) - num(cot['Anticipo pagado']));
-  cobro = {metodo:null};
+  const total = num(cot['Total']), falta = faltaCot(cot);
+  const sugerido = tipo==='anticipo' ? num(cot['Anticipo']) : falta;
+  pagoCotSt = {tipo, partes: [{monto: '', metodo: 'Efectivo'}]};
+  const atajos = tipo==='anticipo'
+    ? [[`${Math.round(COT_CFG.anticipo*100)}% · ${fmt(sugerido)}`, sugerido], [`Todo · ${fmt(total)}`, total]]
+    : [[`Lo que falta · ${fmt(falta)}`, falta]];
   document.getElementById('modalRoot').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
-      <div class="sheet">
-        <h2>${tipo==='anticipo'?'Registrar anticipo':'Registrar saldo'} · ${esc(cot['Folio']||'')}</h2>
-        <label for="cq_pmonto">Monto recibido</label>
-        <input type="number" id="cq_pmonto" inputmode="decimal" placeholder="Esperado ${fmt(esperado)}">
-        <button class="payopt" style="margin-top:8px" onclick="document.getElementById('cq_pmonto').value=${esperado}">Monto completo: ${fmt(esperado)}</button>
-        <label>Método</label>
-        <div class="paysel" id="cq_pmet">${['Efectivo','Tarjeta','Transferencia'].map(m=>`<button onclick="cobro.metodo='${m}';document.querySelectorAll('#cq_pmet button').forEach(b=>b.classList.toggle('on',b.textContent==='${m}'))">${m}</button>`).join('')}</div>
-        <label for="cq_pfecha">Fecha</label><input type="date" id="cq_pfecha" value="${hoy()}">
-        <button class="addbtn" onclick="confirmarPagoCot('${tipo}')">Guardar ${tipo}</button>
-        <button class="addbtn alt" onclick="cerrarModal()">Cancelar</button>
+      <div class="sheet wide cpago">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">${tipo==='anticipo'?'Registrar anticipo':'Registrar saldo'}${cot['Folio'] ? ' · ' + esc(cot['Folio']) : ''}</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px;min-width:44px;min-height:44px">✕</button></div>
+        <div class="cp-res">
+          <div><small>Total del evento</small><b>${fmt(total)}</b></div>
+          ${tipo==='anticipo' ? `<div><small>Anticipo sugerido ${Math.round(COT_CFG.anticipo*100)}%</small><b>${fmt(sugerido)}</b></div>`
+                              : `<div><small>Ya pagado</small><b>${fmt(pagadoCot(cot))}</b></div>`}
+          <div class="cp-ev"><small>Evento</small><b>${esc(fechaCorta(cot['Fecha evento']))}</b></div>
+        </div>
+        <div class="ttl">¿Cuánto te dieron y cómo?</div>
+        <div id="cp_partes"></div>
+        <div class="cp-chips">${atajos.map(([t,v])=>`<button type="button" onclick="pagoAtajo(${v})">${t}</button>`).join('')}
+          <button type="button" class="cp-mas" id="cp_mas" onclick="pagoOtraParte()">+ Parte en otro método</button></div>
+        <div class="cp-tot">
+          <div><small>Recibido hoy</small><b id="cp_rec">$0</b><span id="cp_recn"></span></div>
+          <div class="cp-falta"><small>Falta por cobrar</small><b id="cp_falta">${fmt(falta)}</b><span>Antes del evento o de la entrega</span></div>
+        </div>
+        <p class="hint" id="cp_nota" style="margin:0"></p>
+        <div class="cp-pie">
+          <div class="cp-fecha"><label for="cq_pfecha">Fecha del pago</label><input type="date" id="cq_pfecha" value="${hoy()}"></div>
+          <button class="addbtn alt" onclick="cerrarModal()">Cancelar</button>
+          <button class="addbtn" onclick="confirmarPagoCot()">Guardar ${tipo}</button>
+        </div>
       </div>
     </div>`;
+  renderPartesPago();
+  setTimeout(()=>enfocar && enfocar('cp_m0'), 50);
 }
-function confirmarPagoCot(tipo){
-  const monto = num(val('cq_pmonto'));
-  if(!(monto>0)){ toast('Escribe el monto recibido', true); return; }
-  if(!cobro.metodo){ toast('Elige el método de pago', true); return; }
+
+function renderPartesPago(){
+  const st = pagoCotSt;
+  document.getElementById('cp_partes').innerHTML = st.partes.map((p,i)=>`
+    <div class="cp-parte">
+      <label class="cp-monto"><span>$</span><input type="number" id="cp_m${i}" inputmode="decimal" aria-label="Monto recibido" placeholder="0" value="${p.monto}" oninput="pagoCotSt.partes[${i}].monto=this.value;calcPagoCot()"></label>
+      <div class="cp-met">${['Efectivo','Transferencia','Tarjeta'].map(m=>`<button type="button" class="${p.metodo===m?'on':''}" onclick="pagoCotSt.partes[${i}].metodo='${m}';renderPartesPago()">${m}</button>`).join('')}</div>
+      ${i>0 ? `<button type="button" class="cp-quitar" aria-label="Quitar este pago" onclick="pagoCotSt.partes.splice(${i},1);renderPartesPago()">✕</button>` : ''}
+    </div>`).join('');
+  document.getElementById('cp_mas').classList.toggle('hidden', st.partes.length>=2);
+  calcPagoCot();
+}
+function pagoAtajo(v){ pagoCotSt.partes = [{monto: String(v), metodo: pagoCotSt.partes[0].metodo}]; renderPartesPago(); }
+function pagoOtraParte(){
+  const usado = pagoCotSt.partes[0].metodo;
+  pagoCotSt.partes.push({monto:'', metodo: usado==='Efectivo' ? 'Transferencia' : 'Efectivo'});
+  renderPartesPago();
+  setTimeout(()=>document.getElementById('cp_m1')?.focus(), 50);
+}
+function recibidoPago(){ return pagoCotSt.partes.reduce((s,p)=>s+num(p.monto),0); }
+function calcPagoCot(){
+  const st = pagoCotSt, total = num(cot['Total']);
+  const rec = recibidoPago(), antes = pagadoCot(cot), falta = Math.max(0, total - antes - rec);
+  document.getElementById('cp_rec').textContent = fmt(rec);
+  const metodos = st.partes.filter(p=>num(p.monto)>0).map(p=>p.metodo);
+  document.getElementById('cp_recn').textContent = rec>0 ? `${metodos.join(' + ')} · ${Math.round((antes+rec)/total*100)}% del total` : '';
+  document.getElementById('cp_falta').textContent = fmt(falta);
+  let nota = '';
+  if(rec > total - antes) nota = `Es más de lo que falta (${fmt(total - antes)}). Revisa el monto.`;
+  else if(st.tipo==='anticipo' && rec>0 && rec < num(cot['Anticipo'])) nota = `Es menos del ${Math.round(COT_CFG.anticipo*100)}%. Puedes guardarlo; la fecha queda apartada.`;
+  else if(rec>0 && falta>0) nota = st.tipo==='anticipo' ? `Con eso la fecha queda apartada. Cuando te den los ${fmt(falta)}, tocas Registrar saldo y ya viene llenado con lo que falta.`
+                                                       : `Queda pendiente ${fmt(falta)}. Puedes registrar otro pago después.`;
+  else if(rec>0) nota = 'Con esto queda liquidada.';
+  document.getElementById('cp_nota').textContent = nota;
+}
+
+function confirmarPagoCot(){
+  const st = pagoCotSt, rec = recibidoPago(), total = num(cot['Total']);
+  if(!(rec>0)){ toast('Escribe el monto recibido', true); return; }
+  if(rec > total - pagadoCot(cot) + 0.5){ toast('Es más de lo que falta por cobrar', true); return; }
+  const partes = st.partes.filter(p=>num(p.monto)>0);
+  const principal = partes.slice().sort((a,b)=>num(b.monto)-num(a.monto))[0].metodo;   // el de mayor monto va a Ventas
   const f = val('cq_pfecha') || hoy();
-  const ok = tipo==='anticipo'
-    ? guardarCot({'Estado':'Confirmada', 'Anticipo pagado': monto, 'Método anticipo': cobro.metodo, 'Fecha anticipo': f}, true)
-    : guardarCot({'Estado':'Liquidada', 'Saldo pagado': monto, 'Método saldo': cobro.metodo, 'Fecha saldo': f}, true);
-  if(!ok) return;
+  const detalle = partes.length>1 ? `${st.tipo==='anticipo'?'Anticipo':'Saldo'} ${f}: ${partes.map(p=>`${p.metodo} ${fmt(p.monto)}`).join(' + ')}` : '';
+  const notas = detalle ? [cot['Notas'], detalle].filter(Boolean).join(' · ') : cot['Notas'];
+  let cambios;
+  if(st.tipo==='anticipo'){
+    cambios = {'Estado':'Confirmada', 'Anticipo pagado': rec, 'Método anticipo': principal, 'Fecha anticipo': f, 'Notas': notas};
+  } else {
+    const saldo = num(cot['Saldo pagado']) + rec;
+    cambios = {'Saldo pagado': saldo, 'Método saldo': principal, 'Fecha saldo': f, 'Notas': notas,
+               'Estado': num(cot['Anticipo pagado']) + saldo >= total - 0.5 ? 'Liquidada' : 'Confirmada'};
+  }
+  if(detalle){ const n = document.getElementById('cq_notas'); if(n) n.value = notas; }   // calcCot lee Notas del formulario
+  if(!guardarCot(cambios, true)) return;
   cerrarModal();
   llenarFormCot(); calcCot();
-  toast(tipo==='anticipo' ? 'Anticipo registrado: fecha apartada' : 'Saldo registrado');
+  const falta = faltaCot(cot);
+  toast(st.tipo==='anticipo' ? `Anticipo registrado: fecha apartada${falta?' · faltan '+fmt(falta):''}` : falta ? `Pago registrado · faltan ${fmt(falta)}` : 'Saldo registrado: liquidada');
 }
 
 function rechazarCot(){
