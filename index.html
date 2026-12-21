@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Kanit:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Kanit:wght@600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1B263B">
@@ -706,6 +706,95 @@
   .sinred{background:rgba(227,100,20,.14);border:1px solid var(--accent-dark);border-radius:10px;padding:10px 12px;color:var(--accent-light);font-size:14px;line-height:1.4;margin-bottom:12px}
   .sinred small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 
+  /* ---------- Cotización en PDF (v2.15.1) ---------- */
+  .cpdf{display:flex;gap:22px;margin-top:12px}
+  .cpdf-prev{width:340px;flex:none;display:flex;flex-direction:column;gap:8px}
+  .cpdf-acc{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .cpdf .ttl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cpdf-hoja{background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);aspect-ratio:8.5/11;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;border:none;padding:0}
+  .cpdf-hoja img{width:100%;height:100%;object-fit:contain;display:block}
+  .cpdf-hoja span{color:#6B6F78;font-size:14px}
+  .cpdf .fname{font-size:13px;color:var(--muted);word-break:break-all}
+  .cpdf .bigshare{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;font-size:17px;margin:0}
+  .cpdf .bigshare:disabled{opacity:.5}
+  .cpdf .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cpdf .dos button,.cpdf .dos a{margin:0;min-height:48px}
+  .cpdf .sep{height:1px;background:var(--border);margin:4px 0}
+  .cpdf .msgbox{white-space:pre-line}
+  .cpdf .hint{margin:0}
+  .cpdf-cel{display:none}
+  .cpdf-inc{display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+  .cpdf .solo-c{display:none}
+  @media (max-width:760px), (orientation:portrait){
+    .cpdf{flex-direction:column;gap:12px}
+    .cpdf-prev{width:auto;flex-direction:row;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px}
+    .cpdf-prev .ttl{display:none}
+    .cpdf-hoja{width:84px;flex:none}
+    .cpdf-inc{display:block}
+    .cpdf-cel{display:block}
+    .cpdf .solo-l{display:none}
+    .cpdf .solo-c{display:inline}
+    .cpdf-inc{order:-2}
+    .cpdf-acc>.ttl:first-child{order:-1}
+  }
+  .cpdf-inc ul{list-style:none;margin:6px 0 0;padding:0}
+  .cpdf-inc li{padding:6px 0;border-bottom:1px solid var(--card2);font-size:15px}
+  .cpdf-inc li:last-child{border-bottom:none}
+  .cpdf-inc li::before{content:"★ ";color:var(--accent)}
+  .pdfver{z-index:300;align-items:center;justify-content:center;display:flex;padding:16px}
+  .pdfver-in{position:relative;max-width:820px;max-height:100%;overflow:auto}
+  .pdfver-in img{width:100%;display:block;border-radius:4px}
+  .pdfver-x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:22px;border:none;background:#1B263B;color:#FFF8F0;font-size:18px}
+  /* Hoja carta que se fotografía para el PDF (fuera de pantalla) */
+  .pcarta-caja{position:fixed;left:-10000px;top:0;width:816px;pointer-events:none}
+  .pcarta{width:816px;height:1056px;box-sizing:border-box;background:#fff;color:#353535;font-family:"Archivo",Arial,sans-serif;font-size:13.5px;line-height:1.5;display:flex;flex-direction:column}
+  .pcarta .pc-head{background:#1B263B;color:#FFF8F0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 48px 18px 36px;border-bottom:4px solid #E36414}
+  .pcarta .pc-crest{display:flex;align-items:center;gap:16px}
+  .pcarta .pc-crest img{width:96px;height:auto;display:block}
+  .pcarta .pc-name{font-family:"Kanit",sans-serif;font-weight:700;font-size:24px;line-height:1.05}
+  .pcarta .pc-name small{display:block;font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#F2A541;margin-top:6px}
+  .pcarta .pc-meta{text-align:right;display:flex;flex-direction:column;gap:2px}
+  .pcarta .pc-kind{font-size:11px;font-weight:700;letter-spacing:.22em;color:#F2A541;text-transform:uppercase}
+  .pcarta .pc-folio{font-family:"Kanit",sans-serif;font-weight:700;font-size:24px;line-height:1.2}
+  .pcarta .pc-d{font-size:12px;color:#C9CEDA}.pcarta .pc-d b{color:#FFF8F0}
+  .pcarta .pc-in{padding:24px 48px 20px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .pcarta .pc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;padding-bottom:14px;border-bottom:1px solid #E6DFD6}
+  .pcarta .pc-w2{grid-column:span 2}
+  .pcarta .pc-k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6B6F78;font-weight:600}
+  .pcarta .pc-v{font-weight:600;font-size:14px;margin-top:2px;color:#1B263B}
+  .pcarta .pc-p{margin:0}
+  .pcarta .pc-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+  .pcarta .pc-st{font-family:"Kanit",sans-serif;font-weight:600;font-size:15px;color:#1B263B;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .pcarta .pc-st::after{content:"";flex:1;height:1px;background:#E6DFD6}
+  .pcarta .pc-inc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .pcarta .pc-inc li::before{content:"★";color:#E36414;font-size:10px;margin-right:8px}
+  .pcarta .pc-inc small{color:#6B6F78;font-size:12px}
+  .pcarta .pc-price{background:#FFF8F0;border:1px solid #F1E4D3;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .pcarta .pc-row{display:flex;justify-content:space-between;font-size:13px}
+  .pcarta .pc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #EADBC6;padding-top:10px}
+  .pcarta .pc-total span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#1B263B}
+  .pcarta .pc-total strong{font-family:"Kanit",sans-serif;font-weight:700;color:#B84A00;font-size:32px;line-height:1}
+  .pcarta .pc-total em{font-family:"Archivo",sans-serif;font-style:normal;font-size:13px;font-weight:600;color:#6B6F78;margin-left:4px}
+  .pcarta .pc-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pcarta .pc-pay>div{background:#fff;padding:8px 10px;border:1px solid #EADBC6}
+  .pcarta .pc-pay .pc-first{border-color:#E36414}.pcarta .pc-first .pc-k{color:#B84A00}
+  .pcarta .pc-pv{font-weight:700;font-size:15px;color:#1B263B}
+  .pcarta .pc-n{font-size:11.5px}
+  .pcarta .pc-bank{display:grid;grid-template-columns:auto minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px 22px;align-items:end;padding:12px 16px;border:1px dashed #C9B9A4}
+  .pcarta .pc-bt{font-family:"Kanit",sans-serif;font-weight:600;font-size:14px;line-height:1.15;color:#B84A00}
+  .pcarta .pc-clabe{font-size:19px;font-weight:700;letter-spacing:.04em;color:#1B263B;white-space:nowrap}
+  .pcarta .pc-ref{grid-column:1/-1;font-size:12px}
+  .pcarta .pc-cond{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+  .pcarta .pc-cond li{padding-left:14px;position:relative}
+  .pcarta .pc-cond li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:2px;background:#E36414}
+  .pcarta .pc-cond b{color:#1B263B}.pcarta .pc-hl{color:#B84A00!important}
+  .pcarta .pc-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto}
+  .pcarta .pc-who{font-family:"Kanit",sans-serif;font-weight:600;font-size:17px;color:#1B263B}
+  .pcarta .pc-who small{display:block;font-family:"Archivo",sans-serif;font-size:12px;font-weight:400;color:#6B6F78}
+  .pcarta .pc-contact{display:flex;flex-direction:column;align-items:flex-end}
+  .pcarta .pc-tel{font-weight:700;font-size:15px;color:#1B263B}
+  .pcarta .pc-band{background:#1B263B;color:#FFF8F0;padding:12px 48px;display:flex;justify-content:space-between;font-size:12.5px}
+  .pcarta .pc-band b{color:#F2A541}.pcarta .pc-band span:last-child{color:#AEB6C6}
   /* ---------- Cierre del día (v2.15) ---------- */
   .cdias{max-width:640px;margin:0 auto 12px;align-items:center;gap:4px}
   .cdias button{font-size:14px;padding:10px 8px}
@@ -1104,7 +1193,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.15.0';
+const APP_VERSION = '2.15.1';
 
 /* =========================================================
    Catálogo
@@ -1420,7 +1509,9 @@ const COT_CFG = {
   precioPP: 130, anticipo: 0.5, vigenciaDias: 7, iva: 0.16, cazoDesde: 81, margenMin: 35, margenObj: 50,
   // Costo por persona tomado de tu Cotizador de Drive (sep 2026). Se ajusta cuando haya recetas en la hoja.
   base: {nombre:'Carnitas, cuerito, salsa y limones', costo:36.80},
-  extras: [['Gorditas',6.48],['Frijoles charros',5.52],['Chicharrón',2.78],['Tortillas',2.60],['Desechables y contenedores',3.90]],
+  // Ensalada (2026-12-21): una bolsita por persona, costo $0.50 por persona (supuesto: ajustar si es por evento).
+  extras: [['Gorditas botaneras',6.48],['Frijoles charros',5.52],['Durito botanero',2.78],['Ensalada',0.50],['Tortillas',2.60],['Desechables y contenedores',3.90]],
+  telNegocio: '444 325 8999',
   ocasiones: ['Cumpleaños','Bautizo','Boda','XV años','Familiar','Empresa','Otro']
 };
 const COT_COLS = ['Folio','ID','Creada','Actualizada','Estado','Cliente','WhatsApp','Ocasión','Fecha evento','Horario',
@@ -1437,6 +1528,8 @@ function estadoVisible(c){
   if(c['Estado']==='Enviada' && c['Válida hasta'] && String(c['Válida hasta']).slice(0,10) < hoy()) return 'Vencida';
   return c['Estado'] || 'Borrador';
 }
+// Nombres viejos de extras en cotizaciones guardadas antes de v2.15.1
+const COT_ALIAS = {'Chicharrón':'Durito botanero', 'Gorditas':'Gorditas botaneras'};
 function fechaCorta(iso){
   if(!iso) return '—';
   const [y,m,d] = String(iso).slice(0,10).split('-').map(Number);
@@ -1555,7 +1648,7 @@ function llenarFormCot(){
   set('cq_hora', cot['Horario']); set('cq_lugar', cot['Ubicación']); set('cq_pers', cot['Personas']);
   set('cq_pp', cot['Precio por persona']); set('cq_notas', cot['Notas']);
   document.getElementById('cq_ocas').innerHTML = COT_CFG.ocasiones.map(o=>`<button type="button" class="${cot['Ocasión']===o?'on':''}" onclick="setOcasion('${jsq(o)}')">${esc(o)}</button>`).join('');
-  const sel = String(cot['Extras']||'').split(',').map(s=>s.trim());
+  const sel = String(cot['Extras']||'').split(',').map(s=>COT_ALIAS[s.trim()] || s.trim());
   document.getElementById('cq_extras').innerHTML =
     `<label class="xt"><input type="checkbox" checked disabled>${esc(COT_CFG.base.nombre)}<span class="fix">Siempre</span></label>` +
     COT_CFG.extras.map(([n],i)=>`<label class="xt"><input type="checkbox" id="cq_x${i}" ${sel.includes(n)?'checked':''} onchange="calcCot()">${esc(n)}</label>`).join('');
@@ -1673,15 +1766,16 @@ function cotEnviada(item, r){
   guardarCots();
 }
 
+function ocasionMsg(c){ return !c['Ocasión'] ? '' : c['Ocasión']==='Familiar' ? ' para su evento familiar' : c['Ocasión']==='Otro' ? ' para su evento' : ' para su ' + c['Ocasión'].toLowerCase(); }
 function mensajeCot(){
   const c = cot, fact = c['Facturar']==='Sí';
   return `Hola ${String(c['Cliente']).split(' ')[0]}, le compartimos la cotización${c['Folio']?' '+c['Folio']:''} de Carnitas Estilo Clay` +
-    `${c['Ocasión']?' para su '+c['Ocasión'].toLowerCase():''} del ${fechaLarga(c['Fecha evento'])}, ${c['Personas']} personas.\n\n` +
+    `${ocasionMsg(c)} del ${fechaLarga(c['Fecha evento'])}, ${c['Personas']} personas.\n\n` +
     `Total: ${fmt(c['Total'])}${fact?' (IVA incluido)':''}\n` +
     `Anticipo para confirmar (50%): ${fmt(c['Anticipo'])}\n` +
     `Saldo antes del evento: ${fmt(c['Saldo'])}\n\n` +
-    `Incluye: ${[COT_CFG.base.nombre].concat(String(c['Extras']||'').split(',').map(s=>s.trim()).filter(Boolean)).join(', ').toLowerCase()}` +
-    `${c['Cazo']==='Sí'?', preparación en cazo en el lugar':''}. Servicio de 2 horas.\n` +
+    `Incluye:\n${incluyeCot(c).map(([n])=>'• '+n).join('\n')}\n` +
+    `${c['Cazo']==='Sí'?'Preparación en cazo en el lugar, sin costo extra.\n':''}Servicio de 2 horas.\n` +
     `Válida hasta el ${fechaLarga(c['Válida hasta'])}.`;
 }
 
@@ -1690,23 +1784,235 @@ async function compartirCot(){
   const nuevoEstado = estadoVisible(cot)==='Liquidada' ? 'Liquidada' : ['Confirmada'].includes(cot['Estado']) ? cot['Estado'] : 'Enviada';
   if(!guardarCot({'Estado': nuevoEstado, 'Válida hasta': vig}, true)) return;
   await enviarPendientes();
-  const msg = mensajeCot();
+  const msg = mensajeCortoCot();
   const tel = '52' + String(cot['WhatsApp']).slice(-10);
-  const wa = `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+  const wa = `https://wa.me/${tel}?text=${encodeURIComponent(mensajeCot())}`;
+  const telVis = String(cot['WhatsApp']).slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+  const shareIco = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+  if(cotPdf && cotPdf.url) URL.revokeObjectURL(cotPdf.url);
+  cotPdf = null;
   document.getElementById('modalRoot').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
-      <div class="sheet wide">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Compartir ${esc(cot['Folio']||'cotización')}</h2>
-        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
-        <p class="hint" style="margin:6px 0 10px">Quedó como <b>Enviada</b>, vigente hasta el ${esc(fechaLarga(vig))}.</p>
-        <div class="msgbox" id="cq_msg">${esc(msg)}</div>
-        <button class="addbtn" onclick="copiarMsgCot()">Copiar mensaje</button>
-        <a class="addbtn alt" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp con ${esc(String(cot['WhatsApp']))}</a>
-        <p class="hint">Si la tablet no tiene WhatsApp, copia el mensaje y mándalo desde tu celular.</p>
+      <div class="sheet wide" style="max-width:1060px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Compartir ${esc(cot['Folio']||'cotización')}</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px;min-width:44px;min-height:44px">✕</button></div>
+        <p class="hint" style="margin:2px 0 0">${esc(cot['Cliente'])} · ${esc(cot['Personas'])} personas · ${esc(fechaLarga(cot['Fecha evento']))} · <b>${esc(estadoVisible(cot))}</b>, vigente hasta el ${esc(fechaLarga(vig))}</p>
+        <div class="cpdf">
+          <div class="cpdf-prev">
+            <div class="ttl">1 · Documento para el cliente</div>
+            <button class="cpdf-hoja" id="cq_pdfprev" onclick="verPdfCot()" aria-label="Ver PDF completo"><span>Preparando PDF…</span></button>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+              <b class="cpdf-cel" style="font-size:15px">Cotización en PDF</b>
+              <span class="fname" id="cq_pdfname">Preparando…</span>
+            </div>
+          </div>
+          <div class="cpdf-acc">
+            <div class="ttl">2 · Mandarlo</div>
+            <button class="addbtn bigshare" id="cq_pdfshare" onclick="compartirPdfCot()" disabled>${shareIco}Compartir PDF por WhatsApp</button>
+            <p class="hint">Se abre el menú de compartir: eliges WhatsApp y al cliente. El PDF va adjunto con el mensaje de abajo.</p>
+            <div class="dos">
+              <button class="addbtn alt" id="cq_pdfdown" onclick="descargarPdfCot()" disabled>Descargar PDF</button>
+              <button class="addbtn alt" id="cq_pdfver" onclick="verPdfCot()" disabled>Ver PDF completo</button>
+            </div>
+            <div class="cpdf-inc"><div class="ttl">Incluye · así va en el PDF</div><ul>${incluyeCot(cot).map(([n])=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+            <div class="sep"></div>
+            <div class="ttl">Mensaje que acompaña al PDF</div>
+            <div class="msgbox" id="cq_msg">${esc(msg)}</div>
+            <div class="dos">
+              <button class="addbtn alt" onclick="copiarMsgCot()">Copiar mensaje</button>
+              <a class="addbtn alt" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box" href="${wa}" target="_blank" rel="noopener"><span class="solo-l">Solo texto a ${esc(telVis)}</span><span class="solo-c">Solo texto</span></a>
+            </div>
+            <p class="hint">¿La tablet no tiene WhatsApp? Toca <b>Descargar PDF</b> y mándalo desde tu celular. Costo y margen nunca salen en el documento.</p>
+          </div>
+        </div>
       </div>
     </div>`;
   calcCot();
+  const copia = Object.assign({}, cot, {'Válida hasta': vig});
+  try{
+    const r = await generarPdfCot(copia);
+    if(!document.getElementById('cq_pdfprev')){ URL.revokeObjectURL(r.url); return; }   // cerraron la hoja
+    cotPdf = r;
+    document.getElementById('cq_pdfprev').innerHTML = `<img src="${r.img}" alt="Vista previa del PDF">`;
+    document.getElementById('cq_pdfname').textContent = `${r.nombre} · 1 hoja · ${Math.max(1, Math.round(r.blob.size/1024))} KB`;
+    ['cq_pdfshare','cq_pdfdown','cq_pdfver'].forEach(id=>document.getElementById(id).disabled = false);
+  }catch(e){
+    const pv = document.getElementById('cq_pdfprev');
+    if(pv) pv.innerHTML = '<span>No se pudo armar el PDF</span>';
+    const nm = document.getElementById('cq_pdfname');
+    if(nm) nm.textContent = 'Revisa tu conexión (la primera vez se descarga el generador) y vuelve a tocar Compartir.';
+  }
 }
+/* =========================================================
+   Cotización en PDF (v2.15.1): carta con la marca Clay que se arma
+   en la tablet y se comparte por el menú de compartir (WhatsApp).
+   Costo y margen nunca entran al PDF.
+   ========================================================= */
+let cotPdf = null;   // {blob, file, url, img, nombre}
+
+function cargarScript(src){
+  return new Promise((ok, mal)=>{
+    if(document.querySelector(`script[data-lib="${src}"]`)) return ok();
+    const s = document.createElement('script');
+    s.src = src; s.dataset.lib = src; s.onload = ()=>ok(); s.onerror = ()=>mal(new Error('No se pudo cargar ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function librasPdf(){
+  if(!window.html2canvas) await cargarScript('lib/html2canvas.min.js');
+  if(!(window.jspdf && window.jspdf.jsPDF)) await cargarScript('lib/jspdf.umd.min.js');
+}
+
+/** Renglones de "Incluye" del PDF: uno por producto, en el orden del paquete. */
+function incluyeCot(c){
+  const sel = String(c['Extras']||'').split(',').map(s=>COT_ALIAS[s.trim()] || s.trim());
+  const r = [['Carnitas surtidas','pierna, nuca, aldilla, costilla, buche y cuerito']];
+  ['Gorditas botaneras','Frijoles charros','Durito botanero','Ensalada','Tortillas'].forEach(n=>{ if(sel.includes(n)) r.push([n,'']); });
+  r.push(['Salsa y limones','']);
+  if(sel.includes('Desechables y contenedores')){ r.push(['Desechables','platos, vasos y cubiertos']); r.push(['Contenedores de carne para cada mesa','']); }
+  return r;
+}
+
+function fechaPdf(iso){
+  if(!iso) return '—';
+  const [y,m,d] = String(iso).slice(0,10).split('-').map(Number);
+  return new Date(y, m-1, d).toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'}).replace('.', '');
+}
+function fechaEventoPdf(c){
+  if(!c['Fecha evento']) return '—';
+  const [y,m,d] = String(c['Fecha evento']).slice(0,10).split('-').map(Number);
+  const f = new Date(y, m-1, d).toLocaleDateString('es-MX', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(',', '');
+  return f.charAt(0).toUpperCase() + f.slice(1) + (c['Horario'] ? ', ' + c['Horario'] : '');
+}
+
+/** HTML de la hoja carta (816 × 1056 px = 8.5 × 11 in a 96 dpi). */
+function cartaCotHTML(c, emitida){
+  const folio = c['Folio'] || 'Cotización';
+  const nombre = String(c['Cliente']||'').trim().split(' ')[0];
+  const p = num(c['Personas']), iva = num(c['IVA']);
+  const evento = c['Ocasión'] ? (c['Ocasión']==='Familiar' ? 'Evento familiar' : c['Ocasión']) : 'Evento';
+  const cta = (cuenta||[]).filter(r=>r[0] && String(r[1]||'').trim());
+  const dato = re => (cta.find(r=>re.test(r[0]))||[])[1] || '';
+  const clabe = dato(/clabe/i), benef = dato(/benef|titular|nombre/i), banco = dato(/banco/i);
+  const banca = clabe ? `
+      <section class="pc-bank">
+        <div class="pc-bt">Datos para<br>su anticipo</div>
+        <div><div class="pc-k">CLABE</div><div class="pc-clabe">${esc(formatoClabe(clabe))}</div></div>
+        <div>${benef ? `<div class="pc-k">Beneficiario</div><div class="pc-v">${esc(benef)}</div>` : ''}</div>
+        <div>${banco ? `<div class="pc-k">Banco</div><div class="pc-v">${esc(banco)}</div>` : ''}</div>
+        <div class="pc-ref">${c['Folio'] ? `Ponga el folio <b>${esc(folio)}</b> como concepto y envíenos` : 'Ponga su nombre como concepto y envíenos'} su comprobante por WhatsApp.</div>
+      </section>` : `
+      <section class="pc-bank"><div class="pc-bt">Datos para<br>su anticipo</div><div class="pc-ref" style="grid-column:2/-1">Le enviamos los datos para transferencia por WhatsApp.</div></section>`;
+  const cazo = p >= COT_CFG.cazoDesde
+    ? `Por ser un evento de más de ${COT_CFG.cazoDesde-1} personas, <b class="pc-hl">preparamos las carnitas en el lugar, en cazo, sin costo adicional</b>.`
+    : 'Entregamos las carnitas listas, en contenedores, en el lugar acordado.';
+  return `
+  <article class="pcarta">
+    <header class="pc-head">
+      <div class="pc-crest"><img src="escudo.jpg" alt=""><div class="pc-name">Carnitas<br>Estilo Clay<small>Carnitas para eventos</small></div></div>
+      <div class="pc-meta"><span class="pc-kind">Cotización de evento</span><span class="pc-folio">${esc(folio)}</span>
+        <span class="pc-d">Emitida <b>${esc(fechaPdf(emitida))}</b></span><span class="pc-d">Válida hasta <b>${esc(fechaPdf(c['Válida hasta']))}</b></span></div>
+    </header>
+    <div class="pc-in">
+      <section class="pc-facts">
+        <div class="pc-w2"><div class="pc-k">Cliente</div><div class="pc-v">${esc(c['Cliente'])}</div></div>
+        <div><div class="pc-k">Evento</div><div class="pc-v">${esc(evento)}</div></div>
+        <div><div class="pc-k">Personas</div><div class="pc-v">${p}</div></div>
+        <div class="pc-w2"><div class="pc-k">Fecha y hora</div><div class="pc-v">${esc(fechaEventoPdf(c))}</div></div>
+        <div class="pc-w2"><div class="pc-k">Lugar</div><div class="pc-v">${esc(c['Ubicación'] || 'Por confirmar')}</div></div>
+      </section>
+      <p class="pc-p">Estimado(a) ${esc(nombre)}: gracias por considerar a Carnitas Estilo Clay para su evento. Le compartimos nuestra propuesta, preparada con carne fresca y la receta de siempre.</p>
+      <div class="pc-body">
+        <section><h3 class="pc-st">Incluye</h3>
+          <ul class="pc-inc">${incluyeCot(c).map(([n,s])=>`<li>${esc(n)}${s?` <small>${esc(s)}</small>`:''}</li>`).join('')}</ul>
+        </section>
+        <section class="pc-price">
+          <div class="pc-row"><span>${p} personas × ${fmt(c['Precio por persona'])}</span><span>por persona</span></div>
+          ${iva ? `<div class="pc-row"><span>Subtotal <b>${fmt(c['Subtotal'])}</b></span><span>IVA 16% <b>${fmt(iva)}</b></span></div>` : ''}
+          <div class="pc-total"><span>Total</span><strong>${fmt(c['Total'])}<em>MXN</em></strong></div>
+          <div class="pc-pay">
+            <div class="pc-first"><div class="pc-k">Anticipo ${Math.round(COT_CFG.anticipo*100)}%</div><div class="pc-pv">${fmt(c['Anticipo'])}</div><div class="pc-n">Para confirmar la fecha</div></div>
+            <div><div class="pc-k">Saldo</div><div class="pc-pv">${fmt(c['Saldo'])}</div><div class="pc-n">Antes del evento o de la entrega</div></div>
+          </div>
+        </section>
+      </div>
+      ${banca}
+      <section><h3 class="pc-st">Condiciones del servicio</h3>
+        <ul class="pc-cond">
+          <li>La fecha queda apartada al recibir el <b>anticipo del ${Math.round(COT_CFG.anticipo*100)}%</b>. El saldo se liquida <b>antes del evento o de la entrega</b>.</li>
+          <li>Esta cotización es válida por <b>${COT_CFG.vigenciaDias} días</b> a partir de su emisión; después, el precio puede cambiar.</li>
+          <li>${iva ? 'Precios en pesos mexicanos, <b>IVA incluido en el total</b>.' : 'Precios en pesos mexicanos.'}</li>
+          <li>${cazo}</li>
+          <li>Servicio de <b>2 horas</b>, únicamente en el área metropolitana de San Luis Potosí.</li>
+        </ul>
+      </section>
+      <p class="pc-p">Quedamos atentos a su confirmación y a cualquier duda o ajuste que necesite.</p>
+      <footer class="pc-sign"><div class="pc-who">Carnitas Estilo Clay<small>San Luis Potosí, S.L.P.</small></div>
+        <div class="pc-contact"><span class="pc-k">Tel / WhatsApp</span><span class="pc-tel">${esc(COT_CFG.telNegocio)}</span></div></footer>
+    </div>
+    <div class="pc-band"><span><b>Importante:</b> somos un servicio de comida; no incluye servicio de meseros.</span><span>${c['Folio'] ? 'Folio ' + esc(folio) : ''}</span></div>
+  </article>`;
+}
+
+/** Arma el PDF (una hoja carta) a partir de la cotización abierta. */
+async function generarPdfCot(c){
+  await librasPdf();
+  const caja = document.createElement('div');
+  caja.className = 'pcarta-caja';
+  caja.innerHTML = cartaCotHTML(c, hoy());
+  document.body.appendChild(caja);
+  try{
+    const img = caja.querySelector('img');
+    if(img && !img.complete) await new Promise(r=>{ img.onload = img.onerror = r; });
+    if(document.fonts){ await Promise.all(['700 24px Kanit','600 15px Kanit','400 13px Archivo','700 13px Archivo'].map(f=>document.fonts.load(f).catch(()=>{}))); await document.fonts.ready; }
+    const canvas = await html2canvas(caja.firstElementChild, {scale: 2, backgroundColor: '#FFFFFF', useCORS: true, logging: false});
+    const jpg = canvas.toDataURL('image/jpeg', 0.88);
+    const pdf = new window.jspdf.jsPDF({unit: 'pt', format: 'letter', orientation: 'portrait'});
+    pdf.setProperties({title: `Cotización ${c['Folio']||''} · Carnitas Estilo Clay`, author: 'Carnitas Estilo Clay'});
+    pdf.addImage(jpg, 'JPEG', 0, 0, 612, 792);
+    const blob = pdf.output('blob');
+    const limpio = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+    const nombre = `Cotizacion_${limpio(c['Folio']) || 'Clay'}_${limpio(c['Cliente'])}.pdf`;
+    return {blob, nombre, img: jpg, url: URL.createObjectURL(blob),
+            file: (typeof File==='function') ? new File([blob], nombre, {type: 'application/pdf'}) : null};
+  } finally { caja.remove(); }
+}
+
+/** Mensaje corto que acompaña al PDF. */
+function mensajeCortoCot(){
+  const c = cot;
+  return `Hola ${String(c['Cliente']).split(' ')[0]}, le compartimos la cotización${c['Folio']?' '+c['Folio']:''} de Carnitas Estilo Clay` +
+    `${ocasionMsg(c)} del ${fechaLarga(c['Fecha evento'])}, ${c['Personas']} personas.\n` +
+    `Total: ${fmt(c['Total'])} · Anticipo: ${fmt(c['Anticipo'])}.\n` +
+    `En el PDF van los detalles y los datos para su anticipo.`;
+}
+
+async function compartirPdfCot(){
+  if(!cotPdf) return;
+  const texto = document.getElementById('cq_msg').textContent;
+  if(cotPdf.file && navigator.canShare && navigator.canShare({files: [cotPdf.file]})){
+    try{ await navigator.share({files: [cotPdf.file], text: texto, title: cotPdf.nombre}); }
+    catch(e){ if(e && e.name!=='AbortError') toast('No se pudo compartir: usa Descargar PDF', true); }
+    return;
+  }
+  descargarPdfCot();
+  toast('Esta tablet no comparte archivos: se descargó el PDF para que lo adjuntes', true);
+}
+function descargarPdfCot(){
+  if(!cotPdf) return;
+  const a = document.createElement('a');
+  a.href = cotPdf.url; a.download = cotPdf.nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function verPdfCot(){
+  if(!cotPdf) return;
+  const v = document.createElement('div');
+  v.className = 'overlay pdfver';
+  v.onclick = ()=>v.remove();
+  v.innerHTML = `<div class="pdfver-in"><button class="pdfver-x" aria-label="Cerrar">✕</button><img src="${cotPdf.img}" alt="Vista completa del PDF de la cotización"></div>`;
+  document.body.appendChild(v);
+}
+
 async function copiarMsgCot(){
   const txt = document.getElementById('cq_msg').textContent;
   try{ await navigator.clipboard.writeText(txt); toast('Mensaje copiado'); }
