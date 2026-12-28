@@ -893,6 +893,8 @@
   .ptab .num{text-align:right}.ptab small{display:block;color:var(--muted);font-size:11px}
   #cierreAviso{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;margin:0 0 10px}
   #cierreAviso.hidden{display:none}
+  #fechaAviso{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;margin:0 0 10px}
+  #fechaAviso.hidden{display:none}
   @media (max-width:980px), (orientation:portrait){
     .cwrap{flex-direction:column;align-items:stretch}
     .cside{width:auto;position:static}
@@ -925,6 +927,7 @@
   <div id="pdAviso" class="pdaviso hidden" role="alert"></div>
 
   <div id="view-inicio">
+    <button type="button" id="fechaAviso" class="sinred hidden" onclick="planSem=this.dataset.sem||null;irVista('asuetos')"></button>
     <button type="button" id="cierreAviso" class="sinred hidden" onclick="abrirCierre(hoy())"><b>Falta el cierre de hoy.</b> Toca aquí para capturar lo que sobró de charros, gordas, durito, tortillas y carnitas.</button>
     <div class="brandhero"><svg viewBox="50 10 615 668" role="img" aria-label="Carnitas Estilo Clay"><use href="#crest-g"/></svg></div>
     <div class="navgrid" id="navgrid">
@@ -1241,7 +1244,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.15.3';
+const APP_VERSION = '2.16.0';
 
 /* =========================================================
    Catálogo
@@ -1546,7 +1549,7 @@ function irVista(v){
   if(v==='costos'){ renderCostos(); if(servicioListo() && (!costosAuto || Date.now()-num(costosAuto.t) > 6*3600e3)) calcularCostosAuto(true); }
   if(v==='dia'){ modoVentas==='semana' ? irSemana(semanaActual || semanaDe(hoy())) : irDia(diaActual || hoy()); }
   if(v==='cierre'){ irCierre(); }
-  if(v==='inicio'){ avisoCierre(); acomodarMenu(); }
+  if(v==='inicio'){ avisoCierre(); avisoFecha(); acomodarMenu(); }
   window.scrollTo(0,0);
 }
 /* =========================================================
@@ -3967,6 +3970,10 @@ const FECHAS_PUBLICADAS = {
     ['sanluis','fenapo','FENAPO','Por confirmar','San Luis','2026-08-07','2026-08-30','Feria Nacional Potosina 2026: 7 – 30 ago'],
     ['sanluis','maestro-primaria-slp','Día del Maestro de Primaria (SLP)','Por confirmar','San Luis','2026-10-03','2026-10-05','SEGE: lunes 5 oct sin clases en primaria'],
     ['sanluis','xantolo','Xantolo (megapuente escolar SLP)','Baja','San Luis','2026-10-29','2026-11-02','Gobierno de SLP: 29 oct – 2 nov sin clases']
+  ],
+  // SEP 2026-2027. Los viernes de Consejo Técnico no se cargan: en 2026 (25 sep, 27 nov) la venta no bajó.
+  2027: [
+    ['sep','vacaciones-semana-santa','Vacaciones de Semana Santa (SEP)','Baja','SEP','2027-03-22','2027-04-03','SEP 2026-2027: 22 mar – 3 abr, regreso el lunes 5 abr']
   ]
 };
 function festivosMX(y){
@@ -3982,6 +3989,9 @@ function festivosMX(y){
   add('oficial','trabajo','Día del Trabajo','Baja','Oficial LFT', isoDe(y,5,1));
   add('oficial','independencia','Día de la Independencia','Baja','Oficial LFT', isoDe(y,9,16));
   if((y-2024)%6===0) add('oficial','transmision','Transmisión del Poder Ejecutivo','Baja','Oficial LFT', isoDe(y,10,1));
+  // LFT art. 74 fr. IX: la jornada electoral es descanso obligatorio. Elecciones federales cada 3 años (2024, 2027, 2030…), primer domingo de junio.
+  if((y-2024)%3===0) add('oficial','jornada-electoral','Jornada electoral','Por confirmar','Oficial LFT', enesimoDia(y,6,0,1), null,
+    `Precargado · ${etiquetaFecha(enesimoDia(y,6,0,1)).toLowerCase()} · elección federal${y===2027?' y gubernatura de SLP':''}`);
   add('oficial','revolucion','Día de la Revolución','Baja','Oficial LFT', enesimoLunes(y,11,3));
   add('oficial','navidad','Navidad','Baja','Oficial LFT', isoDe(y,12,25));
   const p = pascua(y);
@@ -4125,6 +4135,7 @@ async function cargarAsuetos(silencio){
     const d = await apiGet('asuetos');
     asuetos = (d.filas||[]).map(asuDeFila).filter(a=>a.id && a.inicio);
     guardarJSON('carnitas_asuetos', asuetos);
+    avisoFecha();
     return true;
   }catch(e){
     if(!silencio) toast(/Acción no reconocida/.test(e.message) ? 'Actualiza el servicio de Apps Script a la versión 2.7' : 'No se pudieron cargar las fechas: ' + e.message, true);
@@ -5697,6 +5708,30 @@ function htmlPrepSemana(sobr){
     ${filas.length ? `<table class="ptab"><thead><tr><th scope="col">Producto</th><th scope="col" class="num">Sábado</th><th scope="col" class="num">Domingo</th></tr></thead><tbody>
       ${filas.map(P=>`<tr><th scope="row">${esc(P.k)}</th><td class="num">${S[P.k] ? esc(S[P.k].txt) : '—'}</td><td class="num">${D[P.k] ? `${esc(D[P.k].txt)}${P.regala?'':'<small>− lo que pase del sábado</small>'}` : '—'}</td></tr>`).join('')}
     </tbody></table><p class="hint">Mediana de lo que salió las últimas 4 veces (mismo día) + 10% de colchón.</p>` : `<p class="hint">Con 2 cierres del mismo día aquí aparece cuánto preparar de charros, masa, tortilla y durito.</p>`}</div>`;
+}
+
+/* ---------- Aviso de fecha atípica en Inicio (v2.16) ----------
+   Muestra el próximo fin de semana (o el de hoy, si es vie–dom) cuando trae
+   un puente o fecha que mueve la venta, con el ajuste y el pedido sugerido. */
+let fechaAvisoCarga = 0;
+function avisoFecha(){
+  const el = document.getElementById('fechaAviso'); if(!el) return;
+  const h = hoy();
+  let vie = semanaDe(h); if(sumarDias(vie,2) < h) vie = sumarDias(vie,7);
+  const as = asuetosDeSemana(vie).filter(a=>a.efecto!=='Por confirmar' || a.impacto!=null);
+  if(!as.length){ el.classList.add('hidden'); if(vistaActual==='inicio') acomodarMenu(); return; }
+  // El pedido necesita el historial semanal; se refresca en segundo plano si tiene más de 12 h
+  if(servicioListo() && (!semanal || Date.now()-num(semanal.t) > 12*3600e3) && Date.now()-fechaAvisoCarga > 600e3){
+    fechaAvisoCarga = Date.now();
+    cargarSemanal().then(avisoFecha).catch(()=>{});
+  }
+  let S = null; try{ S = modeloPronostico(semanal ? semanal.semanas : [], asuetos, h).semana(vie); }catch(e){}
+  const ajuste = S && S.principal && Math.round((S.factor-1)*100)!==0 ? ` · venta ${pctTxt(S.factor)}` : '';
+  const pedido = S && S.pedido!=null ? ` Pedido sugerido: <b>≈ ${kgTxt(S.pedido)} de carne cruda</b>.` : '';
+  el.dataset.sem = vie;
+  el.innerHTML = `<b>Fin de semana del ${fechaCorta(sumarDias(vie,1))}: ${esc(as.map(a=>a.nombre).join(' + '))}</b>${ajuste}.${pedido} Toca para planear la compra.`;
+  el.classList.remove('hidden');
+  if(vistaActual==='inicio') acomodarMenu();
 }
 
 /* ---------- Aviso en Inicio y en Ventas del día ---------- */
