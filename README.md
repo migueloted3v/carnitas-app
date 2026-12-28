@@ -6,7 +6,7 @@
 
 Captura ventas, insumos, gastos y sueldos desde el celular, sin servidor ni costos de hosting, sincronizado directo a Google Sheets.
 
-[![Versión](https://img.shields.io/badge/versión-2.16.0-E36414)]()
+[![Versión](https://img.shields.io/badge/versión-2.17.0-E36414)]()
 [![Static Site](https://img.shields.io/badge/hosting-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
 [![No Build](https://img.shields.io/badge/build-none-brightgreen)]()
 [![Backend](https://img.shields.io/badge/backend-Google%20Sheets%20%2B%20Apps%20Script-34A853?logo=googlesheets&logoColor=white)]()
@@ -72,6 +72,14 @@ Además incluye un **tablero ejecutivo** (`carnitasdashboard.html`) para revisar
   - *Tarjeta*: se registra al tocarla
   - *Transferencia*: muestra los datos de la cuenta con la CLABE en grande y agrupada para dictarla fácil; se registra hasta confirmar que llegó
 - **Botón 🏦 Datos para transferencia** para mostrar la cuenta en cualquier momento, sin perder el ticket en curso
+
+**Corregir lo capturado (v2.17)**
+- **Insumos, Gastos y Sueldos**: abajo de cada captura, la lista *Registros* muestra lo del día (‹ › o calendario para ir a otro día). Con ✎ se corrige cualquier dato, **incluida la fecha**, o se borra el registro
+- **Ventas › Día**: *Tickets del día* con ✎ para cambiar fecha, hora, cómo pagó, cantidades y totales, quitar productos o **borrar el ticket completo** (por ejemplo, un doble toque)
+- **Ventas › Día**: *Ventas perdidas registradas* con ✎ para corregir hora, categoría, kilos, piezas, monto o motivo, o borrarla
+- **Insumos › Revisar semana**: *Renglones de la semana* con ✎; se abre sola cuando hay una posible doble captura
+- La corrección cambia **el mismo renglón** de la hoja (no agrega otro). Si hay dos renglones idénticos, borra solo uno. Sin señal, la corrección espera en la cola como cualquier captura
+- Pedidos, cotizaciones, fechas, combos y costos ya se editaban desde su propia pantalla; precios y cuenta se cambian en la hoja
 
 **Diseño**
 - Funciona en **horizontal y vertical**: en horizontal el ticket va a un lado; en vertical baja a una barra fija con total y botón Cobrar, que se despliega al tocarla
@@ -215,6 +223,7 @@ Todo vive en **tu** Google Drive. La app no tiene servidor propio ni guarda tus 
 
 | Versión | Cambios |
 |---|---|
+| **2.17.0** | **Todo lo capturado se puede corregir o borrar, fecha incluida**: *Registros* por día en Insumos, Gastos y Sueldos (antes solo "Capturados hoy", sin editar Insumos ni Gastos) · *Tickets del día* y *Ventas perdidas registradas* en Ventas › Día · *Renglones de la semana* en Revisar semana · el pago de Sueldos ahora también corrige nombre, puesto y cualquier fecha · **servicio 2.17** con `editarFila` y `editarTicket` (hay que actualizar Apps Script; mientras, las correcciones esperan en la cola y las ventas se siguen enviando) |
 | **2.13.0** | **Sueldos**: ✎ *Modificar* y *Borrar pago* en Revisar semana y en "Capturados hoy" (corrige el mismo renglón de la hoja, sin duplicar) · al pagar, días y monto vienen con el último pago de cada quien y el monto se ajusta por día · servicio: acción `editarSueldo` (POST) |
 | **2.14.1** | Costos por producto: la **tortilla** ya no se calcula dividiendo la compra entre los kilos vendidos (casi toda se da con la carne y salía en ~$117/kg); ahora usa el precio de compra por kilo cuando capturas los kilos, o tu costo manual · **charros** solo con semanas donde se capturó la categoría Frijoles charros (mín. 2) · se recalculan los costos guardados en la tablet |
 | **2.16.0** | **Fechas 2027**: la precarga suma la **Jornada electoral** (LFT art. 74 fr. IX, primer domingo de junio en años de elección federal; 6 jun 2027, también gubernatura de SLP) y las **vacaciones de Semana Santa SEP 2026-2027** (22 mar – 3 abr) · **aviso en Inicio** cuando el próximo fin de semana trae un puente o fecha que mueve la venta, con el ajuste y el pedido sugerido de carne cruda; al tocarlo abre *Planear compra* en esa semana · sin cambios en el servicio |

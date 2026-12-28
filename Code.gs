@@ -1,6 +1,6 @@
 /**
  * Carnitas App — servicio web (Google Apps Script)
- * Versión: 2.15.0
+ * Versión: 2.17.0
  *
  * Vive pegado a la hoja "Carnitas Ventas" (Extensiones → Apps Script).
  * La app y el tablero le mandan y le piden datos con una clave; así la app
@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.15.0';
+const SCRIPT_VERSION = '2.17.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -152,6 +152,8 @@ function doPost(e) {
     if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
     if (body.action === 'guardarEstados')    return responder(guardarEstados(body.estados));
     if (body.action === 'editarSueldo')      return responder(editarSueldo(body));
+    if (body.action === 'editarFila')        return responder(editarFila(body));
+    if (body.action === 'editarTicket')      return responder(editarTicket(body));
     if (body.action === 'guardarCombo')      return responder(guardarCombo(body.combo));
     if (body.action === 'guardarCostos')     return responder(guardarCostos(body.costos));
     if (body.action === 'guardarCierreDia')  return responder(guardarCierreDia(body));
@@ -580,6 +582,127 @@ function editarSueldo(body) {
     }
     if (idKey) cache.put(idKey, '1', 21600);
     return { ok: true, fila: fila, borrado: !nuevo };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ---------- Corregir o borrar lo capturado (v2.17) ---------- */
+
+// Pestañas donde la app puede corregir o borrar un renglón ya capturado
+const EDITABLES = ['Insumos', 'Gastos', 'Sueldos', 'VentasPerdidas'];
+
+/** Dos celdas valen lo mismo: números con tolerancia de centavos; texto sin espacios de más. */
+function mismoValor_(a, b) {
+  const vacio = x => x === '' || x === null || x === undefined;
+  if (!vacio(a) && !vacio(b) && isFinite(Number(a)) && isFinite(Number(b))) return Math.abs(Number(a) - Number(b)) < 0.005;
+  return String(vacio(a) ? '' : a).trim() === String(vacio(b) ? '' : b).trim();
+}
+
+/**
+ * El renglón de la hoja es el que la app tiene en pantalla: mismo día (y misma hora si la trae),
+ * y las demás columnas iguales.
+ */
+function mismaFila_(fechaTxt, r, orig, ancho) {
+  const fo = String(orig[0] || ''), fr = String(fechaTxt || '');
+  if (fr.slice(0, 10) !== fo.slice(0, 10)) return false;
+  const ho = fo.slice(11, 19), hr = fr.slice(11, 19);
+  if (ho && ho !== '00:00:00' && hr && hr !== ho) return false;
+  for (let j = 1; j < Math.min(orig.length, ancho); j++) if (!mismoValor_(r[j], orig[j])) return false;
+  return true;
+}
+
+/**
+ * Corrige (nuevo = renglón) o borra (nuevo = null) un renglón de Insumos, Gastos, Sueldos o VentasPerdidas.
+ * Busca de abajo hacia arriba el renglón igual a orig y lo cambia en su lugar: no agrega otro.
+ * Si hay dos idénticos (doble toque), solo toca uno. Con id, un reintento no se aplica dos veces.
+ */
+function editarFila(body) {
+  const hoja = body.sheet, orig = body.orig, nuevo = body.nuevo;
+  if (EDITABLES.indexOf(hoja) < 0) throw new Error('Pestaña no permitida: ' + hoja);
+  if (!Array.isArray(orig) || orig.length < 2) throw new Error('Registro sin datos');
+  const cache = CacheService.getScriptCache();
+  const idKey = body.id ? 'edit_' + body.id : null;
+  if (idKey && cache.get(idKey)) return { ok: true, duplicado: true };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja(hoja);
+    const ancho = HOJAS[hoja].length;
+    const n = sh.getLastRow() - 1;
+    if (n < 1) throw new Error('No encontré ese registro en la hoja');
+    const valores = sh.getRange(2, 1, n, ancho).getValues();
+    const textos = sh.getRange(2, 1, n, 1).getDisplayValues();
+    let fila = -1;
+    for (let i = n - 1; i >= 0; i--) {
+      if (mismaFila_(fechaCelda(valores[i][0], textos[i][0]), valores[i], orig, ancho)) { fila = i + 2; break; }
+    }
+    if (fila < 0) throw new Error('No encontré ese registro en la hoja (' + hoja + ', ' + String(orig[0]).slice(0, 10) + ')');
+    if (nuevo) {
+      const r = nuevo.slice(0, ancho);
+      while (r.length < ancho) r.push('');
+      r[0] = aFecha(String(r[0]));
+      sh.getRange(fila, 1, 1, ancho).setValues([r]);
+    } else {
+      sh.deleteRow(fila);
+    }
+    if (idKey) cache.put(idKey, '1', 21600);
+    return { ok: true, fila: fila, borrado: !nuevo };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Corrige o borra un ticket completo de Ventas (todos sus renglones).
+ * fecha = día del ticket (aaaa-mm-dd), ticket = número de ticket, nuevas = renglones nuevos ([] = borrar).
+ * Los renglones nuevos quedan en el lugar del primero que tenía el ticket.
+ */
+function editarTicket(body) {
+  const fecha = String(body.fecha || '').slice(0, 10), ticket = String(body.ticket || '').trim();
+  const nuevas = Array.isArray(body.nuevas) ? body.nuevas : [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !ticket) throw new Error('Ticket sin datos');
+  const cache = CacheService.getScriptCache();
+  const idKey = body.id ? 'edit_' + body.id : null;
+  if (idKey && cache.get(idKey)) return { ok: true, duplicado: true };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja('Ventas');
+    const ancho = HOJAS.Ventas.length;
+    const n = sh.getLastRow() - 1;
+    if (n < 1) throw new Error('No encontré ese ticket en la hoja');
+    const valores = sh.getRange(2, 1, n, 2).getValues();
+    const textos = sh.getRange(2, 1, n, 1).getDisplayValues();
+    const filas = [];
+    for (let i = 0; i < n; i++) {
+      if (String(valores[i][1]).trim() === ticket && String(fechaCelda(valores[i][0], textos[i][0])).slice(0, 10) === fecha) filas.push(i + 2);
+    }
+    if (!filas.length) throw new Error('No encontré ese ticket en la hoja (' + ticket + ', ' + fecha + ')');
+    const primera = filas[0];
+    const normal = nuevas.map(f => {
+      const r = f.slice(0, ancho);
+      while (r.length < ancho) r.push('');
+      r[0] = aFecha(String(r[0]));
+      return r;
+    });
+    // Si los renglones del ticket están juntos y son los mismos, se cambian en su lugar
+    const juntos = filas[filas.length - 1] - primera === filas.length - 1;
+    if (juntos && normal.length === filas.length) {
+      sh.getRange(primera, 1, normal.length, ancho).setValues(normal);
+    } else {
+      for (let k = filas.length - 1; k >= 0; k--) sh.deleteRow(filas[k]);
+      if (normal.length) {
+        if (primera <= sh.getLastRow()) sh.insertRowsBefore(primera, normal.length);
+        else {
+          const falta = primera + normal.length - 1 - sh.getMaxRows();
+          if (falta > 0) sh.insertRowsAfter(sh.getMaxRows(), falta);
+        }
+        sh.getRange(primera, 1, normal.length, ancho).setValues(normal);
+      }
+    }
+    if (idKey) cache.put(idKey, '1', 21600);
+    return { ok: true, antes: filas.length, despues: normal.length };
   } finally {
     lock.releaseLock();
   }
