@@ -102,6 +102,22 @@
   .listcard{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:16px;max-width:420px}
   .listcard h3{font-size:13px;color:var(--accent-light);margin:0 0 8px;font-weight:500}
   .rowline{display:flex;justify-content:space-between;gap:8px;font-size:clamp(13px,1.3vw,15px);padding:6px 0}
+  /* v2.17: corregir lo capturado */
+  .reghead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .reghead h3{margin:0}
+  .regnav{display:flex;gap:6px;align-items:center}
+  .regnav input{width:auto;margin:0;padding:6px 8px;font-size:13px}
+  .regnav .rbtn{padding:6px 10px}
+  .editbtn{padding:4px 10px !important;margin-left:8px;color:var(--accent-light) !important}
+  .regsem summary{cursor:pointer;list-style:revert;font-size:14px}
+  .regsem .rowline{border-top:1px solid var(--border)}
+  .regsem .mut, .listcard .mut{color:var(--muted)}
+  .fe3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tkline{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px auto;gap:6px;align-items:end;padding:6px 0;border-bottom:1px solid var(--border)}
+  .tkline .tkn{font-size:14px;align-self:center}
+  .tkline .tkc{display:flex;flex-direction:column;margin:0;font-size:11px;color:var(--muted)}
+  .tkline input{margin:2px 0 0;padding:6px 8px}
+  @media (max-width:480px){ .fe3{grid-template-columns:1fr 1fr} .tkline{grid-template-columns:minmax(0,1fr) 70px 70px auto} }
   @media (min-width:761px){ .formwrap{display:flex;gap:16px;align-items:flex-start} .formwrap .listcard{margin-top:0;flex:1} }
 
   /* ---------- Hojas modales ---------- */
@@ -1169,7 +1185,10 @@
       <input type="text" id="ins_proveedor" placeholder="Ej. Guadalupano">
       <button class="addbtn" onclick="guardarInsumo()">Guardar insumo</button>
     </div>
-    <div class="listcard"><h3>Capturados hoy</h3><div id="ins_lista">Sin registros aún</div></div>
+    <div class="listcard"><div class="reghead"><h3>Registros · <span id="ins_regDia">Hoy</span></h3>
+      <div class="regnav"><button type="button" class="rbtn alt" onclick="moverReg('insumos',-1)" aria-label="Día anterior">‹</button><input type="date" id="ins_regFecha" onchange="if(this.value) irReg('insumos', this.value)" aria-label="Día de los registros"><button type="button" class="rbtn alt" onclick="moverReg('insumos',1)" aria-label="Día siguiente">›</button></div></div>
+      <div id="ins_lista"><span class="hint">Sin registros aún</span></div>
+      <p class="hint" style="margin:8px 0 0">Toca ✎ para corregir cualquier dato, cambiar la fecha o borrar un registro.</p></div>
     </div>
   </div>
 
@@ -1190,7 +1209,10 @@
       <input type="text" id="ga_proveedor" placeholder="Ej. Gas Imperial">
       <button class="addbtn" onclick="guardarGasto()">Guardar gasto</button>
     </div>
-    <div class="listcard"><h3>Capturados hoy</h3><div id="ga_lista">Sin registros aún</div></div>
+    <div class="listcard"><div class="reghead"><h3>Registros · <span id="ga_regDia">Hoy</span></h3>
+      <div class="regnav"><button type="button" class="rbtn alt" onclick="moverReg('gastos',-1)" aria-label="Día anterior">‹</button><input type="date" id="ga_regFecha" onchange="if(this.value) irReg('gastos', this.value)" aria-label="Día de los registros"><button type="button" class="rbtn alt" onclick="moverReg('gastos',1)" aria-label="Día siguiente">›</button></div></div>
+      <div id="ga_lista"><span class="hint">Sin registros aún</span></div>
+      <p class="hint" style="margin:8px 0 0">Toca ✎ para corregir cualquier dato, cambiar la fecha o borrar un registro.</p></div>
     </div>
   </div>
 
@@ -1210,7 +1232,10 @@
       <input type="number" id="su_monto" placeholder="Ej. 700" inputmode="decimal" step="any">
       <button class="addbtn" onclick="guardarSueldo()">Guardar pago</button>
     </div>
-    <div class="listcard"><h3>Capturados hoy</h3><div id="su_lista">Sin registros aún</div></div>
+    <div class="listcard"><div class="reghead"><h3>Registros · <span id="su_regDia">Hoy</span></h3>
+      <div class="regnav"><button type="button" class="rbtn alt" onclick="moverReg('sueldos',-1)" aria-label="Día anterior">‹</button><input type="date" id="su_regFecha" onchange="if(this.value) irReg('sueldos', this.value)" aria-label="Día de los registros"><button type="button" class="rbtn alt" onclick="moverReg('sueldos',1)" aria-label="Día siguiente">›</button></div></div>
+      <div id="su_lista"><span class="hint">Sin registros aún</span></div>
+      <p class="hint" style="margin:8px 0 0">Toca ✎ para corregir cualquier dato, cambiar la fecha o borrar un registro.</p></div>
     </div>
   </div>
 
@@ -1244,7 +1269,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.16.0';
+const APP_VERSION = '2.17.0';
 
 /* =========================================================
    Catálogo
@@ -1438,19 +1463,25 @@ async function enviarPendientes(){
   sincronizando = true;
   try{
     // Recorre la cola en orden; se detiene en el primer error de red (no hay ciclo infinito:
-    // cada vuelta o saca un envío o termina).
-    while(outbox.length){
-      const item = outbox[0];
+    // cada vuelta saca un envío, avanza o termina).
+    // Si el servicio aún no sabe corregir (versión vieja), las correcciones esperan en la cola
+    // y lo demás (ventas, insumos…) se sigue enviando.
+    let i = 0, saltarEdiciones = false;
+    while(i < outbox.length){
+      const item = outbox[i];
+      if(saltarEdiciones && esEdicion(item)){ i++; continue; }
       try{
         if(item.action==='cotizacion') cotEnviada(item, await apiPost({action:'guardarCotizacion', cot: item.cot}));
         else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
         else if(item.action==='estados') await apiPost({action:'guardarEstados', estados: item.estados});
         else if(item.action==='sueldoEdit') await apiPost({action:'editarSueldo', id: item.id, orig: item.orig, nuevo: item.nuevo});
+        else if(item.action==='filaEdit') await apiPost({action:'editarFila', id: item.id, sheet: item.hoja, orig: item.orig, nuevo: item.nuevo});
+        else if(item.action==='ticketEdit') await apiPost({action:'editarTicket', id: item.id, fecha: item.fecha, ticket: item.ticket, nuevas: item.nuevas});
         else if(item.action==='combo') await apiPost({action:'guardarCombo', combo: item.combo});
         else if(item.action==='costos') await apiPost({action:'guardarCostos', costos: item.costos});
         else if(item.action==='cierreDia') await apiPost({action:'guardarCierreDia', fecha: item.fecha, filas: item.filas, carne: item.carne});
         else await apiPost({action:'append', id: item.id, sheet: item.sheet, rows: item.rows});
-        outbox.shift();
+        outbox.splice(i,1);
         guardarJSON('carnitas_outbox', outbox);
       }catch(e){
         const msg = String(e.message||'');
@@ -1458,15 +1489,25 @@ async function enviarPendientes(){
           toast('Actualiza el servicio de Apps Script a la versión 2.4 para guardar cotizaciones', true);
           break;
         }
-        if(item.action==='sueldoEdit' && /Acción no reconocida/.test(msg)){
-          toast('Actualiza el servicio de Apps Script a la versión 2.13 para corregir pagos en la hoja', true);
-          break;
+        if(esEdicion(item) && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.17 para que tus correcciones lleguen a la hoja', true);
+          saltarEdiciones = true; i++;
+          continue;
+        }
+        if((item.action==='filaEdit' || item.action==='ticketEdit') && /No encontré ese/.test(msg)){
+          const fallidos = leerJSON('carnitas_fallidos', []);
+          fallidos.push(Object.assign({error: msg}, item));
+          guardarJSON('carnitas_fallidos', fallidos);
+          outbox.splice(i,1);
+          guardarJSON('carnitas_outbox', outbox);
+          toast(item.action==='ticketEdit' ? 'No encontré ese ticket en la hoja; corrígelo ahí' : 'No encontré ese registro en la hoja; corrígelo ahí', true);
+          continue;
         }
         if(item.action==='sueldoEdit' && /No encontré ese pago/.test(msg)){
           const fallidos = leerJSON('carnitas_fallidos', []);
           fallidos.push(Object.assign({error: msg}, item));
           guardarJSON('carnitas_fallidos', fallidos);
-          outbox.shift();
+          outbox.splice(i,1);
           guardarJSON('carnitas_outbox', outbox);
           toast(`No encontré el pago de ${item.orig[1]} en la hoja; corrígelo ahí`, true);
           continue;
@@ -1487,12 +1528,12 @@ async function enviarPendientes(){
           toast('Actualiza el servicio de Apps Script a la versión 2.8 para guardar pedidos en la hoja', true);
           break;
         }
-        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID|Combo sin ID|Costos inválidos|Cierre sin/.test(msg)){
+        if(/Pestaña no permitida|Cotización sin ID|Pedido sin ID|Combo sin ID|Costos inválidos|Cierre sin|Registro sin datos|Ticket sin datos/.test(msg)){
           // Error permanente: se aparta para no bloquear lo demás
           const fallidos = leerJSON('carnitas_fallidos', []);
           fallidos.push(Object.assign({error: msg}, item));
           guardarJSON('carnitas_fallidos', fallidos);
-          outbox.shift();
+          outbox.splice(i,1);
           guardarJSON('carnitas_outbox', outbox);
           continue;
         }
@@ -1537,9 +1578,9 @@ function irVista(v){
   hicon.classList.toggle('hidden', !ICONOS[v]);
   if(ICONOS[v]) hicon.firstElementChild.setAttribute('href', SPRITE + '#' + ICONOS[v]);
   document.getElementById('hsub').textContent = TITULOS[v][1];
-  if(v==='insumos'){ document.getElementById('ins_fecha').value = hoy(); toggleInsumoCategoria(); renderLista('insumos'); modoInsumos(insModo); }
-  if(v==='gastos'){ document.getElementById('ga_fecha').value = hoy(); renderLista('gastos'); }
-  if(v==='sueldos'){ document.getElementById('su_fecha').value = hoy(); renderLista('sueldos'); renderChipsSueldo(); }
+  if(v==='insumos'){ document.getElementById('ins_fecha').value = hoy(); toggleInsumoCategoria(); regCache = {}; irReg('insumos', hoy()); modoInsumos(insModo); }
+  if(v==='gastos'){ document.getElementById('ga_fecha').value = hoy(); regCache = {}; irReg('gastos', hoy()); }
+  if(v==='sueldos'){ document.getElementById('su_fecha').value = hoy(); regCache = {}; irReg('sueldos', hoy()); renderChipsSueldo(); }
   if(v==='cotizaciones'){ irCot('lista'); }
   if(v==='asuetos'){ irAsuetos(); }
   if(v==='pedidos'){ irPed('lista'); }
@@ -2277,10 +2318,16 @@ window.addEventListener('orientationchange', ()=>setTimeout(acomodarMenu, 250));
 
 
 function renderLista(tipo){
-  const el = document.getElementById(tipo==='insumos'?'ins_lista':tipo==='gastos'?'ga_lista':'su_lista');
-  const items = capturasHoy[tipo];
-  if(items.length===0){ el.innerHTML = 'Sin registros aún'; return; }
-  el.innerHTML = items.map((it,k)=>`<div class="rowline"><span>${esc(it.label)}</span><span>${fmt(it.monto)}${tipo==='sueldos' && it.row ? ` <button class="rbtn alt" style="padding:4px 10px;margin-left:6px;color:var(--accent-light)" onclick="editarPagoHoy(${k})" aria-label="Modificar pago de ${esc(it.row[1])}">✎</button>` : ''}</span></div>`).join('');
+  const el = document.getElementById(REG_PRE[tipo]+'_lista');
+  const h = REG_HOJA[tipo], dia = regDia[tipo] || hoy();
+  const c = regCache[dia];
+  if(!c){ irReg(tipo, dia); return; }
+  const filas = c[h] || [];
+  const nota = c.local ? `<p class="hint" style="margin:6px 0 0">${servicioListo() ? 'Sin conexión: solo se ve lo que sigue en la tablet.' : 'Configura el servicio en Ajustes para ver lo que ya está en la hoja.'} <button class="rbtn lnk" onclick="irReg('${tipo}','${dia}',true)">Reintentar</button></p>` : '';
+  if(!filas.length){ el.innerHTML = `<span class="hint">Sin registros este día</span>${nota}`; return; }
+  const total = filas.reduce((s,r)=>s+montoReg(h,r),0);
+  el.innerHTML = filas.map((r,k)=>({r,k})).reverse().map(({r,k})=>`<div class="rowline"><span>${esc(etiquetaReg(h,r))}${provReg(h,r)}</span><span style="white-space:nowrap">${fmt(montoReg(h,r))}<button class="rbtn alt editbtn" onclick="editarReg('${tipo}',${k})" aria-label="Modificar ${esc(etiquetaReg(h,r))}">✎</button></span></div>`).join('')
+    + `<div class="rowline" style="border-top:1px solid var(--border);margin-top:4px;color:var(--muted)"><span>${filas.length} registro${filas.length==1?'':'s'}</span><span>${fmt(total)}</span></div>${nota}`;
 }
 
 /* =========================================================
@@ -2296,7 +2343,7 @@ function guardarGasto(){
   encolar('Gastos', [[fecha, cat, desc, Math.round(monto), prov]]);
   revAgregar('G', [[fecha, cat, desc, Math.round(monto), prov]]);
   capturasHoy.gastos.unshift({label:`${cat}: ${desc||'-'}`, monto});
-  renderLista('gastos');
+  regAgregar('gastos', [[fecha, cat, desc, Math.round(monto), prov]]);
   ['ga_desc','ga_monto','ga_proveedor'].forEach(id=>document.getElementById(id).value='');
   toast('Gasto guardado');
 }
@@ -2313,7 +2360,7 @@ function guardarSueldo(){
   revAgregar('S', [fila]);
   recordarSueldo(fila);
   capturasHoy.sueldos.unshift({label:`${nombre} (${puesto||'-'})`, monto, row: fila});
-  renderLista('sueldos');
+  regAgregar('sueldos', [fila]);
   ['su_nombre','su_puesto','su_dias','su_monto'].forEach(id=>document.getElementById(id).value='');
   toast('Pago guardado');
 }
@@ -2399,7 +2446,7 @@ function guardarInsumo(){
   encolar('Insumos', rows);
   rows.forEach(r=>capturasHoy.insumos.unshift({label: r[1]==='Carne' ? `${r[3]}kg ${r[2]}` : `${r[1]}: ${r[2]}`, monto: r[6]}));
   revAgregar('I', rows);
-  renderLista('insumos');
+  regAgregar('insumos', rows);
   ['ins_cantidad','ins_precio','ins_monto','ins_proveedor','ins_kg','ins_t20','ins_t30','ins_char'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ins_desc').value = '';
   toggleInsumoCategoria();
@@ -2490,9 +2537,9 @@ async function irRevision(vie, recargar){
     const data = await apiGet('rango', {desde, hasta: jue});
     if(mia !== revPeticion) return;
     const D = data.datos || {};
-    const pend = h => outbox.filter(i=>i.sheet===h).flatMap(i=>i.rows);
-    revRaw = {V: D.Ventas||[], I: (D.Insumos||[]).concat(pend('Insumos')), G: (D.Gastos||[]).concat(pend('Gastos')),
-              S: (D.Sueldos||[]).concat(pend('Sueldos')), R: (D.Revision||[]).concat(pend('Revision')).concat(leerJSON('carnitas_rev_espera', [])),
+    const pend = h => outbox.filter(i=>i.sheet===h && !i.action).flatMap(i=>i.rows.map(r=>r.slice()));
+    revRaw = {V: conEdiciones('Ventas', (D.Ventas||[]).slice()), I: conEdiciones('Insumos', (D.Insumos||[]).concat(pend('Insumos'))), G: conEdiciones('Gastos', (D.Gastos||[]).concat(pend('Gastos'))),
+              S: conEdiciones('Sueldos', (D.Sueldos||[]).concat(pend('Sueldos'))), R: (D.Revision||[]).concat(pend('Revision')).concat(leerJSON('carnitas_rev_espera', [])),
               servicioNuevo: !!D.Revision};
     revRango = [desde, jue];
     // Las marcas "No se compró" que esperaban la versión nueva del servicio se mandan ya
@@ -2685,7 +2732,7 @@ function renderRevision(){
   }).join('');
 
   const dups = duplicadosSemana(vie);
-  const dupTxt = dups.length ? `<div class="revdup"><b>Posible doble captura</b><br>${dups.length} renglón${dups.length>1?'es':''} de Insumos se repite${dups.length>1?'n':''} igualito (${esc([...new Set(dups.map(x=>x.cat))].join(', '))}, ${REV_DIAS[diasEntre(vie,dups[0].d)]} ${fechaCorta(dups[0].d)}) por ${fmt(dups.reduce((s,x)=>s+x.monto,0))} de más. Bórralo en la hoja si fue error.</div>` : '';
+  const dupTxt = dups.length ? `<div class="revdup"><b>Posible doble captura</b><br>${dups.length} renglón${dups.length>1?'es':''} de Insumos se repite${dups.length>1?'n':''} igualito (${esc([...new Set(dups.map(x=>x.cat))].join(', '))}, ${REV_DIAS[diasEntre(vie,dups[0].d)]} ${fechaCorta(dups[0].d)}) por ${fmt(dups.reduce((s,x)=>s+x.monto,0))} de más. Si fue error, bórralo abajo en <b>Renglones de la semana</b> con ✎.</div>` : '';
   const avisoServ = revRaw.servicioNuevo ? '' : `<div class="aviso" style="border-color:var(--accent-dark)"><b style="color:var(--accent-light)">Actualiza el servicio a la versión 2.10</b> para que "No se compró" y "No trabajó" se guarden en la hoja. Mientras, se quedan en esta tablet.</div>`;
 
   body.innerHTML = `${avisoServ}
@@ -2708,6 +2755,7 @@ function renderRevision(){
       </div>
       <div class="revside">
         ${dupTxt}
+        ${htmlRenglonesSemana(vie, dups.length>0)}
         <div class="dcard"><h4 style="color:var(--text);font-weight:600">Semanas anteriores</h4>${huecos}<p class="hint">Toca una semana para abrirla y capturar ahí.</p></div>
         <div class="dcard" style="font-size:11px;color:var(--muted);line-height:1.45"><b style="color:var(--text)">Habitual</b> = mediana de las últimas ${REV_HIST} semanas en que sí se capturó. "No se compró" quita el pendiente sin inventar un monto.</div>
       </div>
@@ -2791,6 +2839,7 @@ function revGuardarInsumo(c){
   encolar('Insumos', rows);
   rows.forEach(r=>capturasHoy.insumos.unshift({label: `${r[1]}: ${r[2]}`, monto: r[6]}));
   cerrarModal();
+  regAgregar('insumos', rows);
   revAgregar('I', rows);
   toast(rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado');
 }
@@ -2844,6 +2893,7 @@ function revGuardarSueldos(n){
   if(otro){ if(om<=0){ toast(`Captura el monto de ${otro}`, true); return; } rows.push([fecha, otro, 'General', od ? Number(od.dataset.d) : 1, Math.round(om)]); }
   if(!rows.length){ toast('Marca al menos a una persona', true); return; }
   encolar('Sueldos', rows);
+  regAgregar('sueldos', rows);
   rows.forEach(r=>{ capturasHoy.sueldos.unshift({label:`${r[1]} (${r[2]||'-'})`, monto: r[4], row: r}); recordarSueldo(r); });
   cerrarModal();
   revAgregar('S', rows);
@@ -2915,8 +2965,7 @@ function editarPagoHoy(k){
 function abrirEditarPago(r, origen){
   const orig = [String(r[0]).slice(0,10), String(r[1]).trim(), r[2], num(r[3]) || 1, num(r[4])];
   pagoEdit = {orig, ref: r, origen, borrar: false};
-  const vie = semanaDe(orig[0]), h = hoy();
-  const dias = REV_DIAS.map((d,k)=>{ const iso = sumarDias(vie,k); return iso>h && iso!==orig[0] ? '' : `<button type="button" class="dchip${iso===orig[0]?' on':''}" data-f="${iso}" onclick="revDia(this)">${d} ${Number(iso.slice(8))}</button>`; }).join('');
+  const vie = semanaDe(orig[0]);
   const xdia = orig[3] ? orig[4]/orig[3] : 0;
   document.getElementById('modalRoot').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)cerrarModal()">
@@ -2925,8 +2974,12 @@ function abrirEditarPago(r, origen){
         <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
         <div class="dcard" style="margin-top:10px;font-size:13px;color:var(--muted)">Así está en la hoja: <b style="color:var(--text)">${REV_DIAS[diasEntre(vie,orig[0])]} ${fechaCorta(orig[0])} · ${orig[3]} día${orig[3]==1?'':'s'} · ${fmt(orig[4])}</b></div>
         <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
-          <label>Día del pago</label>
-          <div class="pchips" id="ri_dias">${dias}</div>
+          <label for="pe_fecha">Fecha del pago</label>
+          <input type="date" id="pe_fecha" value="${orig[0]}" onchange="peCambio()">
+          <label for="pe_nombre">Nombre</label>
+          <input type="text" id="pe_nombre" value="${esc(orig[1])}" oninput="peCambio()">
+          <label for="pe_puesto">Puesto / rol</label>
+          <input type="text" id="pe_puesto" value="${esc(orig[2]||'')}" oninput="peCambio()">
           <label>Días trabajados</label>
           <div class="pchips" id="pe_dias">${[1,2,3].map(d=>`<button type="button" class="dchip${orig[3]===d?' on':''}" data-d="${d}" onclick="peDias(this)">${d} día${d>1?'s':''}</button>`).join('')}</div>
           <label for="pe_monto">Monto total pagado</label>
@@ -2951,13 +3004,15 @@ function peDias(b){
 function peNuevo(){
   const o = pagoEdit.orig;
   const d = document.querySelector('#pe_dias .dchip.on');
-  return [revDiaElegido() || o[0], o[1], o[2], d ? Number(d.dataset.d) : o[3], Math.round(num(val('pe_monto')))];
+  return [val('pe_fecha') || o[0], normNombre(val('pe_nombre')) || o[1], String(val('pe_puesto')).trim(), d ? Number(d.dataset.d) : o[3], Math.round(num(val('pe_monto')))];
 }
 function peCambio(){
   const el = document.getElementById('pe_cambio'); if(!el || !pagoEdit) return;
   const o = pagoEdit.orig, n = peNuevo(), dif = n[4] - o[4];
   const partes = [];
   if(n[0]!==o[0]) partes.push(`día ${fechaCorta(o[0])} → ${fechaCorta(n[0])}`);
+  if(n[1]!==o[1]) partes.push(`${o[1]} → ${n[1]}`);
+  if(n[2]!==String(o[2]||'').trim()) partes.push(`puesto ${o[2]||'-'} → ${n[2]||'-'}`);
   if(n[3]!==o[3]) partes.push(`${o[3]} → ${n[3]} días`);
   if(n[4]!==o[4]) partes.push(`${fmt(o[4])} → ${fmt(n[4])} (${dif>0?'+':'−'}${fmt(Math.abs(dif))})`);
   el.innerHTML = partes.length ? `<span style="color:var(--accent-light)">Cambio: ${partes.join(' · ')}</span>` : 'Sin cambios todavía';
@@ -2976,6 +3031,8 @@ function aplicarEdicionPago(nuevo){
   }
   const k = capturasHoy.sueldos.findIndex(it=>it.row===pagoEdit.ref || (it.row && String(it.row[0]).slice(0,10)===o[0] && String(it.row[1]).trim()===o[1] && num(it.row[4])===o[4]));
   if(k>=0){ if(nuevo){ capturasHoy.sueldos[k].row = nuevo; capturasHoy.sueldos[k].monto = nuevo[4]; } else capturasHoy.sueldos.splice(k,1); }
+  Object.keys(regCache).forEach(d=>{ if(regCache[d].Sueldos) quitarDe(regCache[d].Sueldos, pagoEdit.ref, r=>mismoPago(r, o)); });
+  if(nuevo && regCache[nuevo[0]] && regCache[nuevo[0]].Sueldos) regCache[nuevo[0]].Sueldos.push(nuevo.slice());
   if(nuevo) recordarSueldo(nuevo);
   cerrarModal();
   pagoEdit = null;
@@ -2985,7 +3042,7 @@ function aplicarEdicionPago(nuevo){
 function guardarEdicionPago(){
   const n = peNuevo(), o = pagoEdit.orig;
   if(n[4]<=0){ toast('Captura el monto', true); return; }
-  if(n[0]===o[0] && n[3]===o[3] && n[4]===o[4]){ cerrarModal(); return; }
+  if(n[0]===o[0] && n[1]===o[1] && n[2]===String(o[2]||'').trim() && n[3]===o[3] && n[4]===o[4]){ cerrarModal(); return; }
   aplicarEdicionPago(n);
   toast('Pago corregido');
 }
@@ -2995,6 +3052,419 @@ function borrarPago(){
   if(!pagoEdit.borrar){ pagoEdit.borrar = true; b.textContent = 'Toca otra vez para borrar'; return; }
   aplicarEdicionPago(null);
   toast('Pago borrado');
+}
+
+/* =========================================================
+   Corregir o borrar lo capturado (v2.17)
+   Insumos, Gastos, Sueldos y Ventas perdidas se corrigen renglón por
+   renglón; las Ventas, ticket por ticket. El cambio se aplica en la
+   tablet al momento y se manda a la hoja por la misma cola de envío:
+   el servicio busca el renglón igual al que se ve en pantalla y lo
+   cambia en su lugar (no agrega otro). Si hay dos idénticos por un
+   doble toque, borra solo uno.
+   ========================================================= */
+const REG_HOJA = {insumos:'Insumos', gastos:'Gastos', sueldos:'Sueldos'};
+const REG_PRE = {insumos:'ins', gastos:'ga', sueldos:'su'};
+const REV_KEY = {Insumos:'I', Gastos:'G', Sueldos:'S'};
+const COLS_EDIT = {Insumos:8, Gastos:5, Sueldos:5, VentasPerdidas:6};
+const METODOS = ['Efectivo','Tarjeta','Transferencia'];
+let regDia = {insumos:null, gastos:null, sueldos:null};
+let regCache = {};      // día → {Insumos, Gastos, Sueldos, local}
+let regPeticion = 0;
+let filaEdit = null;    // {hoja, ref, orig, borrar}
+let tkEdit = null;      // {fecha, ticket, filas, orig, borrar}
+let diaArgs = null;     // lo último que pintó renderDia, para repintar tras un cambio
+
+function esEdicion(it){ return it.action==='filaEdit' || it.action==='ticketEdit' || it.action==='sueldoEdit'; }
+function eqCelda(a, b){
+  const vacio = x => x==='' || x===null || x===undefined;
+  if(!vacio(a) && !vacio(b) && isFinite(Number(a)) && isFinite(Number(b))) return Math.abs(Number(a)-Number(b)) < 0.005;
+  return String(vacio(a)?'':a).trim() === String(vacio(b)?'':b).trim();
+}
+/** Mismo día (y misma hora si la trae) y las demás columnas iguales: la misma regla que usa el servicio */
+function mismaFilaApp(r, o){
+  const fo = String(o[0]||''), fr = String(r[0]||'');
+  if(fr.slice(0,10)!==fo.slice(0,10)) return false;
+  const ho = fo.slice(11,19), hr = fr.slice(11,19);
+  if(ho && ho!=='00:00:00' && hr && hr!==ho) return false;
+  for(let j=1;j<o.length;j++) if(!eqCelda(r[j], o[j])) return false;
+  return true;
+}
+function mismoPago(r, o){ return d10(r)===String(o[0]).slice(0,10) && normNombre(r[1])===normNombre(o[1]) && eqCelda(num(r[3])||1, o[3]) && eqCelda(r[4], o[4]); }
+function pendientesDe(h){ return outbox.filter(i=>i.sheet===h && !i.action).flatMap(i=>i.rows); }
+/** A lo que llega de la hoja le aplica las correcciones que siguen en la cola */
+function conEdiciones(h, filas){
+  outbox.forEach(it=>{
+    const esFila = (it.action==='filaEdit' && it.hoja===h) || (it.action==='sueldoEdit' && h==='Sueldos');
+    if(esFila){
+      for(let i=filas.length-1;i>=0;i--){
+        const igual = it.action==='sueldoEdit' ? mismoPago(filas[i], it.orig) : mismaFilaApp(filas[i], it.orig);
+        if(igual){ if(it.nuevo) filas[i] = it.nuevo.slice(); else filas.splice(i,1); break; }
+      }
+    }
+    if(it.action==='ticketEdit' && h==='Ventas'){
+      for(let i=filas.length-1;i>=0;i--) if(String(filas[i][1])===String(it.ticket) && d10(filas[i])===it.fecha) filas.splice(i,1);
+      (it.nuevas||[]).forEach(r=>filas.push(r.slice()));
+    }
+  });
+  return filas;
+}
+function encolarEdicion(item){
+  outbox.push(Object.assign({id: nuevoId(), creado: Date.now()}, item));
+  guardarJSON('carnitas_outbox', outbox);
+  updateBadge();
+  enviarPendientes();
+}
+function quitarDe(L, ref, igual){
+  if(!L) return false;
+  let i = L.indexOf(ref);
+  if(i<0) for(let j=L.length-1;j>=0;j--) if(igual(L[j])){ i = j; break; }
+  if(i<0) return false;
+  L.splice(i,1);
+  return true;
+}
+/** Refleja el cambio en todo lo que la app tiene en pantalla o en memoria */
+function aplicarEnCaches(h, ref, orig, nuevo){
+  const igual = h==='Sueldos' ? (r=>mismoPago(r, orig)) : (r=>mismaFilaApp(r, orig));
+  Object.keys(regCache).forEach(d=>{ if(regCache[d][h]) quitarDe(regCache[d][h], ref, igual); });
+  if(nuevo && regCache[d10(nuevo)] && regCache[d10(nuevo)][h]) regCache[d10(nuevo)][h].push(nuevo.slice());
+  const k = REV_KEY[h];
+  if(k && revRaw && quitarDe(revRaw[k], ref, igual) && nuevo) revRaw[k].push(nuevo.slice());
+  if(h==='VentasPerdidas' && diaArgs && diaArgs[3]){
+    quitarDe(diaArgs[3].P, ref, igual);
+    if(nuevo && d10(nuevo)===diaActual) diaArgs[3].P.push(nuevo.slice());
+  }
+}
+function refrescarVistas(){
+  const tipo = Object.keys(REG_HOJA).find(t=>t===vistaActual);
+  if(tipo) renderLista(tipo);
+  if(vistaActual==='insumos' && insModo==='rev' && revRaw && revSemana) renderRevision();
+  if(vistaActual==='dia' && modoVentas!=='semana' && diaArgs) renderDia(...diaArgs);
+}
+function botonBorrar(b, txt){
+  // Se pide un segundo toque para no borrar por accidente
+  if(b.dataset.ok) return true;
+  b.dataset.ok = '1'; b.textContent = 'Toca otra vez para borrar';
+  setTimeout(()=>{ if(b.isConnected){ delete b.dataset.ok; b.textContent = txt; } }, 4000);
+  return false;
+}
+function horaDe(f){ return String(f||'').slice(11,16); }
+function opcionesDe(sel){ return [...document.querySelectorAll(sel+' option')].map(o=>o.value); }
+function selectHTML(id, ops, actual, extra){
+  const lista = ops.includes(actual) || actual==='' ? ops : [actual].concat(ops);
+  return `<select id="${id}" ${extra||''}>${lista.map(o=>`<option${o===actual?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+}
+
+/* ---------- Registros por día en Insumos, Gastos y Sueldos ---------- */
+function moverReg(tipo, n){ irReg(tipo, sumarDias(regDia[tipo] || hoy(), n)); }
+function regLocal(dia){
+  const o = {local: true};
+  ['Insumos','Gastos','Sueldos'].forEach(h=>o[h] = conEdiciones(h, pendientesDe(h).filter(r=>d10(r)===dia).map(r=>r.slice())));
+  return o;
+}
+async function irReg(tipo, dia, recargar){
+  dia = dia || hoy();
+  regDia[tipo] = dia;
+  const pre = REG_PRE[tipo];
+  const inp = document.getElementById(pre+'_regFecha'); if(inp) inp.value = dia;
+  const lab = document.getElementById(pre+'_regDia'); if(lab) lab.textContent = dia===hoy() ? 'Hoy' : etiquetaFecha(dia);
+  if(regCache[dia] && !regCache[dia].local && !recargar){ renderLista(tipo); return; }
+  if(!servicioListo()){ regCache[dia] = regLocal(dia); renderLista(tipo); return; }
+  const el = document.getElementById(pre+'_lista');
+  el.innerHTML = '<span class="hint">Cargando…</span>';
+  const mia = ++regPeticion;
+  try{
+    const data = await apiGet('rango', {desde: dia, hasta: dia});
+    if(mia !== regPeticion) return;
+    const D = data.datos || {};
+    const o = {};
+    ['Insumos','Gastos','Sueldos'].forEach(h=>o[h] = conEdiciones(h, (D[h]||[]).concat(pendientesDe(h).filter(r=>d10(r)===dia).map(r=>r.slice()))));
+    regCache[dia] = o;
+  }catch(e){
+    if(mia !== regPeticion) return;
+    regCache[dia] = regLocal(dia);
+  }
+  if(regDia[tipo]===dia) renderLista(tipo);
+}
+/** Lo recién capturado se suma a la lista del día sin volver a bajar todo */
+function regAgregar(tipo, rows){
+  const h = REG_HOJA[tipo];
+  rows.forEach(r=>{ const c = regCache[d10(r)]; if(c && c[h]) c[h].push(r.slice()); });
+  if(vistaActual===tipo) irReg(tipo, d10(rows[0]));
+}
+function etiquetaReg(h, r){
+  if(h==='Insumos') return r[1]==='Carne' ? `${+num(r[3]).toFixed(3)} kg ${r[2]}` : `${r[1]}: ${r[2]||'-'}`;
+  if(h==='Gastos') return `${r[1]}: ${r[2]||'-'}`;
+  if(h==='Sueldos') return `${normNombre(r[1])} (${r[2]||'-'}) · ${num(r[3])||1} día${(num(r[3])||1)==1?'':'s'}`;
+  return '';
+}
+function montoReg(h, r){ return num(h==='Insumos' ? r[6] : h==='Gastos' ? r[3] : r[4]); }
+function provReg(h, r){ const p = String((h==='Insumos' ? r[7] : h==='Gastos' ? r[4] : '') || '').trim(); return p ? ` <small class="mut">· ${esc(p)}</small>` : ''; }
+
+function editarReg(tipo, k){
+  const dia = regDia[tipo] || hoy(), h = REG_HOJA[tipo];
+  const r = regCache[dia] && regCache[dia][h][k];
+  if(!r){ toast('No encontré ese registro', true); return; }
+  if(h==='Sueldos') abrirEditarPago(r, 'reg'); else abrirEditarFila(h, r);
+}
+
+/* ---------- Editor de un renglón: Insumos, Gastos, Ventas perdidas ---------- */
+function abrirEditarFila(h, r){
+  const n = COLS_EDIT[h];
+  const orig = r.slice(0, n);
+  while(orig.length < n) orig.push('');
+  filaEdit = {hoja: h, ref: r, orig};
+  const f = String(orig[0]).slice(0,10);
+  let campos = '', titulo = '', resumen = '';
+  if(h==='Insumos'){
+    titulo = 'Modificar insumo';
+    resumen = `${etiquetaReg(h, orig)} · ${fmt(orig[6])}`;
+    campos = `
+      <label for="fe_cat">Categoría</label>${selectHTML('fe_cat', opcionesDe('#ins_categoria'), String(orig[1]), 'onchange="feCatCambio()"')}
+      <div id="fe_prodwrap"></div>
+      <div class="fe3">
+        <div><label for="fe_cant" id="fe_cantLbl">Cantidad</label><input type="number" id="fe_cant" value="${esc(orig[3])}" inputmode="decimal" step="any" oninput="feCalc('c')"></div>
+        <div><label for="fe_pu">Precio unitario</label><input type="number" id="fe_pu" value="${esc(orig[5])}" inputmode="decimal" step="any" oninput="feCalc('c')"></div>
+        <div><label for="fe_total">Costo total</label><input type="number" id="fe_total" value="${esc(orig[6])}" inputmode="decimal" step="any" oninput="feCalc('t')"></div>
+      </div>
+      <label for="fe_prov">Proveedor / lugar</label><input type="text" id="fe_prov" value="${esc(orig[7])}">`;
+  } else if(h==='Gastos'){
+    titulo = 'Modificar gasto';
+    resumen = `${etiquetaReg(h, orig)} · ${fmt(orig[3])}`;
+    campos = `
+      <label for="fe_cat">Categoría</label>${selectHTML('fe_cat', opcionesDe('#ga_categoria'), String(orig[1]))}
+      <label for="fe_desc">Descripción</label><input type="text" id="fe_desc" value="${esc(orig[2])}">
+      <label for="fe_monto">Monto</label><input type="number" id="fe_monto" value="${esc(orig[3])}" inputmode="decimal" step="any">
+      <label for="fe_prov">Proveedor / lugar</label><input type="text" id="fe_prov" value="${esc(orig[4])}">`;
+  } else {
+    titulo = 'Modificar venta perdida';
+    resumen = `${horaDe(orig[0]) ? horaDe(orig[0]) + ' · ' : ''}${etqCat(String(orig[1]))} · ≈ ${fmt(valorPerdida(orig))}`;
+    const cats = Object.keys(CATS);
+    campos = `
+      <label for="fe_hora">Hora</label><input type="time" id="fe_hora" value="${esc(horaDe(orig[0]))}">
+      <label for="fe_cat">¿Qué quería el cliente?</label>${selectHTML('fe_cat', cats, String(orig[1]))}
+      <div class="fe3">
+        <div><label for="fe_kg">Kilos</label><input type="number" id="fe_kg" value="${esc(orig[2])}" inputmode="decimal" step="any"></div>
+        <div><label for="fe_pz">Piezas</label><input type="number" id="fe_pz" value="${esc(orig[5])}" inputmode="decimal" step="any"></div>
+        <div><label for="fe_monto">Monto</label><input type="number" id="fe_monto" value="${esc(orig[4])}" inputmode="decimal" step="any"></div>
+      </div>
+      <p class="hint" style="margin:4px 0 0">Llena solo uno: kilos, piezas o monto.</p>
+      <label for="fe_motivo">Motivo</label><input type="text" id="fe_motivo" value="${esc(orig[3])}">`;
+  }
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${titulo}</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="dcard" style="margin-top:10px;font-size:13px;color:var(--muted)">Así está en la hoja: <b style="color:var(--text)">${esc(etiquetaFecha(f))} · ${esc(resumen)}</b></div>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <label for="fe_fecha">Fecha</label><input type="date" id="fe_fecha" value="${f}">
+          ${campos}
+        </div>
+        <button class="addbtn" onclick="guardarEdicionFila()">Guardar cambios</button>
+        <div style="display:flex;gap:8px">
+          <button class="addbtn alt" style="flex:1" onclick="cerrarModal()">Cancelar</button>
+          <button class="addbtn alt danger" style="flex:1" onclick="borrarFila(this)">Borrar</button>
+        </div>
+      </div>
+    </div>`;
+  if(h==='Insumos') feCatCambio(true);
+}
+function feCatCambio(inicio){
+  const o = filaEdit.orig, cat = val('fe_cat'), esCarne = cat==='Carne';
+  const actual = inicio ? String(o[2]) : (document.getElementById('fe_prod') ? val('fe_prod') : String(o[2]));
+  document.getElementById('fe_prodwrap').innerHTML = esCarne
+    ? `<label for="fe_prod">Producto</label>${selectHTML('fe_prod', opcionesDe('#ins_producto'), opcionesDe('#ins_producto').includes(actual) || inicio ? actual : 'Pierna')}`
+    : `<label for="fe_prod">Descripción</label><input type="text" id="fe_prod" value="${esc(inicio || !opcionesDe('#ins_producto').includes(actual) ? actual : descAuto(cat))}">`;
+  const tipo = esCarne ? 'Kilogramo' : String(o[4]||'Monto');
+  document.getElementById('fe_cantLbl').textContent = /kg|kilo/i.test(tipo) ? 'Cantidad (kg)' : 'Cantidad';
+}
+function feCalc(origen){
+  const c = num(val('fe_cant')), pu = num(val('fe_pu')), t = num(val('fe_total'));
+  if(origen==='t'){ if(c>0) document.getElementById('fe_pu').value = Math.round(t/c*100)/100; }
+  else if(c>0 && pu>0) document.getElementById('fe_total').value = Math.round(c*pu);
+}
+function feNuevo(){
+  const h = filaEdit.hoja, o = filaEdit.orig;
+  const fecha = val('fe_fecha') || String(o[0]).slice(0,10);
+  if(h==='Insumos'){
+    const cat = val('fe_cat'), cant = num(val('fe_cant')), total = Math.round(num(val('fe_total')));
+    const tipo = cat==='Carne' ? 'Kilogramo' : (String(o[4]||'') || 'Monto');
+    const desc = String(val('fe_prod')).trim() || descAuto(cat);
+    return [fecha, cat, desc, cant, tipo, cant>0 ? Math.round(total/cant*100)/100 : num(val('fe_pu')), total, String(val('fe_prov')).trim()];
+  }
+  if(h==='Gastos') return [fecha, val('fe_cat'), String(val('fe_desc')).trim(), Math.round(num(val('fe_monto'))), String(val('fe_prov')).trim()];
+  const hora = val('fe_hora') || horaDe(o[0]) || '12:00';
+  const seg = String(o[0]).slice(17,19) || '00';
+  const v = id => { const x = val(id); return String(x).trim()==='' ? '' : num(x); };
+  return [`${fecha} ${hora}:${seg}`, val('fe_cat'), v('fe_kg'), String(val('fe_motivo')).trim(), v('fe_monto'), v('fe_pz')];
+}
+function guardarEdicionFila(){
+  const h = filaEdit.hoja, o = filaEdit.orig, n = feNuevo();
+  if(h==='Insumos' && (num(n[3])<=0 || num(n[6])<=0)){ toast('Captura cantidad y costo total', true); return; }
+  if(h==='Gastos' && num(n[3])<=0){ toast('Captura el monto', true); return; }
+  if(h==='VentasPerdidas' && !(num(n[2])>0 || num(n[4])>0 || num(n[5])>0)){ toast('Captura kilos, piezas o monto', true); return; }
+  if(mismaFilaApp(n, o) && mismaFilaApp(o, n) && String(n[0]).slice(0,16)===String(o[0]).slice(0,16)){ cerrarModal(); return; }
+  aplicarEdicionFila(n);
+  toast(String(n[0]).slice(0,10)!==String(o[0]).slice(0,10) ? `Corregido y movido al ${etiquetaFecha(String(n[0]).slice(0,10))}` : 'Registro corregido');
+}
+function borrarFila(b){
+  if(!botonBorrar(b, 'Borrar')) return;
+  aplicarEdicionFila(null);
+  toast('Registro borrado');
+}
+function aplicarEdicionFila(nuevo){
+  const {hoja, ref, orig} = filaEdit;
+  encolarEdicion({action:'filaEdit', hoja, orig, nuevo});
+  aplicarEnCaches(hoja, ref, orig, nuevo);
+  filaEdit = null;
+  cerrarModal();
+  refrescarVistas();
+}
+
+/* ---------- Revisar semana: renglones de Insumos y Gastos ---------- */
+function editarRevFila(k, i){
+  const r = revRaw && revRaw[k] && revRaw[k][i];
+  if(!r){ toast('No encontré ese registro', true); return; }
+  abrirEditarFila(k==='I' ? 'Insumos' : 'Gastos', r);
+}
+function htmlRenglonesSemana(vie, abierto){
+  const jue = sumarDias(vie, 6), L = [];
+  ['I','G'].forEach(k=>revRaw[k].forEach((r,i)=>{ const d = d10(r); if(d>=vie && d<=jue) L.push({k, i, r, d}); }));
+  if(!L.length) return '';
+  L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+  const h = k => k==='I' ? 'Insumos' : 'Gastos';
+  return `<details class="dcard regsem"${abierto?' open':''}><summary><b>Renglones de la semana</b> <small class="mut">${L.length} · toca ✎ para corregir o borrar</small></summary>
+    ${L.map(x=>`<div class="rowline"><span><small class="mut">${REV_DIAS[diasEntre(vie,x.d)]} ${Number(x.d.slice(8))} ·</small> ${esc(etiquetaReg(h(x.k), x.r))}</span><span>${fmt(montoReg(h(x.k), x.r))}<button class="rbtn alt editbtn" onclick="editarRevFila('${x.k}',${x.i})" aria-label="Modificar ${esc(etiquetaReg(h(x.k), x.r))}">✎</button></span></div>`).join('')}
+  </details>`;
+}
+
+/* ---------- Ventas del día: tickets y ventas perdidas ---------- */
+function ticketsDe(filas){
+  const m = {};
+  filas.forEach(r=>{ const t = String(r[1]||'').trim(); if(!t) return; (m[t] = m[t] || []).push(r); });
+  return Object.entries(m).map(([t, rs])=>({t, rs, f: String(rs[0][0]), total: rs.filter(r=>r[2]!=='Regalo').reduce((s,r)=>s+num(r[7]),0),
+    metodo: rs[0][8] || '', cort: rs.every(r=>r[2]==='Regalo')})).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);
+}
+function lineaTicketTxt(r){
+  const modo = r[4], c = num(r[5]);
+  const cant = modo==='Fracción' ? `${+c.toFixed(3)} kg` : modo==='Gramos' ? `${c} g` : modo==='Monto' ? fmt(c) : `${c}×`;
+  return `${r[2]==='Regalo' ? 'Cortesía: ' : ''}${cant} ${r[3]}`;
+}
+function htmlTickets(filas){
+  const T = ticketsDe(filas);
+  if(!T.length) return '';
+  const pedidoTxt = t => /^PED-/.test(t) ? ' · pedido' : /^COT-/.test(t) ? ' · evento' : '';
+  return `<details class="dcard regsem" style="margin-top:10px"><summary><b>Tickets del día</b> <small class="mut">${T.length} · toca ✎ para corregir o borrar</small></summary>
+    ${T.map(x=>`<div class="rowline"><span><small class="mut">${esc(horaDe(x.f) || '--:--')} · ${esc(x.cort ? 'Cortesía' : x.metodo)}${pedidoTxt(x.t)}</small><br>${esc(x.rs.map(lineaTicketTxt).join(', '))}</span><span style="white-space:nowrap">${x.cort ? '<span class="mut">$0</span>' : fmt(x.total)}<button class="rbtn alt editbtn" onclick="abrirEditarTicket('${jsq(x.t)}')" aria-label="Modificar ticket de las ${esc(horaDe(x.f))}">✎</button></span></div>`).join('')}
+  </details>`;
+}
+function htmlListaPerdidas(P){
+  if(!P || !P.length) return '';
+  const L = P.map((r,i)=>({r, i})).sort((a,b)=>String(a.r[0])<String(b.r[0])?1:-1);
+  const cuanto = r => num(r[2])>0 ? `${+num(r[2]).toFixed(2)} kg` : num(r[5])>0 ? `${num(r[5])} pz` : fmt(r[4]);
+  return `<details class="dcard regsem" style="margin-top:10px"><summary><b>Ventas perdidas registradas</b> <small class="mut">${P.length} · toca ✎ para corregir o borrar</small></summary>
+    ${L.map(x=>`<div class="rowline"><span><small class="mut">${esc(horaDe(x.r[0]) || '--:--')} ·</small> ${esc(etqCat(String(x.r[1])))} · ${esc(cuanto(x.r))}${x.r[3] ? ` <small class="mut">· ${esc(x.r[3])}</small>` : ''}</span><span>≈ ${fmt(valorPerdida(x.r))}<button class="rbtn alt editbtn" onclick="editarPerdida(${x.i})" aria-label="Modificar venta perdida">✎</button></span></div>`).join('')}
+  </details>`;
+}
+function editarPerdida(i){
+  const r = diaArgs && diaArgs[3] && diaArgs[3].P[i];
+  if(!r){ toast('No encontré ese registro', true); return; }
+  abrirEditarFila('VentasPerdidas', r);
+}
+function abrirEditarTicket(t){
+  const filas = (diaArgs ? diaArgs[0] : []).filter(r=>String(r[1]).trim()===t);
+  if(!filas.length){ toast('No encontré ese ticket', true); return; }
+  const f = String(filas[0][0]);
+  tkEdit = {fecha: f.slice(0,10), ticket: t, orig: filas, filas: filas.map(r=>r.slice()), base: filas.map(r=>r.slice()), metodo: String(filas[0][8]||'')};
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)cerrarModal()">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Modificar ticket</h2>
+        <button onclick="cerrarModal()" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="dcard" style="margin-top:10px;font-size:13px;color:var(--muted)">Así está en la hoja: <b style="color:var(--text)">${esc(etiquetaFecha(tkEdit.fecha))} ${esc(horaDe(f))} · ${esc(tkEdit.metodo)} · ${fmt(filas.filter(r=>r[2]!=='Regalo').reduce((s,r)=>s+num(r[7]),0))}</b>
+          ${/^(PED|COT)-/.test(t) ? `<br>Viene de ${/^PED-/.test(t)?'un pedido':'un evento'} (${esc(t)}): el cambio solo toca la venta, no el ${/^PED-/.test(t)?'pedido':'evento'}.` : ''}</div>
+        <div class="formcard" style="max-width:none;border:0;background:none;padding:0">
+          <div class="fe3" style="grid-template-columns:1fr 1fr">
+            <div><label for="tk_fecha">Fecha</label><input type="date" id="tk_fecha" value="${tkEdit.fecha}"></div>
+            <div><label for="tk_hora">Hora</label><input type="time" id="tk_hora" value="${esc(horaDe(f))}"></div>
+          </div>
+          <label>Cómo pagó</label>
+          <div class="pchips" id="tk_met"></div>
+          <label>Productos</label>
+          <div id="tk_lineas"></div>
+          <p class="hint" id="tk_total"></p>
+        </div>
+        <button class="addbtn" onclick="guardarEdicionTicket()">Guardar cambios</button>
+        <div style="display:flex;gap:8px">
+          <button class="addbtn alt" style="flex:1" onclick="cerrarModal()">Cancelar</button>
+          <button class="addbtn alt danger" style="flex:1" onclick="borrarTicket(this)">Borrar ticket</button>
+        </div>
+      </div>
+    </div>`;
+  renderTkEdit();
+}
+function renderTkEdit(){
+  const ops = METODOS.includes(tkEdit.metodo) || !tkEdit.metodo ? METODOS : [tkEdit.metodo].concat(METODOS);
+  document.getElementById('tk_met').innerHTML = ops.map(m=>`<button type="button" class="dchip${m===tkEdit.metodo?' on':''}" onclick="tkEdit.metodo='${jsq(m)}';renderTkEdit()">${esc(m)}</button>`).join('');
+  const lbl = r => r[4]==='Fracción' ? 'kg' : r[4]==='Gramos' ? 'gramos' : r[4]==='Monto' ? '$' : 'piezas';
+  document.getElementById('tk_lineas').innerHTML = tkEdit.filas.length ? tkEdit.filas.map((r,i)=>`
+    <div class="tkline">
+      <div class="tkn">${esc((r[2]==='Regalo'?'Cortesía: ':'') + r[3])}${r[10] ? ` <small class="mut">· combo ${esc(r[10])}</small>` : ''}</div>
+      <label class="tkc"><small>${lbl(r)}</small><input type="number" value="${esc(r[5])}" inputmode="decimal" step="any" oninput="tkCant(${i}, this.value)" aria-label="Cantidad de ${esc(r[3])}"></label>
+      <label class="tkc"><small>Total</small><input type="number" id="tk_t${i}" value="${esc(r[7])}" inputmode="decimal" step="any" oninput="tkTot(${i}, this.value)" aria-label="Total de ${esc(r[3])}"></label>
+      <button type="button" class="rbtn alt" onclick="tkQuitar(${i})" aria-label="Quitar ${esc(r[3])}">✕</button>
+    </div>`).join('') : '<p class="hint">Quitaste todos los productos: al guardar se borra el ticket.</p>';
+  tkTotalTxt();
+}
+function tkCant(i, v){
+  const r = tkEdit.filas[i], o = tkEdit.base[i] || r, c = num(v);
+  r[5] = String(v).trim()==='' ? '' : c;
+  // El total se mueve en proporción a lo que se cobró (Monto: la cantidad es el dinero)
+  if(r[4]==='Monto') r[7] = Math.round(c);
+  else if(num(o[5])>0) r[7] = Math.round(num(o[7]) * c / num(o[5]) * 100) / 100;
+  else if(num(r[6])>0) r[7] = Math.round(num(r[6]) * c);
+  const inp = document.getElementById('tk_t'+i); if(inp) inp.value = r[7];
+  tkTotalTxt();
+}
+function tkTot(i, v){ tkEdit.filas[i][7] = num(v); tkTotalTxt(); }
+function tkQuitar(i){ tkEdit.filas.splice(i,1); tkEdit.base.splice(i,1); renderTkEdit(); }
+function tkTotalTxt(){
+  const el = document.getElementById('tk_total'); if(!el) return;
+  const antes = tkEdit.orig.filter(r=>r[2]!=='Regalo').reduce((s,r)=>s+num(r[7]),0);
+  const ahora = tkEdit.filas.filter(r=>r[2]!=='Regalo').reduce((s,r)=>s+num(r[7]),0);
+  el.innerHTML = `Total del ticket: <b style="color:var(--text)">${fmt(ahora)}</b>${Math.round(ahora)!==Math.round(antes) ? ` <span style="color:var(--accent-light)">(antes ${fmt(antes)})</span>` : ''}`;
+}
+function tkNuevas(){
+  const fecha = val('tk_fecha') || tkEdit.fecha;
+  const hora = val('tk_hora') || horaDe(tkEdit.orig[0][0]) || '12:00';
+  const seg = String(tkEdit.orig[0][0]).slice(17,19) || '00';
+  return tkEdit.filas.map(r=>{ const n = r.slice(); n[0] = `${fecha} ${hora}:${seg}`; n[8] = tkEdit.metodo; return n; });
+}
+function guardarEdicionTicket(){
+  const nuevas = tkNuevas();
+  if(!nuevas.length){ toast('Quitaste todo: usa Borrar ticket', true); return; }
+  if(nuevas.some(r=>!(num(r[5])>0) || num(r[7])<0)){ toast('Revisa cantidades y totales', true); return; }
+  const igual = nuevas.length===tkEdit.orig.length && nuevas.every((r,i)=>String(r[0]).slice(0,16)===String(tkEdit.orig[i][0]).slice(0,16) && r.every((v,j)=>j===0 || eqCelda(v, tkEdit.orig[i][j])));
+  if(igual){ cerrarModal(); return; }
+  aplicarEdicionTicket(nuevas);
+  toast(String(nuevas[0][0]).slice(0,10)!==tkEdit.fecha ? `Ticket movido al ${etiquetaFecha(String(nuevas[0][0]).slice(0,10))}` : 'Ticket corregido');
+}
+function borrarTicket(b){
+  if(!botonBorrar(b, 'Borrar ticket')) return;
+  aplicarEdicionTicket([]);
+  toast('Ticket borrado');
+}
+function aplicarEdicionTicket(nuevas){
+  const {fecha, ticket} = tkEdit;
+  encolarEdicion({action:'ticketEdit', fecha, ticket, nuevas});
+  if(diaArgs){
+    const L = diaArgs[0];
+    for(let i=L.length-1;i>=0;i--) if(String(L[i][1]).trim()===ticket && d10(L[i])===fecha) L.splice(i,1);
+    nuevas.forEach(r=>{ if(d10(r)===diaActual) L.push(r.slice()); });
+  }
+  cerrarModal();
+  refrescarVistas();
 }
 
 /* =========================================================
@@ -3618,7 +4088,7 @@ async function irDia(fecha){
   if(!servicioListo()){
     const filas = locales.filter(r=>String(r[0]).slice(0,10)===fecha);
     if(!filas.length){ body.innerHTML = `<div class="msg">Configura el servicio en <svg class="icon icon--inline" aria-hidden="true"><use href="icons/icons.svg#icon-ajustes"/></svg> <b>Ajustes</b> para ver tus ventas.</div>`; return; }
-    renderDia(filas, [], filas.length, {P: delDia(perdLoc, fecha), Pant: null});
+    renderDia(conEdiciones('Ventas', filas.map(r=>r.slice())), [], filas.length, {P: conEdiciones('VentasPerdidas', delDia(perdLoc, fecha).map(r=>r.slice())), Pant: null});
     return;
   }
   const miPeticion = ++diaPeticion;
@@ -3632,7 +4102,7 @@ async function irDia(fecha){
     const antFilas = remotas.filter(r=>String(r[0]).slice(0,10)===anterior);
     // El servicio 2.7 manda también las ventas perdidas de esas fechas
     const perd = Array.isArray(data.perdidas) ? data.perdidas : null;
-    renderDia(hoyFilas, antFilas, pendDia.length, {P: delDia(perd||[], fecha).concat(delDia(perdLoc, fecha)), Pant: perd ? delDia(perd, anterior) : null, viejo: !perd});
+    renderDia(conEdiciones('Ventas', hoyFilas).filter(r=>d10(r)===fecha), antFilas, pendDia.length, {P: conEdiciones('VentasPerdidas', delDia(perd||[], fecha).concat(delDia(perdLoc, fecha))).filter(r=>d10(r)===fecha), Pant: perd ? delDia(perd, anterior) : null, viejo: !perd});
   }catch(e){
     if(miPeticion !== diaPeticion) return;
     body.innerHTML = `<div class="msg">No se pudieron cargar las ventas (${esc(e.message)}).<br><button class="addbtn" style="max-width:220px" onclick="irDia('${fecha}')">Reintentar</button></div>`;
@@ -3811,10 +4281,11 @@ function resumir(filas){
 
 function renderDia(filasDia, filasAnt, nPend, perd){
   const body = document.getElementById('diaBody');
-  const r = resumir(filasDia);
   perd = perd || {P:[]};
+  diaArgs = [filasDia, filasAnt, nPend, perd];
+  const r = resumir(filasDia);
   if(r.total<=0){
-    body.innerHTML = `<div class="msg">Sin ventas registradas para ${esc(etiquetaFecha(diaActual))}.</div>` + (perd.P.length ? htmlPerdidas(perd.P, 0, null) : '');
+    body.innerHTML = `<div class="msg">Sin ventas registradas para ${esc(etiquetaFecha(diaActual))}.</div>` + (perd.P.length ? htmlPerdidas(perd.P, 0, null) : '') + htmlTickets(filasDia) + htmlListaPerdidas(perd.P);
     return;
   }
   const a = resumir(filasAnt);
@@ -3865,6 +4336,8 @@ function renderDia(filasDia, filasAnt, nPend, perd){
       <div class="kpi"><p class="l">Carne vendida</p><p class="v">${r.kg.toFixed(1)} kg</p></div>
     </div>
     ${htmlPerdidas(perd.P, r.total, perd.Pant, DIAS[new Date(diaActual+'T12:00').getDay()].toLowerCase() + ' anterior', perd.viejo && !perd.P.length)}
+    ${htmlTickets(filasDia)}
+    ${htmlListaPerdidas(perd.P)}
     ${r.cort.n ? `<div class="dcard" style="margin-bottom:10px"><h4>Cortesías</h4><div class="cortk">
       <div><small>Cortesías del día</small><b>${r.cort.n}</b><small>${r.cort.enPedidos} en pedidos · ${r.cort.n-r.cort.enPedidos} en mostrador</small></div>
       <div><small>Lo que valen</small><b style="color:var(--accent-light)">${fmt(r.cort.valor)}</b><small>${r.total>0 ? (r.cort.valor/r.total*100).toFixed(1)+'% de la venta · ' : ''}no suma a la venta</small></div>
