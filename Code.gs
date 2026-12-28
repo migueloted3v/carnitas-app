@@ -19,7 +19,7 @@
  *   - consolidarSurtido()   hace un respaldo de la hoja y junta cada Surtido repartido en un solo renglón.
  */
 
-const SCRIPT_VERSION = '2.15.0';
+const SCRIPT_VERSION = '2.17.0';
 const TZ = 'America/Mexico_City'; // respaldo si la hoja no tiene zona horaria
 
 // Las fechas se leen y escriben SIEMPRE con la zona horaria de la propia hoja
@@ -39,7 +39,9 @@ const HOJAS = {
   // Combo = nombre del combo cuando el renglón es parte de uno: el precio del combo se reparte entre sus
   // productos según su precio normal (Precio unitario sigue siendo el normal; Total es lo que tocó del combo).
   Ventas:         ['Fecha','Ticket','Categoría','Producto','Modo','Cantidad','Precio unitario','Total','Método de pago','Nota','Combo'],
-  Insumos:        ['Fecha','Categoría','Producto','Cantidad','Tipo','Precio unitario','Costo total','Proveedor'],
+  // Fecha = día con el que cuenta en la semana (vie–jue). Comprado = fecha real de compra cuando es otra
+  // (p. ej. carne comprada el jueves para la semana que empieza el viernes).
+  Insumos:        ['Fecha','Categoría','Producto','Cantidad','Tipo','Precio unitario','Costo total','Proveedor','Comprado'],
   Gastos:         ['Fecha','Categoría','Descripción','Monto','Proveedor'],
   Sueldos:        ['Fecha','Nombre','Puesto','Días trabajados','Monto pagado'],
   VentasPerdidas: ['Fecha','Categoría','Kilos estimados','Motivo','Monto estimado','Piezas estimadas'],
@@ -152,6 +154,7 @@ function doPost(e) {
     if (body.action === 'guardarPedido')     return responder(guardarPedido(body.ped));
     if (body.action === 'guardarEstados')    return responder(guardarEstados(body.estados));
     if (body.action === 'editarSueldo')      return responder(editarSueldo(body));
+    if (body.action === 'editarInsumos')     return responder(editarInsumos(body));
     if (body.action === 'guardarCombo')      return responder(guardarCombo(body.combo));
     if (body.action === 'guardarCostos')     return responder(guardarCostos(body.costos));
     if (body.action === 'guardarCierreDia')  return responder(guardarCierreDia(body));
@@ -204,6 +207,11 @@ function escribirFilas_(hoja, filas, idKey) {
   // Las fechas llegan como texto "aaaa-mm-dd hh:mm:ss"; se convierten a fecha real
   const col = sh.getRange(inicio, 1, normalizadas.length, 1);
   col.setValues(col.getValues().map(([v]) => [aFecha(v)]));
+  // Insumos: "Comprado" también es fecha
+  if (hoja === 'Insumos' && ancho >= 9) {
+    const c9 = sh.getRange(inicio, 9, normalizadas.length, 1);
+    c9.setValues(c9.getValues().map(([v]) => [v === '' ? '' : aFecha(v)]));
+  }
   if (idKey) cache.put(idKey, '1', 21600); // 6 horas
   return { ok: true, agregadas: normalizadas.length };
 }
@@ -580,6 +588,59 @@ function editarSueldo(body) {
     }
     if (idKey) cache.put(idKey, '1', 21600);
     return { ok: true, fila: fila, borrado: !nuevo };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ---------- Insumos: corregir, borrar o mover renglones ---------- */
+
+/**
+ * body.cambios = [{ orig: [fecha, categoría, producto, cantidad, costo total], nuevo: renglón completo o null }]
+ *   nuevo = [fecha, categoría, producto, cantidad, tipo, precio unitario, costo total, proveedor, comprado]
+ *   null  = borrar el renglón.
+ * Cada orig se busca de abajo hacia arriba por día, categoría, producto, cantidad y costo; si dos renglones
+ * son iguales (doble captura) cada cambio toma uno distinto. Si alguno no se encuentra no se aplica
+ * ninguno. Los borrados se hacen de abajo hacia arriba para que no se recorran los demás.
+ * Con id, un reintento no lo aplica dos veces.
+ */
+function editarInsumos(body) {
+  const cambios = body.cambios;
+  if (!Array.isArray(cambios) || !cambios.length) return { ok: true, cambios: 0 };
+  const cache = CacheService.getScriptCache();
+  const idKey = body.id ? 'edit_' + body.id : null;
+  if (idKey && cache.get(idKey)) return { ok: true, duplicado: true };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = asegurarHoja('Insumos');
+    const n = sh.getLastRow() - 1;
+    if (n < 1) throw new Error('No encontré ese insumo en la hoja');
+    const valores = sh.getRange(2, 1, n, 7).getValues();
+    const textos = sh.getRange(2, 1, n, 1).getDisplayValues();
+    const igual = (a, b) => Math.abs(Number(a || 0) - Number(b || 0)) < 0.005;
+    const tomadas = {};
+    const filas = cambios.map(c => {
+      const o = c.orig || [];
+      for (let i = n - 1; i >= 0; i--) {
+        if (tomadas[i]) continue;
+        const r = valores[i];
+        if (String(fechaCelda(r[0], textos[i][0])).slice(0, 10) === String(o[0]).slice(0, 10)
+            && String(r[1]).trim() === String(o[1]).trim() && String(r[2]).trim() === String(o[2]).trim()
+            && igual(r[3], o[3]) && igual(r[6], o[4])) { tomadas[i] = true; return i + 2; }
+      }
+      throw new Error('No encontré ese insumo en la hoja (' + o[2] + ', ' + String(o[0]).slice(0, 10) + ', $' + o[4] + ')');
+    });
+    const borrar = [];
+    cambios.forEach((c, k) => {
+      const x = c.nuevo;
+      if (!x) { borrar.push(filas[k]); return; }
+      const comprado = x[8] ? aFecha(String(x[8]).slice(0, 10)) : '';
+      sh.getRange(filas[k], 1, 1, 9).setValues([[aFecha(String(x[0]).slice(0, 10)), x[1], x[2], x[3], x[4], x[5], x[6], x[7], comprado]]);
+    });
+    borrar.sort((a, b) => b - a).forEach(f => sh.deleteRow(f));
+    if (idKey) cache.put(idKey, '1', 21600);
+    return { ok: true, cambios: cambios.length, borrados: borrar.length };
   } finally {
     lock.releaseLock();
   }

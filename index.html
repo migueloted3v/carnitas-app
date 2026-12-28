@@ -554,6 +554,18 @@
   .revgap{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-bottom:1px solid var(--card2);color:var(--text);padding:8px 0;font-size:12px;text-align:left}
   .revgap:last-child{border-bottom:0}
   .revgap.on{color:var(--accent-light)}
+  .semseg button{line-height:1.3;padding:9px 6px}
+  .semseg button small{display:block;font-size:11px;font-weight:400;color:inherit;opacity:.85}
+  .semseg button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+  .insdet{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:10px}
+  .insdet .fila{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--card2);font-size:14px}
+  .insdet .fila:last-child{border-bottom:0}
+  .insdet .fila.edit{flex-direction:column;align-items:stretch;background:var(--card2)}
+  .insdet .fila .q{color:var(--muted);font-size:12px}
+  .insdet .rep{color:var(--bad);font-size:11px;font-weight:600}
+  .insgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .insgrid label{margin-top:0}
+  .revmov{background:#3A2A1E;border:1px solid var(--accent-light);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;margin-bottom:10px}
   .revdup{background:#3A2A1E;border:1px solid var(--accent-dark);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45}
   .revdup b{color:var(--accent-light)}
   .pchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
@@ -1118,7 +1130,12 @@
     <div class="formwrap" id="ins_cap">
     <div class="formcard">
       <label>Fecha</label>
-      <input type="date" id="ins_fecha">
+      <input type="date" id="ins_fecha" onchange="actualizarSemanaIns(true)">
+      <div id="ins_sem_wrap" class="hidden">
+        <label>¿Para qué semana es esta compra?</label>
+        <div class="seg semseg" style="margin-bottom:4px"><button type="button" id="ins_semAct" onclick="elegirSemanaIns(false)"></button><button type="button" id="ins_semSig" onclick="elegirSemanaIns(true)"></button></div>
+        <p class="hint" id="ins_sem_hint" style="margin-top:0"></p>
+      </div>
       <label>Categoría</label>
       <select id="ins_categoria" onchange="toggleInsumoCategoria()">
         <option>Carne</option><option>Verdura/Salsa</option><option>Frijoles charros</option><option>Bebidas</option><option>Cerveza</option>
@@ -1244,7 +1261,7 @@
 <div id="modalRoot"></div>
 
 <script>
-const APP_VERSION = '2.16.0';
+const APP_VERSION = '2.17.0';
 
 /* =========================================================
    Catálogo
@@ -1446,6 +1463,7 @@ async function enviarPendientes(){
         else if(item.action==='pedido') pedEnviado(item, await apiPost({action:'guardarPedido', ped: item.ped}));
         else if(item.action==='estados') await apiPost({action:'guardarEstados', estados: item.estados});
         else if(item.action==='sueldoEdit') await apiPost({action:'editarSueldo', id: item.id, orig: item.orig, nuevo: item.nuevo});
+        else if(item.action==='insumoEdit') await apiPost({action:'editarInsumos', id: item.id, cambios: item.cambios});
         else if(item.action==='combo') await apiPost({action:'guardarCombo', combo: item.combo});
         else if(item.action==='costos') await apiPost({action:'guardarCostos', costos: item.costos});
         else if(item.action==='cierreDia') await apiPost({action:'guardarCierreDia', fecha: item.fecha, filas: item.filas, carne: item.carne});
@@ -1461,6 +1479,19 @@ async function enviarPendientes(){
         if(item.action==='sueldoEdit' && /Acción no reconocida/.test(msg)){
           toast('Actualiza el servicio de Apps Script a la versión 2.13 para corregir pagos en la hoja', true);
           break;
+        }
+        if(item.action==='insumoEdit' && /Acción no reconocida/.test(msg)){
+          toast('Actualiza el servicio de Apps Script a la versión 2.17 para corregir insumos en la hoja', true);
+          break;
+        }
+        if(item.action==='insumoEdit' && /No encontré ese insumo/.test(msg)){
+          const fallidos = leerJSON('carnitas_fallidos', []);
+          fallidos.push(Object.assign({error: msg}, item));
+          guardarJSON('carnitas_fallidos', fallidos);
+          outbox.shift();
+          guardarJSON('carnitas_outbox', outbox);
+          toast('No encontré ese insumo en la hoja (quizá ya lo cambiaste ahí); no se aplicó nada', true);
+          continue;
         }
         if(item.action==='sueldoEdit' && /No encontré ese pago/.test(msg)){
           const fallidos = leerJSON('carnitas_fallidos', []);
@@ -2280,7 +2311,7 @@ function renderLista(tipo){
   const el = document.getElementById(tipo==='insumos'?'ins_lista':tipo==='gastos'?'ga_lista':'su_lista');
   const items = capturasHoy[tipo];
   if(items.length===0){ el.innerHTML = 'Sin registros aún'; return; }
-  el.innerHTML = items.map((it,k)=>`<div class="rowline"><span>${esc(it.label)}</span><span>${fmt(it.monto)}${tipo==='sueldos' && it.row ? ` <button class="rbtn alt" style="padding:4px 10px;margin-left:6px;color:var(--accent-light)" onclick="editarPagoHoy(${k})" aria-label="Modificar pago de ${esc(it.row[1])}">✎</button>` : ''}</span></div>`).join('');
+  el.innerHTML = items.map((it,k)=>`<div class="rowline"><span>${esc(it.label)}</span><span>${fmt(it.monto)}${tipo==='sueldos' && it.row ? ` <button class="rbtn alt" style="padding:4px 10px;margin-left:6px;color:var(--accent-light)" onclick="editarPagoHoy(${k})" aria-label="Modificar pago de ${esc(it.row[1])}">✎</button>` : ''}${tipo==='insumos' && it.row ? ` <button class="rbtn alt" style="padding:4px 10px;margin-left:6px;color:var(--accent-light)" onclick="editarInsumoHoy(${k})" aria-label="Modificar ${esc(it.label)}">✎</button>` : ''}</span></div>`).join('');
 }
 
 /* =========================================================
@@ -2339,7 +2370,32 @@ function toggleInsumoCategoria(){
   const d = document.getElementById('ins_desc');
   if(!d.value.trim() || d.value === insDescAuto){ insDescAuto = esCarne ? '' : descAuto(cat); d.value = insDescAuto; }
   charrosSi('ins', false);
+  actualizarSemanaIns(true);
 }
+
+/* ---------- ¿Para qué semana es? (compra en jueves, v2.17) ----------
+   La semana va de viernes a jueves. Lo que se compra el jueves puede ser para la
+   semana que empieza al día siguiente (la carne casi siempre). En ese caso el renglón
+   se guarda con la fecha de ese viernes y la fecha real de compra va en "Comprado". */
+let insSemSig = false;
+function esJueves(iso){ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')) return false; const [y,m,d] = iso.split('-').map(Number); return new Date(y,m-1,d).getDay() === 4; }
+function actualizarSemanaIns(reset){
+  const f = val('ins_fecha') || hoy(), cat = val('ins_categoria');
+  const wrap = document.getElementById('ins_sem_wrap'); if(!wrap) return;
+  const jue = esJueves(f);
+  wrap.classList.toggle('hidden', !jue);
+  if(!jue){ insSemSig = false; return; }
+  if(reset) insSemSig = cat === 'Carne';
+  const vieAct = semanaDe(f), vieSig = sumarDias(f, 1), esHoy = f === hoy();
+  document.getElementById('ins_semAct').innerHTML = `${esHoy ? 'La que termina hoy' : 'La que termina ese jueves'}<small>vie ${fechaCorta(vieAct)} – jue ${fechaCorta(f)}</small>`;
+  document.getElementById('ins_semSig').innerHTML = `${esHoy ? 'La que empieza mañana' : 'La que empieza el viernes'}<small>vie ${fechaCorta(vieSig)} – jue ${fechaCorta(sumarDias(vieSig,6))}</small>`;
+  document.getElementById('ins_semAct').classList.toggle('on', !insSemSig);
+  document.getElementById('ins_semSig').classList.toggle('on', insSemSig);
+  document.getElementById('ins_sem_hint').textContent = insSemSig
+    ? `Se guarda en la semana del vie ${fechaCorta(vieSig)}; la fecha real de compra (${fechaCorta(f)}) queda en la columna "Comprado".`
+    : `Cuenta para la semana del vie ${fechaCorta(vieAct)}.`;
+}
+function elegirSemanaIns(sig){ insSemSig = sig; actualizarSemanaIns(false); }
 
 function charrosSi(pre, si){
   const no = document.getElementById(pre+'_charNo'), yes = document.getElementById(pre+'_charSi');
@@ -2382,7 +2438,9 @@ function filasInsumo(o){
 }
 
 function guardarInsumo(){
-  const fecha = val('ins_fecha') || hoy();
+  const fCompra = val('ins_fecha') || hoy();
+  const mover = esJueves(fCompra) && insSemSig;
+  const fecha = mover ? sumarDias(fCompra, 1) : fCompra;
   const cat = val('ins_categoria');
   const prov = val('ins_proveedor');
   let rows;
@@ -2396,15 +2454,17 @@ function guardarInsumo(){
     rows = filasInsumo({fecha, cat, prov, desc: val('ins_desc'), monto: val('ins_monto'), kg: val('ins_kg'), t20: val('ins_t20'), t30: val('ins_t30'), charros: val('ins_char')});
     if(!rows) return;
   }
+  rows.forEach(r=>{ while(r.length<8) r.push(''); r[8] = mover ? fCompra : ''; });
   encolar('Insumos', rows);
-  rows.forEach(r=>capturasHoy.insumos.unshift({label: r[1]==='Carne' ? `${r[3]}kg ${r[2]}` : `${r[1]}: ${r[2]}`, monto: r[6]}));
+  rows.forEach(r=>capturasHoy.insumos.unshift({label: etiquetaInsumo(r), monto: r[6], row: r}));
   revAgregar('I', rows);
   renderLista('insumos');
   ['ins_cantidad','ins_precio','ins_monto','ins_proveedor','ins_kg','ins_t20','ins_t30','ins_char'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ins_desc').value = '';
   toggleInsumoCategoria();
-  toast(rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado');
+  toast((rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado') + (mover ? ` · semana del vie ${fechaCorta(fecha)}` : ''));
 }
+function etiquetaInsumo(r){ return r[1]==='Carne' ? `${num(r[3])}kg ${r[2]}` : `${r[1]}: ${r[2]}`; }
 
 /* ---------- Sueldos: nombres de una lista ---------- */
 function nombresConocidos(){
@@ -2597,7 +2657,7 @@ function duplicadosSemana(vie){
   revRaw.I.forEach(r=>{
     const d = d10(r); if(d<vie || d>jue) return;
     const k = [d, r[1], r[2], num(r[3]), num(r[6])].join('|');
-    if(vistos[k]) dups.push({d, cat: r[1], prod: r[2], monto: num(r[6])}); else vistos[k] = 1;
+    if(vistos[k]) dups.push({d, cat: r[1], prod: r[2], monto: num(r[6]), ref: r}); else vistos[k] = 1;
   });
   return dups;
 }
@@ -2618,6 +2678,7 @@ function faltantesSemana(vie){
 }
 
 function renderRevision(){
+  revConfirma = '';
   const vie = revSemana, jue = sumarDias(vie, 6), hoyIso = hoy();
   const body = document.getElementById('revBody');
   const ventasDia = REV_DIAS.map((_,i)=>revRaw.V.filter(r=>d10(r)===sumarDias(vie,i)).length);
@@ -2646,7 +2707,7 @@ function renderRevision(){
   const estado = (i) => {
     if(i.semana.length){
       const extra = i.habitual && i.total > i.habitual*1.4 ? ` <span class="rwarn" style="font-weight:500;font-size:11px">+${Math.round((i.total/i.habitual-1)*100)}% vs. habitual</span>` : '';
-      return `<span class="rok">✓ Capturado</span>${extra}`;
+      return `<span class="rok">✓ ${fmt(i.total)}</span>${extra}<button class="rbtn alt" style="color:var(--accent-light);border-color:var(--accent-dark)" onclick="verInsumosRev('${esc(i.c)}')">✎ Ver / modificar</button>`;
     }
     if(i.marca) return `<span class="rmut">${esc(i.marca)}</span><button class="rbtn lnk" onclick="revMarcar('${esc(i.c)}','Pendiente')">Deshacer</button>`;
     return botones(i.c, 'No se compró');
@@ -2685,10 +2746,16 @@ function renderRevision(){
   }).join('');
 
   const dups = duplicadosSemana(vie);
-  const dupTxt = dups.length ? `<div class="revdup"><b>Posible doble captura</b><br>${dups.length} renglón${dups.length>1?'es':''} de Insumos se repite${dups.length>1?'n':''} igualito (${esc([...new Set(dups.map(x=>x.cat))].join(', '))}, ${REV_DIAS[diasEntre(vie,dups[0].d)]} ${fechaCorta(dups[0].d)}) por ${fmt(dups.reduce((s,x)=>s+x.monto,0))} de más. Bórralo en la hoja si fue error.</div>` : '';
+  const dupMonto = dups.reduce((s,x)=>s+x.monto,0);
+  const dupDias = [...new Set(dups.map(x=>x.d))].sort().map(d=>`${REV_DIAS[diasEntre(vie,d)]} ${fechaCorta(d)}`).join(' y ');
+  const dupTxt = dups.length ? `<div class="revdup" style="margin-bottom:10px"><b style="color:var(--bad)">Doble captura</b><br>${dups.length} renglón${dups.length>1?'es':''} de Insumos se repite${dups.length>1?'n':''} igualito (misma fecha, producto, cantidad y monto): ${esc(dups.map(x=>x.prod).join(', '))} · ${dupDias}.
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="rbtn alt" id="rev_dupbtn" style="color:var(--bad);border-color:var(--bad)" onclick="borrarRepetidos()">Borrar ${dups.length===1?'el repetido':'los '+dups.length+' repetidos'} · −${fmt(dupMonto)}</button><span class="rmut" style="font-size:11px">Deja una sola vez cada uno.</span></div></div>` : '';
+  const mov = carneDelJueves(vie);
+  const movTxt = mov ? `<div class="revmov"><b style="color:var(--accent-light)">La carne del jue ${fechaCorta(mov.jue)} quedó en la semana pasada</b><br>Se capturaron ${fmt(mov.total)} de carne el jueves ${fechaCorta(mov.jue)} y cayeron en la semana del vie ${fechaCorta(sumarDias(vie,-7))}, que ya tenía su carne (${fmt(mov.antes)}). ¿Es la carne de esta semana?
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="rbtn" onclick="pasarCarneJueves(this)">Pasarla a esta semana</button><button class="rbtn alt" onclick="dejarCarneJueves()">No, déjala ahí</button></div></div>` : '';
   const avisoServ = revRaw.servicioNuevo ? '' : `<div class="aviso" style="border-color:var(--accent-dark)"><b style="color:var(--accent-light)">Actualiza el servicio a la versión 2.10</b> para que "No se compró" y "No trabajó" se guarden en la hoja. Mientras, se quedan en esta tablet.</div>`;
 
-  body.innerHTML = `${avisoServ}
+  body.innerHTML = `${avisoServ}${movTxt}${dupTxt}
     <div class="revkpis">
       <div class="dcard"><small>Lista de la semana</small><b>${listos.length} de ${enLista.length}</b><small>${faltan.length ? 'Faltan ' + faltan.length : 'Todo capturado'}</small></div>
       <div class="dcard"><small>Sueldos</small><b>${eqListos.length} de ${eqLista.length}</b><small>${eqFaltan.length ? 'Sin capturar: ' + eqFaltan.map(p=>p.n).join(', ') : 'Completo'}</small></div>
@@ -2707,7 +2774,6 @@ function renderRevision(){
         </div>
       </div>
       <div class="revside">
-        ${dupTxt}
         <div class="dcard"><h4 style="color:var(--text);font-weight:600">Semanas anteriores</h4>${huecos}<p class="hint">Toca una semana para abrirla y capturar ahí.</p></div>
         <div class="dcard" style="font-size:11px;color:var(--muted);line-height:1.45"><b style="color:var(--text)">Habitual</b> = mediana de las últimas ${REV_HIST} semanas en que sí se capturó. "No se compró" quita el pendiente sin inventar un monto.</div>
       </div>
@@ -2789,7 +2855,7 @@ function revGuardarInsumo(c){
   const rows = filasInsumo({fecha, cat: c, prov: val('ri_prov').trim(), desc: val('ri_desc'), monto: val('ri_monto'), kg: val('ri_kg'), t20: val('ri_t20'), t30: val('ri_t30'), charros: val('ri_char')});
   if(!rows) return;
   encolar('Insumos', rows);
-  rows.forEach(r=>capturasHoy.insumos.unshift({label: `${r[1]}: ${r[2]}`, monto: r[6]}));
+  rows.forEach(r=>capturasHoy.insumos.unshift({label: etiquetaInsumo(r), monto: r[6], row: r}));
   cerrarModal();
   revAgregar('I', rows);
   toast(rows.length>1 ? 'Guardados 2 renglones' : 'Insumo guardado');
@@ -2995,6 +3061,199 @@ function borrarPago(){
   if(!pagoEdit.borrar){ pagoEdit.borrar = true; b.textContent = 'Toca otra vez para borrar'; return; }
   aplicarEdicionPago(null);
   toast('Pago borrado');
+}
+
+/* =========================================================
+   Insumos: ver, modificar, borrar y agregar más (v2.17)
+   Se corrige el mismo renglón de la hoja (acción editarInsumos del servicio).
+   Si el renglón todavía no se envía, se cambia en la cola y listo.
+   ========================================================= */
+const CORTES_INS = ['Pierna','Buche','Nuca','Costilla','Aldilla','Pellet','Crakelyn','Cuero','Manteca','Cachete','Cuero con lonja','Codillo','Otro'];
+function origInsumo(r){ return [d10(r), String(r[1]||'').trim(), String(r[2]||'').trim(), num(r[3]), num(r[6])]; }
+const claveInsumo = r => origInsumo(r).join('|');
+
+/** cambios = [{ref: renglón como está, nuevo: renglón corregido o null para borrar}] */
+function aplicarCambiosInsumos(cambios){
+  const alServ = [];
+  cambios.forEach(c=>{
+    const o = origInsumo(c.ref), k0 = o.join('|');
+    let enCola = false;
+    for(let j=0; j<outbox.length && !enCola; j++){
+      const it = outbox[j];
+      if(it.sheet!=='Insumos' || !it.rows || (sincronizando && j===0)) continue;   // el que ya va en camino se corrige en la hoja
+      let k = it.rows.indexOf(c.ref);
+      if(k<0) k = it.rows.findIndex(r=>claveInsumo(r)===k0);
+      if(k>=0){ if(c.nuevo) it.rows[k] = c.nuevo; else it.rows.splice(k,1); enCola = true; }
+    }
+    if(!enCola) alServ.push({orig: o, nuevo: c.nuevo});
+    if(revRaw){
+      let i = revRaw.I.indexOf(c.ref);
+      if(i<0) i = revRaw.I.findIndex(r=>claveInsumo(r)===k0);
+      if(i>=0){ if(c.nuevo) revRaw.I[i] = c.nuevo; else revRaw.I.splice(i,1); }
+    }
+    const h = capturasHoy.insumos.findIndex(it=>it.row===c.ref);
+    if(h>=0){ if(c.nuevo) Object.assign(capturasHoy.insumos[h], {row: c.nuevo, monto: c.nuevo[6], label: etiquetaInsumo(c.nuevo)}); else capturasHoy.insumos.splice(h,1); }
+  });
+  outbox = outbox.filter(it=>!(it.sheet==='Insumos' && Array.isArray(it.rows) && !it.rows.length));
+  if(alServ.length) outbox.push({id: nuevoId(), action:'insumoEdit', cambios: alServ, creado: Date.now()});
+  guardarJSON('carnitas_outbox', outbox);
+  updateBadge();
+  enviarPendientes();
+  if(vistaActual==='insumos'){ renderLista('insumos'); if(insModo==='rev' && revRaw) renderRevision(); }
+}
+
+/* ---------- Detalle de un concepto en la semana ---------- */
+let insDet = null;   // {c, vie, refs, enGastos, edit, borrar, origen:'rev'|'hoy'}
+function verInsumosRev(c){
+  const vie = revSemana, jue = sumarDias(vie, 6);
+  const enSem = r => r[1]===c && d10(r)>=vie && d10(r)<=jue;
+  insDet = {c, vie, refs: revRaw.I.filter(enSem), enGastos: revRaw.G.filter(enSem), edit: -1, borrar: false, origen: 'rev'};
+  renderInsDet();
+}
+function editarInsumoHoy(k){
+  const it = capturasHoy.insumos[k]; if(!it || !it.row) return;
+  insDet = {c: it.row[1], vie: semanaDe(d10(it.row)), refs: [it.row], enGastos: [], edit: 0, borrar: false, origen: 'hoy'};
+  renderInsDet();
+}
+function insEditar(k){ insDet.edit = k; insDet.borrar = false; renderInsDet(); }
+function insCancelar(){ if(insDet.origen==='hoy'){ cerrarModal(); insDet = null; return; } insDet.edit = -1; insDet.borrar = false; renderInsDet(); }
+
+function lineaInsumo(r){
+  const dia = `${REV_DIAS[diasEntre(semanaDe(d10(r)), d10(r))]} ${fechaCorta(d10(r))}`;
+  const compra = r[8] && String(r[8]).slice(0,10)!==d10(r) ? ` · comprado ${fechaCorta(String(r[8]).slice(0,10))}` : '';
+  if(r[1]==='Carne') return {t: esc(r[2]), q: `${num(r[3])} kg × ${fmt(num(r[5]))} · ${dia}${compra}`};
+  const cant = (r[4]==='Kilogramo' || r[4]==='Kg gas') ? ` · ${num(r[3])} kg` : '';
+  return {t: esc(r[2]||r[1]), q: `${dia}${cant}${r[7] ? ' · ' + esc(r[7]) : ''}${compra}`};
+}
+
+function renderInsDet(){
+  const d = insDet, c = d.c, esCarne = c==='Carne';
+  const nombre = c==='Verdura/Salsa' ? 'Verdura / Salsa' : c;
+  const vistos = {};
+  const filas = d.refs.map((r,k)=>{
+    const key = claveInsumo(r), rep = vistos[key]; vistos[key] = 1;
+    if(k===d.edit) return editorInsumo(r);
+    const l = lineaInsumo(r);
+    return `<div class="fila"><span style="flex:1;min-width:0">${l.t}${rep?' <span class="rep">Repetido</span>':''}<br><span class="q">${l.q}</span></span><b>${fmt(num(r[6]))}</b>${d.edit<0 ? `<button class="rbtn alt" style="color:var(--accent-light);border-color:var(--accent-dark)" onclick="insEditar(${k})" aria-label="Modificar ${esc(r[2])}">✎</button>` : ''}</div>`;
+  }).join('') || '<div class="fila rmut">Sin renglones en Insumos</div>';
+  const total = d.refs.reduce((s,r)=>s+num(r[6]),0);
+  const kg = esCarne ? Math.round(d.refs.reduce((s,r)=>s+num(r[3]),0)*10)/10 : 0;
+  const gastos = d.enGastos.length ? `<p class="hint">También hay ${d.enGastos.length} capturado${d.enGastos.length>1?'s':''} en Gastos por ${fmt(d.enGastos.reduce((s,r)=>s+num(r[3]),0))}; ese se corrige en la hoja.</p>` : '';
+  const titulo = d.origen==='hoy' ? `Modificar ${esc(nombre)}` : `${esc(nombre)} · semana del vie ${fechaCorta(d.vie)}`;
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this){cerrarModal();insDet=null}">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${titulo}</h2>
+        <button onclick="cerrarModal();insDet=null" aria-label="Cerrar" style="background:none;border:none;color:var(--muted);font-size:20px">✕</button></div>
+        <div class="insdet">${filas}</div>
+        ${d.origen==='rev' ? `<div style="display:flex;justify-content:space-between;margin:10px 2px 0;font-size:15px"><span class="rmut">Total de la semana${esCarne ? ` · ${kg} kg` : ''}</span><b>${fmt(total)}</b></div>${gastos}
+        <button class="addbtn alt" style="color:var(--accent-light);border-color:var(--accent)" onclick="cerrarModal();insDet=null;revCapturar('${esc(c)}')">+ Agregar más ${esc(esCarne ? 'carne' : nombre.toLowerCase())} a esta semana</button>` : ''}
+      </div>
+    </div>`;
+  if(d.edit>=0) ieCambio();
+}
+
+function editorInsumo(r){
+  const esCarne = r[1]==='Carne', conKg = !esCarne && (r[4]==='Kilogramo' || r[4]==='Kg gas' || INS_CON_KG.includes(r[1]));
+  const f = d10(r), vie = semanaDe(f), h = hoy();
+  const dias = REV_DIAS.map((dn,k)=>{ const iso = sumarDias(vie,k); return iso>h && iso!==f ? '' : `<button type="button" class="dchip${iso===f?' on':''}" data-f="${iso}" onclick="revDia(this);ieCambio()">${dn} ${Number(iso.slice(8))}</button>`; }).join('');
+  const kgVal = (r[4]==='Kilogramo' || r[4]==='Kg gas') ? num(r[3]) : '';
+  const cortes = CORTES_INS.includes(String(r[2])) ? CORTES_INS : [String(r[2])].concat(CORTES_INS);
+  return `<div class="fila edit">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r[2]||r[1])} · editando</b><span class="q">Así está: ${esCarne ? `${num(r[3])} kg × ${fmt(num(r[5]))} = ` : ''}${fmt(num(r[6]))} · ${fechaCorta(f)}</span></div>
+    <div><label style="margin-top:0">Día</label><div class="pchips" id="ri_dias">${dias}</div></div>
+    ${esCarne ? `<div class="insgrid">
+        <div><label for="ie_corte">Corte</label><select id="ie_corte" onchange="ieCambio()">${cortes.map(x=>`<option${x===String(r[2])?' selected':''}>${esc(x)}</option>`).join('')}</select></div>
+        <div><label for="ie_kg">Kg</label><input type="number" id="ie_kg" value="${num(r[3])}" inputmode="decimal" step="any" oninput="ieTotal()"></div>
+        <div><label for="ie_pu">$ / kg</label><input type="number" id="ie_pu" value="${num(r[5])}" inputmode="decimal" step="any" oninput="ieTotal()"></div>
+      </div>
+      <div><label for="ie_tot">Total</label><input type="number" id="ie_tot" value="${num(r[6])}" inputmode="decimal" step="any" oninput="iePrecio()"></div>`
+    : `<div><label for="ie_desc" style="margin-top:0">Descripción</label><input type="text" id="ie_desc" value="${esc(r[2]||'')}" oninput="ieCambio()"></div>
+      <div class="insgrid" style="grid-template-columns:${conKg?'1fr 1fr':'1fr'}">
+        ${conKg ? `<div><label for="ie_kg">Kilos <span class="opc">(opcional)</span></label><input type="number" id="ie_kg" value="${kgVal}" inputmode="decimal" step="any" oninput="ieCambio()"></div>` : ''}
+        <div><label for="ie_tot">Monto</label><input type="number" id="ie_tot" value="${num(r[6])}" inputmode="decimal" step="any" oninput="ieCambio()"></div>
+      </div>`}
+    <div><label for="ie_prov">Proveedor</label><input type="text" id="ie_prov" value="${esc(r[7]||'')}" oninput="ieCambio()"></div>
+    <p class="hint" id="ie_cambio" style="margin:0"></p>
+    <div style="display:flex;gap:8px"><button class="addbtn" style="flex:2;margin:0" onclick="guardarEdicionInsumo()">Guardar cambio</button><button class="addbtn alt" style="flex:1;margin:0" onclick="insCancelar()">Cancelar</button><button class="addbtn alt danger" id="ie_borrar" style="flex:1;margin:0" onclick="borrarInsumo()">Borrar</button></div>
+  </div>`;
+}
+function ieTotal(){ const kg = num(val('ie_kg')), pu = num(val('ie_pu')); if(kg>0 && pu>0) document.getElementById('ie_tot').value = Math.round(kg*pu); ieCambio(); }
+function iePrecio(){ const kg = num(val('ie_kg')), t = num(val('ie_tot')); if(kg>0 && t>0) document.getElementById('ie_pu').value = Math.round(t/kg*100)/100; ieCambio(); }
+function ieNuevo(){
+  const r = insDet.refs[insDet.edit], dia = revDiaElegido() || d10(r), prov = val('ie_prov').trim(), comp = r[8] || '';
+  const total = Math.round(num(val('ie_tot')));
+  if(r[1]==='Carne'){
+    const kg = num(val('ie_kg')), pu = num(val('ie_pu')) || (kg>0 ? Math.round(total/kg*100)/100 : 0);
+    return [dia, 'Carne', val('ie_corte'), kg, 'Kilogramo', pu, total, prov, comp];
+  }
+  const kgEl = document.getElementById('ie_kg'), kg = kgEl ? num(kgEl.value) : 0;
+  let cant = num(r[3]) || 1, tipo = r[4] || 'Monto';
+  if(kgEl){ if(kg>0){ cant = kg; if(tipo!=='Kg gas') tipo = 'Kilogramo'; } else { cant = 1; tipo = 'Monto'; } }
+  return [dia, r[1], val('ie_desc').trim() || descAuto(r[1]), cant, tipo, Math.round(total/cant*100)/100, total, prov, comp];
+}
+function ieCambio(){
+  const el = document.getElementById('ie_cambio'); if(!el || !insDet || insDet.edit<0) return;
+  const r = insDet.refs[insDet.edit], n = ieNuevo(), p = [];
+  if(n[0]!==d10(r)) p.push(`día ${fechaCorta(d10(r))} → ${fechaCorta(n[0])}`);
+  if(String(n[2])!==String(r[2]||'')) p.push(`${esc(r[2]||'—')} → ${esc(n[2])}`);
+  if(num(n[3])!==num(r[3]) && (r[1]==='Carne' || n[4]!=='Monto' || r[4]!=='Monto')) p.push(`${num(r[3])} → ${num(n[3])} kg`);
+  if(n[6]!==num(r[6])){ const dif = n[6]-num(r[6]); p.push(`${fmt(num(r[6]))} → ${fmt(n[6])} (${dif>0?'+':'−'}${fmt(Math.abs(dif))})`); }
+  if(n[7]!==String(r[7]||'')) p.push('proveedor');
+  el.innerHTML = p.length ? `<span style="color:var(--accent-light)">Cambio: ${p.join(' · ')}</span>` : 'Sin cambios todavía';
+}
+function guardarEdicionInsumo(){
+  const r = insDet.refs[insDet.edit], n = ieNuevo();
+  if(n[6]<=0){ toast('Captura el monto', true); return; }
+  if(r[1]==='Carne' && n[3]<=0){ toast('Captura los kilos', true); return; }
+  const igual = n[0]===d10(r) && n[2]===String(r[2]||'') && num(n[3])===num(r[3]) && n[6]===num(r[6]) && n[7]===String(r[7]||'');
+  if(igual){ insCancelar(); return; }
+  aplicarCambiosInsumos([{ref: r, nuevo: n}]);
+  insDet.refs[insDet.edit] = n;
+  if(insDet.origen==='rev' && (n[0] < insDet.vie || n[0] > sumarDias(insDet.vie,6))) insDet.refs.splice(insDet.edit,1);
+  toast('Insumo corregido');
+  insCancelar();
+}
+function borrarInsumo(){
+  const b = document.getElementById('ie_borrar');
+  if(!insDet.borrar){ insDet.borrar = true; b.textContent = 'Toca otra vez'; return; }
+  const r = insDet.refs[insDet.edit];
+  aplicarCambiosInsumos([{ref: r, nuevo: null}]);
+  insDet.refs.splice(insDet.edit,1);
+  toast('Insumo borrado');
+  insCancelar();
+}
+
+/* ---------- Avisos de la semana: carne del jueves y repetidos ---------- */
+let revConfirma = '';
+function carneDelJueves(vie){
+  const jue = sumarDias(vie, -1);
+  if(leerJSON('carnitas_jue_ok', []).includes(jue)) return null;
+  const filas = revRaw.I.filter(r=>r[1]==='Carne' && d10(r)===jue);
+  if(!filas.length) return null;
+  const vieAnt = sumarDias(vie, -7);
+  const antes = revRaw.I.filter(r=>r[1]==='Carne' && d10(r)>=vieAnt && d10(r)<jue).reduce((s,r)=>s+num(r[6]),0);
+  if(antes<=0) return null;   // si fue la única carne de esa semana, sí es de esa semana
+  return {jue, filas, total: filas.reduce((s,r)=>s+num(r[6]),0), antes};
+}
+function pasarCarneJueves(btn){
+  const vie = revSemana, mov = carneDelJueves(vie); if(!mov) return;
+  if(revConfirma!=='mov'){ revConfirma = 'mov'; btn.textContent = `Toca otra vez: pasar ${mov.filas.length} renglones`; return; }
+  revConfirma = '';
+  aplicarCambiosInsumos(mov.filas.map(r=>{ const n = r.slice(0, 9); while(n.length<9) n.push(''); n[0] = vie; n[8] = n[8] || mov.jue; return {ref: r, nuevo: n}; }));
+  toast(`Carne pasada a la semana del vie ${fechaCorta(vie)}`);
+}
+function dejarCarneJueves(){
+  const vie = revSemana, ok = leerJSON('carnitas_jue_ok', []);
+  ok.push(sumarDias(vie, -1)); guardarJSON('carnitas_jue_ok', ok.slice(-20));
+  renderRevision();
+}
+function borrarRepetidos(){
+  const dups = duplicadosSemana(revSemana); if(!dups.length) return;
+  if(revConfirma!=='dup'){ revConfirma = 'dup'; document.getElementById('rev_dupbtn').textContent = `Toca otra vez para borrar ${dups.length}`; return; }
+  revConfirma = '';
+  aplicarCambiosInsumos(dups.map(x=>({ref: x.ref, nuevo: null})));
+  toast(`Se borraron ${dups.length} repetido${dups.length>1?'s':''}`);
 }
 
 /* =========================================================
